@@ -1,0 +1,131 @@
+/* ===== Révision (agent E, charte V4 « dossier de campagne ») =====
+   Composants partagés par Révision, Mots et Voyage : .e-head, .e-bar, .e-flag, .e-mk */
+
+/* En-tête d'onglet : sur-titre machine à écrire + titre pochoir + tampon */
+.e-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.e-head .h1{text-transform:uppercase;font-size:32px;line-height:1}
+.e-head .stampx{margin-top:6px;flex:none}
+/* Barre d'écran secondaire (comme l'en-tête Part 3 de la maquette) */
+.e-bar{display:flex;align-items:center;gap:10px;margin:-8px -16px 0;padding:0 12px 10px;border-bottom:2px solid var(--ink)}
+.e-bar .close svg{width:22px;height:22px}
+.e-bar-t{font-family:var(--f-display);font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1.15;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.e-bar-s{font-family:var(--f-mono);font-size:13px;color:var(--muted);letter-spacing:.04em}
+/* Carte à tampon posé sur le bord (PIÈGE, LE SAVIEZ-VOUS ?) */
+.e-flag{position:relative;margin-top:14px;background:var(--card);border:1.5px solid var(--edge);border-radius:10px;padding:20px 14px 12px;text-align:left;width:100%}
+.e-flag > .stampx{position:absolute;top:-13px;left:12px;background:var(--paper);font-size:14px;transform:rotate(-3deg)}
+.e-flag-b{font-size:15px;line-height:1.5;color:var(--ink)}
+/* Marques « Bonne réponse » / « Ta réponse » dans les options */
+.e-mk{flex:none;display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.e-mk svg{width:18px;height:18px;stroke-width:3}
+.e-mk.ok{color:var(--green-ink)}
+.e-mk.ko{color:var(--red-ink)}
+
+/* ---------- Accueil Révision ---------- */
+.rv-sum{flex-direction:row;gap:0;padding:14px 4px}
+.rv-sum-c{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:0 14px}
+.rv-sum-c + .rv-sum-c{border-left:1.5px dashed var(--edge)}
+.rv-big{font-family:var(--f-display);font-size:38px;line-height:1.05;font-weight:700;color:var(--ink)}
+.rv-sum-l{font-size:15px;color:var(--muted);line-height:1.3}
+
+/* Onglets de classeur + chemise */
+.rv-folder{display:flex;flex-direction:column}
+.rv-tabs{display:flex;gap:4px;padding:0 6px;position:relative;z-index:1;margin-bottom:-2px}
+.rv-tab{flex:1 1 0;min-width:0;min-height:46px;padding:8px 4px;border:1.5px solid var(--edge);border-bottom:none;border-radius:10px 10px 0 0;background:var(--kraft2);color:var(--muted);font:600 15px var(--f-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-tab.on{background:var(--kraft3);color:var(--ink);font-weight:700;border:2px solid var(--ink);border-bottom:2px solid var(--kraft3)}
+.rv-sheetw{background:var(--kraft3);border:2px solid var(--ink);border-radius:4px 4px 12px 12px;padding:14px 12px 16px;gap:12px}
+.rv-sel{min-height:46px}
+
+/* Tuiles de mots : fiches cartonnées, une info principale */
+.rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rv-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:96px;padding:0;border:1.5px solid var(--edge);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;text-align:center;cursor:pointer;box-shadow:0 2px 0 var(--edge)}
+.rv-tile:active{transform:translateY(1px);box-shadow:0 1px 0 var(--edge)}
+.rv-tile .w{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 6px 8px;font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:break-word;hyphens:auto;border-bottom:1.5px dashed var(--line)}
+.rv-tile.rv-long .w{font-size:15px}
+.rv-tile .f{display:flex;align-items:center;justify-content:center;gap:2px;min-height:28px;padding:3px 4px;font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--muted)}
+.rv-tile.due .f{color:var(--ink)}
+.rv-tile .x3{position:absolute;top:3px;right:5px;font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--red-ink)}
+.rv-tile.weak{border:2px solid var(--red);box-shadow:0 2px 0 var(--red)}
+.rv-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rv-legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.rv-legend span{display:inline-flex;align-items:center}
+.rv-legend .x3i{color:var(--red-ink);margin-right:4px}
+
+/* Grammaire / conjugaison : lignes de mission numérotées */
+.rv-rows{gap:8px}
+.rv-cat{display:flex;align-items:center;gap:10px;margin-top:8px}
+.rv-cat::after{content:"";flex:1;border-top:1.5px dashed var(--edge)}
+.rv-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rv-row:active{border-color:var(--ink)}
+.rv-row.fresh{background:transparent;border-style:dashed;border-color:var(--edge)}
+.rv-row.weak{border:2px solid var(--red)}
+.rv-row .dot{width:30px;height:30px;font-size:14px}
+.rv-row .dot svg{width:16px;height:16px;stroke-width:3}
+.rv-row .rv-t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.3}
+.rv-row .rv-s{flex:none;display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:13px;font-weight:700}
+.rv-row .x3{flex:none;font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--red-ink)}
+
+/* ---------- Session ---------- */
+.rv-ses{gap:14px}
+.rv-card{border-radius:8px;border:1.5px solid var(--edge);box-shadow:0 4px 0 var(--edge);padding:16px 18px 22px;min-height:360px;gap:12px}
+.rv-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding-bottom:8px;border-bottom:1.5px solid var(--red)}
+.rv-side{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.rv-card .word{margin-top:18px;font-size:40px;color:var(--ink)}
+.rv-card.is-back .word{margin-top:6px;font-size:34px}
+.rv-ipa{font-size:17px;color:var(--muted)}
+.rv-card .play svg{width:20px;height:20px}
+.rv-hint{margin-top:auto;font-size:15px;color:var(--muted);max-width:280px}
+.rv-fold{width:100%;margin:4px 0}
+.rv-tr{display:flex;flex-direction:column;gap:2px;align-items:center}
+.rv-fr{font-size:26px;font-weight:700;line-height:1.2;color:var(--navy)}
+.rv-exbox{width:100%;text-align:left;display:flex;flex-direction:column;gap:3px;background:var(--kraft3);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.rv-exen{font-size:17px;line-height:1.45}
+.rv-exfr{font-size:15px;line-height:1.45;color:var(--muted)}
+.rv-turn{display:flex;align-items:center;justify-content:center;gap:10px}
+.rv-turn svg{width:22px;height:22px;stroke-width:2.5}
+.rv-ask{text-align:center;font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rv-rate{gap:8px}
+.rv-rate button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;border-radius:10px;border-width:2px;border-style:solid;font-size:16px;font-weight:700}
+.rv-rate button svg{width:22px;height:22px;stroke-width:2.6}
+.rv-rate .r-ko{box-shadow:0 3px 0 var(--red)}
+.rv-rate .r-mid{box-shadow:0 3px 0 var(--amber)}
+.rv-rate .r-ok{background:var(--navy);border-color:var(--navy);color:var(--on-navy);box-shadow:0 3px 0 var(--btn-edge)}
+.rv-rate button:active{transform:translateY(2px);box-shadow:none}
+
+/* Questions (grammaire, questions ratées) */
+.rv-q .stem{font-size:18px}
+.rv-ot{display:flex;align-items:baseline;gap:10px;min-width:0}
+.rv-l{flex:none;font-family:var(--f-mono);font-size:15px}
+.rv-expl{display:flex;flex-direction:column;gap:6px}
+.rv-verdict{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.rv-verdict svg{flex:none;width:20px;height:20px;stroke-width:3}
+.rv-verdict.ok{color:var(--green-ink)}
+.rv-verdict.ko{color:var(--red-ink)}
+
+/* Bilan */
+.rv-bilan .big-score{font-size:60px}
+.rv-cnt{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 4px;border:1.5px solid var(--line);border-radius:8px;background:var(--kraft3)}
+.rv-cnt svg{width:20px;height:20px;stroke-width:2.6}
+.rv-cnt b{font-family:var(--f-display);font-size:26px;line-height:1.1}
+.rv-cnt span{font-size:14px;font-weight:600}
+.rv-cnt.ko{color:var(--red-ink)}.rv-cnt.mid{color:var(--amber-ink)}.rv-cnt.ok{color:var(--green-ink)}
+.rv-bt{font-size:15px}
+
+/* ---------- Fiche de grammaire ---------- */
+.rv-sheet{gap:14px}
+.rv-rule{font-size:16px;line-height:1.6}
+.rv-exs{display:flex;flex-direction:column;gap:0}
+.rv-exs .eyebrow{padding-bottom:6px}
+.rv-ex{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-top:1.5px dashed var(--line)}
+.rv-ex .rv-exen{font-size:16px;font-weight:600}
+.rv-tb{border:1.5px solid var(--ink);border-radius:4px;background:var(--card)}
+.rv-tb table.t{font-size:15px}
+.rv-tb table.t th{background:var(--kraft2);color:var(--ink);font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.rv-tb table.t td{padding:8px;border-top:1px dashed var(--line)}
+.rv-tb table.t tbody tr:first-child td{border-top:none}
+.rv-tb table.t tbody tr:nth-child(even) td{background:var(--kraft3)}
+.rv-tb table.t td:first-child{font-weight:700}
+.rv-detail .card .h2{font-size:24px}
+.rv-bilan .big-score{white-space:nowrap;margin-top:4px}
+/* le trait rouge ne barre que le texte de l'option, pas la mention « Ta réponse » */
+.rv-q .opt.ko{text-decoration:none}
+.rv-q .opt.ko .rv-ot{text-decoration:line-through;text-decoration-thickness:1.5px}
