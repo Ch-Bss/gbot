@@ -1,0 +1,155 @@
+/* Speaking et Writing : choix de formule, listes de tâches, chrono. V4 (agent D) : charte « dossier de campagne », préfixe .sw- */
+.plopt{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;min-height:44px;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.plopt:hover:not(:disabled){border-color:var(--ink)}
+.plopt:disabled{opacity:.55}
+textarea.swessay{min-height:280px}
+.card figure.pic{margin:0}
+.sw-note{font-size:14px;line-height:1.4;color:var(--muted)}
+
+/* ----- Chrono (compte à rebours) : bandeau du type « lecture préalable » de la maquette ----- */
+.swtimer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:12px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--kraft3);color:var(--ink)}
+.sw-tl{font-family:var(--f-display);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.sw-tv{font-family:var(--f-mono);font-size:32px;font-weight:700;line-height:1;letter-spacing:.02em}
+.sw-tb{grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap}
+.sw-tb:empty{display:none}
+.sw-tb .btn{width:auto;flex:1 1 auto}
+.sw-tb .btn[hidden]{display:none}
+.swtimer .btn.line{border-color:currentColor;color:inherit}
+.swtimer .btn.ghost{color:inherit;text-decoration:underline;text-underline-offset:3px;flex:0 0 auto}
+/* au repos : bouton Démarrer */
+.swtimer[data-ph="idle"]{grid-template-columns:auto minmax(0,1fr);background:transparent;border:1.5px dashed var(--edge)}
+.swtimer[data-ph="idle"] .btn{grid-column:1 / -1}
+.sw-ti{color:var(--navy);display:flex}
+.sw-tseq{font-size:15px;line-height:1.35}
+.sw-tseq b{display:block;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* préparation : bandeau kaki plein */
+.swtimer[data-ph="prep"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+/* réponse : bord rouge tampon, voyant « parle » */
+.swtimer[data-ph="resp"]{background:var(--card);border:2.5px solid var(--red);color:var(--ink)}
+.swtimer[data-ph="resp"] .sw-tl{color:var(--red)}
+.swtimer[data-ph="resp"] .sw-tl::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:1px}
+/* temps dépassé */
+.swtimer[data-ph="over"]{background:var(--amber-soft);border:2px dashed var(--amber);color:var(--amber-ink)}
+/* en sombre : pas d'aplat kaki clair, un bandeau sombre bordé de kaki */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .swtimer[data-ph="prep"]{background:var(--navy-soft);border-color:var(--navy);color:var(--ink)}
+  :root:not([data-theme="light"]) .swtimer[data-ph="prep"] .sw-tl{color:var(--navy)}}
+:root[data-theme="dark"] .swtimer[data-ph="prep"]{background:var(--navy-soft);border-color:var(--navy);color:var(--ink)}
+:root[data-theme="dark"] .swtimer[data-ph="prep"] .sw-tl{color:var(--navy)}
+
+/* ----- Écran de tâche ----- */
+.sw-top{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.sw-top .close svg{width:22px;height:22px}
+.sw-tt{font-family:var(--f-display);font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1.15;text-transform:uppercase}
+.sw-ts{font-family:var(--f-mono);font-size:13px;color:var(--muted);letter-spacing:.03em}
+.sw-prog{display:flex;align-items:center;gap:10px}
+.sw-prog .pill{font-size:13px}
+.sw-task{gap:14px}
+.sw-th{display:flex;align-items:center;gap:12px}
+.sw-qn{flex:none;min-width:48px;padding:6px 8px;border:2px solid var(--ink);border-radius:4px;text-align:center;font-family:var(--f-display);font-size:17px;font-weight:700;line-height:1.1;transform:rotate(-2deg)}
+.sw-tim{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.sw-cons{margin:0;font-size:16px;line-height:1.45}
+.sw-lab{margin-bottom:-6px}
+.sw-wc{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.sw-ans{font-size:15px}
+.sw-model{margin-top:8px;font-size:15px}
+.sw-words{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sw-words .eyebrow{width:100%}
+.sw-word{font-family:var(--f-mono);font-size:16px;font-weight:700;padding:4px 10px;border:2px solid var(--ink);border-radius:4px;background:var(--paper)}
+.sw-qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sw-qdots{display:inline-flex;gap:5px}
+.sw-qdots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--edge)}
+.sw-qdots i.done{background:var(--navy);border-color:var(--navy)}
+.sw-qdots i.on{border-color:var(--ink);background:var(--ink)}
+/* consignes du micro : étapes numérotées */
+.alert.swhow{border:1.5px dashed var(--edge);background:var(--kraft3);align-items:flex-start}
+.sw-howt{display:flex;gap:8px;align-items:center;font-size:16px;font-weight:700;line-height:1.3}
+.sw-howt svg{flex:none;width:22px;height:22px;color:var(--navy)}
+.sw-steps{list-style:none;counter-reset:sws;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}
+.sw-steps li{counter-increment:sws;position:relative;padding-left:34px;min-height:24px}
+.sw-steps li::before{content:counter(sws);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+/* volets dépliables */
+.sw-det > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px;color:var(--ink);border-bottom:1.5px dashed var(--edge)}
+.sw-det > summary::-webkit-details-marker{display:none}
+.sw-det > summary::before{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .15s}
+.sw-det[open] > summary::before{transform:rotate(45deg)}
+/* auto-évaluation */
+.sw-grid{gap:12px}
+.sw-crit{justify-content:flex-start;gap:12px;font-size:16px}
+.sw-box{flex:none;width:24px;height:24px;border-radius:4px;border:2px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;background:var(--paper)}
+.sw-crit.sel .sw-box{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.sw-box svg{width:17px;height:17px;stroke-width:3}
+/* résultat d'une tâche */
+.sw-res{display:flex;flex-direction:column;gap:10px;padding:14px}
+.sw-rh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sw-sc{font-family:var(--f-mono);font-size:18px;color:var(--muted)}
+.sw-sc b{font-family:var(--f-display);font-size:34px;color:var(--ink);line-height:1}
+.sw-by{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.sw-rh .stampx{font-size:14px}
+.sw-fb b{display:flex;align-items:center;gap:6px;font-size:15px}
+.sw-fb b svg{width:18px;height:18px;stroke-width:3}
+.sw-fb.green b{color:var(--green-ink)}
+.sw-fb.red b{color:var(--red-ink)}
+.sw-fb ul{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:3px}
+.sw-time{display:flex!important;align-items:flex-start;gap:6px;margin-top:2px!important;font-size:15px;line-height:1.35}
+.sw-time svg{flex:none;width:18px;height:18px;margin-top:1px}
+.sw-difftxt{font-size:16px;line-height:1.8}
+.sw-miss{background:var(--red-soft);color:var(--red-ink);border-radius:3px;padding:0 3px;font-weight:700;text-decoration:underline wavy;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.sw-wbtn{font-size:14px;padding:8px 12px;min-height:44px;border-color:var(--red);background:var(--red-soft);color:var(--red-ink)}
+.sw-wbtn span{font-weight:500}
+/* navigation des 5 phrases (Writing Q1-5) */
+.sw-pgnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sw-pgb{display:flex;align-items:center;justify-content:center;gap:2px;min-height:48px;border-radius:8px;border:2px dashed var(--edge);background:transparent;color:var(--muted);font-family:var(--f-display);font-size:19px;font-weight:700}
+.sw-pgb svg{width:16px;height:16px;stroke-width:3}
+.sw-pgb.done{border:1.5px solid var(--navy);background:var(--navy-tint);color:var(--navy)}
+.sw-pgb.on{border:2.5px solid var(--ink);background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.sw-nb{display:flex;align-items:center;justify-content:center;gap:4px}
+.sw-nb svg{width:18px;height:18px}
+
+/* ----- Accueil Speaking & Writing ----- */
+.sw-head{display:flex;align-items:center;gap:12px}
+.sw-head .close svg,.sw-resv .close svg{width:22px;height:22px}
+.sw-segs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.sw-seg{min-height:48px;border:none;background:var(--card);color:var(--ink);font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.sw-seg + .sw-seg{border-left:2px solid var(--ink)}
+.sw-seg.on{background:var(--ink);color:var(--paper)}
+.sw-sccard{flex-direction:row;align-items:center;justify-content:space-between;border-color:var(--edge);box-shadow:var(--shadow)}
+.sw-big{font-family:var(--f-display);font-size:40px;font-weight:700;line-height:1;white-space:nowrap}
+.sw-na{font-family:var(--f-mono);font-size:26px;letter-spacing:-.05em;color:var(--muted)}
+.sw-big small{font-family:var(--f-mono);font-size:17px;font-weight:400;color:var(--muted)}
+.sw-bank{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-align:right;line-height:1.35}
+.plopt.sw-full{flex-direction:row;align-items:center;gap:12px;padding:14px;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.sw-full b{display:block;font-size:17px;line-height:1.25}
+.sw-full small{display:block;font-size:14px;color:var(--muted);line-height:1.35;margin-top:2px}
+.sw-full small b{display:inline;font-size:inherit;color:var(--ink)}
+.plopt.sw-type{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;min-height:72px}
+.sw-q{flex:none;min-width:58px;padding:6px 4px;border:2px solid var(--ink);border-radius:4px;text-align:center;font-family:var(--f-display);font-size:16px;font-weight:700;line-height:1.1;background:var(--paper)}
+.sw-tyb{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sw-tyb > b{font-size:16px;line-height:1.25}
+.sw-en{font-size:14px;color:var(--muted);line-height:1.3}
+.sw-tt2{display:flex;align-items:flex-start;gap:5px;font-size:14px;color:var(--muted);line-height:1.3;margin-top:3px}
+.sw-tt2 svg{flex:none;width:15px;height:15px;margin-top:2px}
+.sw-tst{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;margin-top:3px}
+.sw-tst svg{flex:none;width:16px;height:16px;stroke-width:3}
+.sw-all .sw-tst{color:var(--green-ink)}
+.sw-zero .sw-tst{color:var(--muted);font-weight:400}
+.sw-all .sw-q{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+
+/* ----- Correction (fin d'exécution) ----- */
+.sw-rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sw-rhead .stampx{margin-top:12px;font-size:18px}
+.sw-rows{gap:0}
+.sw-rrow{border-top:1.5px dashed var(--edge);padding:10px 0}
+.sw-rrow:first-child{border-top:none;padding-top:2px}
+.sw-rrow > summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.sw-rrow > summary::-webkit-details-marker{display:none}
+.sw-rrow .pill{min-width:56px;justify-content:center;font-size:14px}
+.sw-rnone{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.sw-chev{display:flex;color:var(--muted);transition:transform .15s}
+.sw-chev svg{width:20px;height:20px}
+.sw-rrow[open] .sw-chev{transform:rotate(90deg)}
+
+/* ----- Ligne « tâche du jour » dans Today ----- */
+.sw-mis .dot svg{width:17px;height:17px}
+.sw-mis .mis-end{display:flex}
+.sw-mis .mis-end svg{width:22px;height:22px}
+@media (prefers-reduced-motion: reduce){.sw-det > summary::before,.sw-chev{transition:none}}

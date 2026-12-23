@@ -1,0 +1,66 @@
+"""Le même parcours dans WebKit, le moteur de Safari (WebKitGTK sous Linux : proche d'un iPhone, sans le remplacer).
+Il faut : apt-get install webkit2gtk-driver xvfb ; pip install selenium.   Usage : xvfb-run -a -s "-screen 0 1400x1100x24" python3 tests/webkit.py [dossier de captures]"""
+import sys, os, time, json, shutil, tempfile
+from outils import *
+from selenium import webdriver
+from selenium.webdriver.webkitgtk.service import Service
+for k in ('WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS', 'LIBGL_ALWAYS_SOFTWARE', 'WEBKIT_DISABLE_COMPOSITING_MODE', 'WEBKIT_DISABLE_DMABUF_RENDERER'): os.environ[k] = '1'
+CAP = sys.argv[1] if len(sys.argv) > 1 else None
+KO = []
+def ok(c, l):
+    print(('  ok     ' if c else '  ÉCHEC  ') + l, flush=True); KO.append(l) if not c else None
+JOUE = """const k=arguments[0],u=Q[curQid()].u,id=curQid();Voice.stop();
+ if(isGroupPart(u)||(u.p===7&&!RUN.feedback)){RUN.gp=null;RUN.gsel={};groupIds(u).forEach(q=>{RUN.gsel[q]=k<0?Q[q].q.a:k%Q[q].q.o.length});answerGroup();if(RUN&&RUN.feedback)nextQ()}
+ else if(u.p===7){groupIds(u).forEach(q=>ACT.p7pick({dataset:{q,k:String(k<0?Q[q].q.a:k%4)}}));nextQ()}
+ else if(RUN.feedback){ACT.pick({dataset:{k:String(k<0?Q[id].q.a:k%Q[id].q.o.length)}});nextQ()}
+ else{RUN.sel=k<0?Q[id].q.a:k%Q[id].q.o.length;ACT.validate()}"""
+DEB = """const w=document.documentElement.clientWidth;return [...document.querySelectorAll('#app *')].filter(e=>{const r=e.getBoundingClientRect();if(!(r.right>w+1&&r.width>0))return false;for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll'||o==='hidden')return false}return true}).slice(0,3).map(e=>(e.className&&e.className.baseVal!==undefined?'svg':e.className||e.tagName)+' '+Math.round(e.getBoundingClientRect().right-w)+'px')"""
+T = Path(tempfile.mkdtemp())/'site'; shutil.copytree(R/'dist/site', T)
+i = (T/'index.html').read_text(encoding='utf-8'); (T/'index.html').write_text(i.replace('<head>', "<head><script>window.__err=[];addEventListener('error',e=>__err.push(e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));addEventListener('unhandledrejection',e=>__err.push('promesse '+e.reason))</script>", 1), encoding='utf-8')
+(T/'cadre.html').write_text('<!doctype html><meta charset=utf-8><style>body{margin:0;background:#888}iframe{border:0;display:block}</style><iframe id=f width=390 height=844 src="./"></iframe>')
+s, u = serveur(str(T)); o = webdriver.WebKitGTKOptions(); o.binary_location = '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser'; o.add_argument('--automation')
+d = webdriver.WebKitGTK(options=o, service=Service('/usr/bin/WebKitWebDriver')); J = d.execute_script
+def cadre(att=1.5): d.switch_to.default_content(); d.get(u + 'cadre.html'); time.sleep(.6); d.switch_to.frame(0); time.sleep(att)
+def cap(n):
+    if CAP: d.switch_to.default_content(); d.find_element('id', 'f').screenshot(f'{CAP}/{n}.png'); d.switch_to.frame(0)
+def clic(q, i=0): J("document.querySelectorAll(arguments[0])[arguments[1]].click()", q, i)
+txt = lambda: J("return document.getElementById('app').innerText")
+try:
+    d.set_window_size(900, 1000); cadre(); print('Moteur', J("return navigator.userAgent.match(/AppleWebKit\\/[\\d.]+/)[0]"), '· largeur', J('return innerWidth'))
+    print('Installation et entrée'); ok('INSTALLE' in txt(), "écran d'installation"); cap('01-installation'); clic('[data-act=insno]'); time.sleep(.4); cap('02-entree'); clic('[data-act=declare][data-k=a]'); ok(J('return UI.screen') == 'today', 'un toucher mène à la mission'); time.sleep(.2); cap('03-mission')
+    clic('[data-act=misgo]'); n = 0
+    while J('return UI.screen') == 'base': clic('[data-act=mispick]'); n += 1; cap(f'04-base{n}') if n in (1, 8, 13) else None; clic('[data-act=misnextq]')
+    ok(n == 16, f'{n} exercices de base'); clic('[data-act=misgo]'); ok(J('return UI.screen') == 'msheet', 'fiche méthode'); time.sleep(.2); cap('05-fiche'); clic('[data-act=mcont][data-read]'); k = 0
+    while J('return UI.screen') == 'run' and k < 40: J(JOUE, k % 3 - 1); k += 1
+    ok(J('return UI.screen') == 'summary', 'débriefing'); cap('06-debrief'); J("go('today')"); ok('ACCOMPLIE' in txt(), 'mission accomplie'); cap('07-accomplie')
+    print('Part 7'); J("const u=BANK.units.find(u=>u.p===7&&u.qs.length===3&&!u.mock);startRun({mode:'practice',title:'Mission du jour',qids:unitQids(u).concat(unitQids(BANK.units.find(v=>v.p===7&&v!==u&&!v.mock))),K:10,back:'toeic'})"); cap('08-p7'); clic('[data-act=p7go][data-to=p7q]'); time.sleep(1.2); y = J('return scrollY'); ok(y > 200, f'le bouton Questions descend ({y:.0f} px)'); clic('[data-act=p7pick]'); time.sleep(.3); ok(abs(J('return scrollY') - y) < 4, 'la page ne remonte pas après une réponse'); cap('09-p7-reponse')
+    print('Test de niveau et examen blanc'); J("beginPlacement()"); k = 0
+    while J("return UI.screen") == 'run' and k < 80: J(JOUE, -1 if k % 2 else 1); k += 1
+    ok(J('return UI.screen') == 'plresult', 'test de niveau terminé'); cap('10-test')
+    J("startMock();const e=document.querySelector('[data-act=mocksealed]');e&&e.click()"); time.sleep(.3)
+    if not J("return !!RUN&&RUN.mode==='mock'"): J("const b=document.querySelector('#app .btn');b&&b.click()"); time.sleep(.3)
+    k = 0
+    while J("return UI.screen==='run'&&RUN&&RUN.mode==='mock'") and k < 140: J(JOUE, -1 if k % 3 else 2); k += 1
+    ok(k > 50, f"examen blanc déroulé ({k} écrans), fin : {J('return UI.screen')}")
+    print('Code de reprise'); d.set_script_timeout(20); code = d.execute_async_script("const f=arguments[0];packCode().then(f)"); av = J("return JSON.stringify([S.days,S.deck,S.est])")
+    J("S=freshState();save()"); d.execute_async_script("const f=arguments[1];importCode(arguments[0]).then(()=>f(1),e=>f(String(e)))", code); ok(code.startswith('GBOT2:') and J("return JSON.stringify([S.days,S.deck,S.est])") == av, f'code compressé ({len(code)} caractères) : aller-retour identique')
+    print('Écrans'); D = {}
+    for v in ['opening', 'today', 'review', 'words', 'travel', 'toeic', 'plan', 'traps', 'method', 'listen', 'lpairs', 'ldict', 'settings', 'plchoice', 'sw', 'install']:
+        J("go(arguments[0])", v); time.sleep(.15); x = J(DEB); cap('20-' + v)
+        if x: D[v] = x
+    ok(not D, f'aucun débordement à 390 px {D}')
+    print('Sons')
+    # lecture réelle : un vrai clic, puis position suivie pendant deux secondes ; la planche est rechargée à chaque fois
+    SUIVI = "const f=arguments[0],t=[];let k=0;const i=setInterval(()=>{const a=Player.el;t.push(a.paused?null:+a.currentTime.toFixed(2));if(++k>45){clearInterval(i);f(t)}},50)"
+    def ecoute(uid, l):
+        J("const u=UNITS[arguments[0]];startRun({mode:'practice',title:'Essai',qids:unitQids(u),K:0,back:'toeic'});Voice.stop();RUN.gp=null;AUDIO_STATE={qid:null,playing:false,plays:0};Player.el&&(Player.el.src='',Player.el.removeAttribute('src'));render()", uid); time.sleep(.2)
+        d.find_element('css selector', '#playbtn').click(); t = d.execute_async_script(SUIVI); a, b = map(float, J("return AUDIO_IDX.units[arguments[0]].split(':').slice(2)", uid)); v = [x for x in t if x is not None]
+        ok(v and all(a - .5 < x < b + .3 for x in v) and v[-1] > a, f'{l} : lecture de {v[0] if v else None} à {v[-1] if v else None} s, extrait {a} à {b}')
+    d.set_script_timeout(20)
+    for uid, l in (('p1-003', 'Part 1'), ('p2-134', 'Part 2'), ('p3-211', 'Part 3'), ('p4-101', 'Part 4')): ecoute(uid, l)
+    print('Hors ligne'); d.set_script_timeout(150); J("go('settings')"); m = d.execute_async_script("const f=arguments[0];gbotFill(true);const t=setInterval(()=>{if(window.GBOT_MEDIA&&GBOT_MEDIA.total>1&&GBOT_MEDIA.done>=GBOT_MEDIA.total){clearInterval(t);f(GBOT_MEDIA)}},300)"); ok(m['done'] == m['total'], f"{m['done']} sons et photos copiés"); av = J("save();return S.updatedAt"); time.sleep(.5)
+    s.shutdown(); s.server_close(); J("location.reload()"); time.sleep(3); ok(J("return typeof S!=='undefined'&&Object.keys(S.days).length") >= 1, 'serveur coupé : ouverture et progression gardée')
+    ecoute('p3-211', 'serveur coupé, Part 3')
+    e = J('return __err'); ok(not e, 'aucune erreur de programme ' + str(e[:3]))
+finally: d.quit(); shutil.rmtree(T.parent, ignore_errors=True)
+print(f'\n{len(KO)} échec(s)' if KO else '\nTout passe'); sys.exit(bool(KO))

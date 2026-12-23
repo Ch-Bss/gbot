@@ -1,0 +1,187 @@
+/* V4 · agent D · onglet TOEIC et examen blanc L&R (préfixe .t-) */
+
+/* ----- En-tête de dossier ----- */
+.t-head{display:flex;flex-direction:column;gap:4px}
+.t-kick{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.t-score .stampx{margin-left:auto;align-self:center;font-size:14px}
+.t-sect{margin-top:4px}
+
+/* ----- Fiche du score ----- */
+.t-fiche{gap:12px;border-color:var(--edge);box-shadow:var(--shadow)}
+.t-fl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.t-fobj{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.t-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.t-big{font-family:var(--f-display);font-size:46px;font-weight:700;line-height:1;color:var(--ink);letter-spacing:.01em}
+.t-na2{font-family:var(--f-mono);font-size:30px;letter-spacing:-.05em;color:var(--muted)}
+.t-to{font-family:var(--f-display);font-size:24px;font-weight:700;color:var(--navy)}
+.t-pm{font-size:15px;color:var(--muted);line-height:1.35}
+.t-pm b{color:var(--ink)}
+.t-date{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.t-dinput{width:auto;min-width:170px;flex:0 1 200px;font-family:var(--f-mono);font-size:16px;padding:10px 12px;min-height:46px}
+.t-cd{margin:0;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;background:var(--kraft3);border:1.5px dashed var(--edge);font-size:15px;line-height:1.35}
+.t-cd-none{display:block;color:var(--muted);background:transparent}
+.t-jj{flex:none;font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1;color:var(--red)}
+.t-seg{gap:8px}
+.t-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:52px;padding:6px 4px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.15}
+.t-opt b{font-size:17px}
+.t-opt small{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--muted)}
+.t-opt.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.t-opt.on small{color:inherit;opacity:.85}
+.t-opt.t-chk{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px;min-height:48px;font-weight:600;font-size:16px}
+.t-chk.on{background:var(--navy-tint);border:2px solid var(--navy);color:var(--ink)}
+.t-box{flex:none;width:22px;height:22px;border-radius:4px;border:2px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;background:var(--card)}
+.t-chk.on .t-box{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.t-box svg{width:16px;height:16px;stroke-width:3}
+.t-free{width:110px;padding:8px 10px;font-family:var(--f-mono)}
+
+/* ----- Écart à combler ----- */
+.t-gaps{gap:14px}
+.t-gap{display:flex;flex-direction:column;gap:6px}
+.t-gap + .t-gap{border-top:1.5px dashed var(--line);padding-top:12px}
+.t-gap-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.t-gap-n{font-size:16px;font-weight:700}
+.t-gap-v{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+.t-gap-v b{font-size:18px;color:var(--ink)}
+.t-na{font-size:14px}
+.t-track{position:relative;height:14px;border-radius:3px;border:1.5px solid var(--edge);background:var(--paper)}
+.t-track > i{display:block;height:100%;background:var(--navy);border-radius:1px}
+.t-tgt{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--red);border-radius:1px}
+.t-gap-f{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.t-gap-c{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);color:var(--muted)}
+.t-tick{display:inline-block;width:3px;height:14px;background:var(--red);border-radius:1px}
+.t-gap-g{font-weight:700;color:var(--ink)}
+.t-gap-ok{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--green-ink)}
+.t-gap-ok svg{width:16px;height:16px;stroke-width:3}
+.t-prio{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;border:1.5px solid var(--red);background:var(--paper);font-size:15px;line-height:1.4}
+.t-prio svg{flex:none;width:20px;height:20px;color:var(--red);margin-top:1px}
+
+/* ----- Tuiles des parties : onglets de classeur ----- */
+.t-parts{gap:24px 10px;margin-top:10px}
+.t-part{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:104px;text-align:left;padding:12px 12px 11px;border:1.5px solid var(--edge);border-radius:0 10px 10px 10px;background:var(--card);color:var(--ink)}
+.t-part:hover{border-color:var(--ink)}
+.t-part:active{transform:translateY(1px)}
+.t-tab{position:absolute;left:-1.5px;bottom:calc(100% - 1.5px);z-index:1;padding:2px 10px 0;border:1.5px solid var(--edge);border-bottom:none;border-radius:6px 6px 0 0;background:var(--card);font-family:var(--f-display);font-size:15px;font-weight:700;letter-spacing:.06em;line-height:1.2;color:var(--navy)}
+.t-pic{position:absolute;right:10px;top:10px;color:var(--muted)}
+.t-pic svg{width:22px;height:22px}
+.t-pn{font-size:16px;font-weight:700;line-height:1.2;padding-right:26px}
+.t-pen{font-size:14px;color:var(--muted);line-height:1.25}
+.t-nw{white-space:nowrap}
+.t-st{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.2}
+.t-st svg{flex:none;width:15px;height:15px;stroke-width:2.6}
+.t-ok .t-st{color:var(--green-ink)}
+.t-mid .t-st{color:var(--amber-ink)}
+.t-weak{border:2px solid var(--red)}
+.t-weak .t-tab{border:2px solid var(--red);border-bottom:none;left:-2px;bottom:calc(100% - 2px);color:var(--red)}
+.t-weak .t-st{color:var(--red-ink)}
+.t-off{background:transparent;border-style:dashed}
+.t-off .t-tab{background:var(--paper);border-style:dashed;color:var(--muted)}
+.t-off .t-pn{color:var(--muted)}
+
+/* ----- Examen blanc et Speaking/Writing : lignes « dossier » ----- */
+.t-mock{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border:2.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.t-mock:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.t-mock b{display:block;font-size:17px;line-height:1.25}
+.t-mock small{display:block;font-size:14px;color:var(--muted);line-height:1.3}
+.t-mock small b{display:inline;font-size:inherit;color:var(--ink)}
+.t-mtag{display:block;font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--red)}
+.t-mic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:flex;align-items:center;justify-content:center}
+.t-chev{flex:none;color:var(--ink)}
+.t-sw{border-width:1.5px;border-color:var(--edge);box-shadow:var(--shadow)}
+.t-swsc{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.t-swsc > span{white-space:nowrap}
+.t-swsc b{display:inline;font-size:15px;color:var(--ink)}
+.t-swx{margin-top:12px;min-height:96px}
+.t-swx .t-tab{font-size:14px}
+
+/* ----- Examen blanc : accueil ----- */
+.t-rules{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1.5px dashed var(--edge);border-radius:10px}
+.t-rule{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
+.t-rule .dot{width:26px;height:26px;font-size:14px;border-width:2px;margin-top:-1px}
+.plopt.t-mopt{gap:4px;padding:14px 16px;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.plopt.t-mopt + .plopt.t-mopt{border-width:1.5px;border-color:var(--edge);box-shadow:var(--shadow)}
+.t-mopt > b{font-family:var(--f-display);font-size:22px;letter-spacing:.03em;line-height:1.15}
+.t-mopt > small{font-size:14px;color:var(--muted)}
+.t-msplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.t-msplit > span{display:flex;flex-direction:column;padding:6px 10px;border-radius:6px;background:var(--kraft3);font-family:var(--f-mono);font-size:15px;font-weight:700}
+.t-msplit .eyebrow{font-size:12px}
+.t-pause{border:2px solid var(--red)}
+.t-pause .stampx{font-size:14px}
+.t-hist{display:flex;flex-direction:column}
+.t-hrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1.5px dashed var(--line);font-size:15px}
+.t-hrow:first-child{border-top:none}
+.t-hrow .mono{min-width:58px;font-size:14px;color:var(--muted)}
+.t-hrow b{font-family:var(--f-display);font-size:20px}
+
+/* ----- Examen blanc : passage (bandeau de début de section) ----- */
+.t-mhead{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:10px;background:var(--navy);color:var(--on-navy);font-size:15px;line-height:1.4}
+.t-mhl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.t-mhl strong{font-family:var(--f-display);font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+.t-mhl span{font-family:var(--f-mono);font-size:14px;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .t-mhead{background:var(--navy-soft);color:var(--ink);border:2px solid var(--navy)}
+  :root:not([data-theme="light"]) .t-mhl strong{color:var(--navy)}}
+:root[data-theme="dark"] .t-mhead{background:var(--navy-soft);color:var(--ink);border:2px solid var(--navy)}
+:root[data-theme="dark"] .t-mhl strong{color:var(--navy)}
+
+/* ----- Examen blanc : résultats ----- */
+.t-mres .stampx{font-size:15px}
+.t-lr{gap:10px}
+.t-lr > div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;background:var(--kraft3);border:1.5px solid var(--line)}
+.t-lr b{font-family:var(--f-display);font-size:28px;line-height:1.05}
+.t-lr small{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.t-mgap{margin:0;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.t-mgap svg{flex:none;width:20px;height:20px;color:var(--red)}
+.t-mgap svg:only-of-type{stroke-width:2.4}
+.t-mparts{gap:0}
+.t-mparts .eyebrow{margin-bottom:6px}
+.t-mrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1.5px dashed var(--line)}
+.t-mparts .eyebrow + .t-mrow{border-top:none}
+.t-mp{flex:none;width:38px;font-family:var(--f-display);font-size:16px;font-weight:700;color:var(--navy)}
+.t-mn{display:block;font-size:15px;line-height:1.25}
+.t-mbar{display:block;height:8px;margin-top:5px;border-radius:2px;border:1px solid var(--edge);background:var(--paper);overflow:hidden}
+.t-mbar i{display:block;height:100%;background:var(--navy)}
+.t-lv-weak .t-mbar i{background:var(--red)}
+.t-mv{flex:none;display:flex;flex-direction:column;align-items:flex-end;width:78px}
+.t-mv b{font-family:var(--f-mono);font-size:16px}
+.t-mv small{font-family:var(--f-mono);font-size:12px;font-weight:700}
+
+@media (prefers-reduced-motion: reduce){.t-part:active,.t-mock:active{transform:none}}
+
+/* ===== Onglet TOEIC rangé (18/11, coordinateur) : listes compactes, réglages repliés ===== */
+.t2 .t-sect{margin-top:6px}
+.t2-list{padding:4px 14px;gap:0}
+.t2-gh{display:flex;align-items:center;gap:8px;padding:10px 0 6px;color:var(--navy)}
+.t2-gh svg{width:20px;height:20px;flex:none}
+.t2-gh .eyebrow{color:var(--navy)}
+.t2-off{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.t2-row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 0;border:none;border-top:1px dashed var(--edge);background:none;color:var(--ink);text-align:left}
+.t2-list > .t2-row:first-child,.t2-gh + .t2-row{border-top:none}
+.t2-ic{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.t2-ic svg{width:20px;height:20px}
+.t2-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.t2-tx b{font-size:16px;line-height:1.25}
+.t2-tx small{font-size:14px;color:var(--muted);line-height:1.3}
+.t2-end{flex:none;font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--muted);text-align:right}
+.t2-chev{flex:none;color:var(--muted);display:flex}
+.t2-chev svg{width:18px;height:18px}
+.t2-done .t2-ic{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.t2-done .t2-end{color:var(--navy)}
+.t2-warn{color:var(--red);font-family:var(--f-mono);font-weight:700}
+.t2-pn{flex:none;width:38px;height:38px;border-radius:6px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700;font-size:16px}
+.t2-st{flex:none;display:inline-flex;align-items:center;gap:4px;max-width:44%;font-size:13px;font-weight:700;line-height:1.2;text-align:right;color:var(--muted)}
+.t2-st svg{width:15px;height:15px;flex:none}
+.t2-ok .t2-st{color:var(--green-ink)}
+.t2-ok .t2-pn{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.t2-weak .t2-st{color:var(--red-ink)}
+.t2-weak .t2-pn{border-color:var(--red);color:var(--red)}
+.t2-mid .t2-st{color:var(--amber-ink)}
+.t2-new .t2-st{font-weight:600}
+.t2-off .t2-pn{border-style:dashed;border-color:var(--edge);color:var(--muted)}
+.t2-off b{color:var(--muted)}
+.t2-set{padding:4px 14px;gap:0}
+.t2-sethead{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 0;border:none;background:none;color:var(--ink);text-align:left}
+.t2-set .t2-sethead .t2-chev{transform:rotate(90deg);transition:transform .15s}
+.t2-set.open .t2-sethead .t2-chev{transform:rotate(-90deg)}
+.t2-setbody{gap:12px;padding:6px 0 14px;border-top:1px dashed var(--edge)}
+.t2 .t-fiche .btn.sm{margin-top:4px}
+@media (prefers-reduced-motion: reduce){.t2-set .t2-sethead .t2-chev{transition:none}}
+.t2-warn2{color:var(--red-ink)}

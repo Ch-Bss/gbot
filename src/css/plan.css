@@ -1,0 +1,87 @@
+/* ===== V4 · Mes pièges (tp-) et programme (pl-) ===== */
+/* ----- Pièges ----- */
+.tp{gap:16px}
+.tp-topbar{display:flex;gap:12px;align-items:center}
+.tp .close svg{width:22px;height:22px}
+.tp-intro{margin:0;font-size:16px;line-height:1.5}
+.tp-d{margin:0;font-size:16px;line-height:1.55}
+.tp-cnt{font-family:var(--f-mono);font-size:13px;color:var(--muted);line-height:1.4}
+.tp-foot{margin:0;font-size:14px;line-height:1.5;color:var(--muted);border-top:1.5px dashed var(--edge);padding-top:12px}
+/* étiquette « Piège : … » : tampon machine à écrire (sous une correction, en tête d'une série ciblée) */
+.tp-chip{display:inline-block;align-self:flex-start;font-family:var(--f-mono);font-size:13.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.25;color:var(--red-ink);border:2px solid var(--red);border-radius:3px;padding:3px 8px;background:var(--paper);transform:rotate(-1.5deg);white-space:normal}
+.tp-tag{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.tp-adv{font-size:15px;line-height:1.5;color:var(--ink)}
+.tp-head{display:flex;flex-direction:column;gap:6px;padding:2px 0}
+.tp-head .tp-adv{color:var(--muted)}
+.tp-tip{background:var(--kraft3);border:1.5px dashed var(--edge);color:var(--ink);border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.5}
+.tp-tiph{display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red-ink);margin-bottom:2px}
+.tp-rank{min-width:30px;height:30px;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:2.5px solid var(--ink);color:var(--ink);font-family:var(--f-mono);font-weight:700;font-size:14px;padding:0 4px}
+.tp-rank.sm{min-width:28px;height:28px;font-size:13px}
+/* carte « dossier » : tampon du piège à cheval sur le bord */
+.tp-top{position:relative;margin-top:16px;padding-top:26px;border:2px solid var(--ink);box-shadow:var(--shadow);gap:12px}
+.tp-stamp{position:absolute;top:-15px;left:12px;max-width:calc(100% - 24px);transform:rotate(-2.5deg);background:var(--paper);border:2.5px solid var(--red);color:var(--red);font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;padding:3px 10px;border-radius:3px}
+.tp-toph{display:flex;align-items:center;gap:12px}
+.tp-toph .tp-rank{width:auto;height:auto;border-radius:4px;padding:3px 7px}
+.tp-big{font-family:var(--f-display);font-size:40px;font-weight:700;line-height:1;color:var(--red-ink)}
+.tp-big small{font-size:22px}
+.tp-bigl{font-family:var(--f-mono);font-size:13px;color:var(--muted);line-height:1.35}
+/* barres : 12 px, valeur écrite à côté, trait encre = moyenne */
+.tp-bar{position:relative;height:12px;border-radius:2px;background:var(--line2);margin:4px 0}
+.tp-bar > i{display:block;height:12px;border-radius:2px;background:var(--navy)}
+.tp-bar.hi > i{background:var(--red)}
+.tp-bar.lo > i{background:var(--green)}
+.tp-bar.mute > i{background:repeating-linear-gradient(135deg,var(--edge) 0 4px,transparent 4px 8px)}
+.tp-bar > span{position:absolute;top:-5px;width:3px;height:22px;margin-left:-1.5px;background:var(--ink);border-radius:1px}
+.tp-avg{gap:8px}
+.tp-legend{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink)}
+.tp-mk{flex:none;width:3px;height:20px;background:var(--ink);border-radius:1px;margin:0 6px}
+.tp-list{gap:6px}
+.tp-row summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.tp-row summary::-webkit-details-marker{display:none}
+.tp-rh{display:flex;align-items:center;gap:10px}
+.tp-rn{flex:1;min-width:0;font-size:16px;font-weight:700}
+.tp-rv{font-family:var(--f-mono);font-size:14px;font-weight:700}
+.tp-chev{display:inline-flex;transition:transform .2s}
+.tp-row[open] .tp-chev{transform:rotate(90deg)}
+.tp-row[open] .tp-rn{color:var(--navy)}
+.tp-row .btn svg,.tp-top .btn svg{vertical-align:-4px}
+.tp-disc{gap:10px}
+.tp-prog{display:flex;align-items:center;gap:10px;width:100%}
+.tp-prog .bar{flex:1;height:10px;border-radius:2px}
+.tp-card{text-align:left;width:100%;align-items:stretch;color:var(--ink);border:1.5px solid var(--line)}
+button.tp-card:hover{border-color:var(--ink)}
+.tp-ico{color:var(--red);border-color:var(--red)}
+.tp-minis{gap:8px}
+.tp-mini{display:flex;align-items:center;gap:10px;min-height:32px}
+.tp-mn{font-size:16px;font-weight:700}
+.tp-red{color:var(--red-ink);font-family:var(--f-mono);font-size:14px;font-weight:700}
+.tp-sum{gap:10px;border:2px solid var(--ink)}
+@media (prefers-reduced-motion: reduce){.tp-chev{transition:none}}
+/* ----- Programme ----- */
+.pl-card{gap:12px}
+.pl-head{display:flex;align-items:center;gap:12px}
+.pl-ico{color:var(--ink)}
+.pl-p{font-size:16px;line-height:1.5}
+.pl-hint{font-size:14px;color:var(--muted);line-height:1.45}
+.pl-date{max-width:240px;color-scheme:light dark;border:2px solid var(--ink)}
+.pl-track{display:flex;flex-direction:column;gap:6px}
+.pl-ph{min-height:52px;padding:8px 12px}
+.pl-ph b{font-size:15px}
+.pl-ph small{font-size:13.5px}
+.pl-ph .dot{width:28px;height:28px;font-size:14px}
+.pl-ph.todo b{color:var(--muted)}
+.pl-wk{border-top:1.5px dashed var(--edge);padding-top:12px}
+.pl-goals{display:flex;flex-direction:column;gap:8px}
+.pl-goal{gap:12px}
+.pl-goal.done{cursor:default}
+.pl-goal.todo:hover{border-color:var(--ink);border-style:solid}
+.pl-goal .mis-end{font-size:14px;white-space:nowrap}
+.pl-goal.todo .mis-end{color:var(--ink)}
+.pl-goal .dot svg,.pl-ph .dot svg,.pl-mis .dot svg{width:16px;height:16px}
+.pl-tip{background:var(--kraft3);border:1.5px dashed var(--edge);border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.5}
+.pl-report{display:flex;flex-direction:column;gap:6px;border-top:1.5px dashed var(--edge);padding-top:12px}
+.pl-rep{min-height:200px;font-size:14px;font-family:var(--f-mono);background:var(--paper)}
+.pl-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:1.5}
+.pl-dday{border:2px solid var(--ink);box-shadow:var(--shadow)}
+.pl-jj{align-self:flex-start;font-size:15px}
+.pl-mis .mis-end svg{display:block}

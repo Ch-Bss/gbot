@@ -1,0 +1,60 @@
+# Saving Private GBOT — atelier
+
+Application d'entraînement quotidien au TOEIC® L&R, avec oral et écrit en option, pour des élèves francophones débutants à intermédiaires. Tout est dans ce dossier : programme, questions, sons, photos, outils, essais.
+
+TOEIC® is a registered trademark of ETS. This app is not endorsed or approved by ETS.
+
+## Dossiers
+
+| Dossier | Contenu |
+|---|---|
+| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3), `img/` (photos) |
+| `site/` | Ce que le site installable ajoute : icônes, polices, copie hors ligne (`sw.js`), mises à jour (`site.js`) |
+| `tools/construire.py` | Assemble les deux versions dans `dist/` (jamais modifié à la main, non versionné) |
+| `tests/` | Essais automatiques |
+
+## Fabriquer
+
+```
+python3 tools/construire.py tout
+```
+
+- `dist/site` : site installable et hors ligne, à déposer tel quel sur un hébergement statique (GitHub Pages).
+- `dist/claude` : même application pour une page claude.ai.
+
+Avant chaque publication, changer `APP_VERSION` dans `src/js/core.js`.
+
+## Vérifier
+
+```
+node tests/simulation.js 10       54 jours d'élèves simulés, sept niveaux : difficulté, score, révisions, durée
+node tests/pieges.js 20           « Mes pièges » : fausses alertes et points faibles repérés
+python3 tests/parcours.py         parcours complet dans un téléphone simulé, puis réseau coupé
+python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
+python3 tests/maj.py              arrivée d'une nouvelle version sans couper une série
+python3 tests/migration.py <dossier de l'ancienne version>   aucune progression perdue, retour arrière possible
+xvfb-run -a -s "-screen 0 1400x1100x24" python3 tests/webkit.py   le même parcours dans WebKit, le moteur de Safari
+```
+
+Il faut Node, Python 3, `playwright` et Google Chrome ; pour WebKit, `webkit2gtk-driver`, `xvfb` et `selenium`. Dix élèves simulés par niveau au moins : en dessous, le hasard fait échouer des contrôles. Ces essais ne remplacent pas un vrai téléphone.
+
+## Revenir en arrière
+
+Chaque version publiée est un « commit ». Pour revenir à la précédente : reprendre ce commit, reconstruire, publier. Les sauvegardes des élèves restent lisibles dans les deux sens (contrôlé par `tests/migration.py`).
+
+## Où changer quoi
+
+| Pour… | Fichier |
+|---|---|
+| le dosage de la mission, l'écran d'entrée, l'installation | `src/js/mission.js` |
+| le tirage des questions, le score, la Part 7 | `src/js/engine.js` |
+| les révisions (nouvelles cartes par jour : `NEW_MAX`) | `src/js/review.js` |
+| les pièges | `src/js/traps.js` |
+| les examens blancs | `src/js/mock.js` |
+| une question | `src/content/` : l'identifiant (`p7-213`) se retrouve par recherche |
+
+Modifier une phrase enregistrée oblige à refaire son enregistrement et `src/content/audio-index.js`.
+
+## Sources
+
+Questions, fiches et textes originaux, au format de l'examen, rédigés avec Claude ; aucun texte repris d'ETS. Photos : Pexels, numéro de chaque photo dans `src/content/` (champ `credit`). Voix : Kokoro (synthèse). Polices : Stardos Stencil, Courier Prime, Source Sans 3.

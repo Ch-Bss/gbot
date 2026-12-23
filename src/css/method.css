@@ -1,0 +1,231 @@
+/* ===== V4 · Fiches méthode (préfixe ms-) · charte « dossier de campagne » =====
+   Aussi utilisés par drills / traps / plan (mêmes fichiers de l'agent C) : .ms-st (tampon d'état), .ms-p (texte courant). */
+.ms{gap:16px}
+.ms .h1{font-size:30px}
+.ms-top{display:flex;gap:12px;align-items:center}
+.ms-p{font-size:15px;line-height:1.5;color:var(--ink)}
+.ms .close svg{width:22px;height:22px}
+
+/* Tampon d'état (machine à écrire, bordé, légèrement incliné) : .todo pointillés, .read encre, .ok kaki, .ko rouge */
+.ms-st{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.15;padding:3px 7px;border:2px solid var(--ink);border-radius:3px;color:var(--ink);transform:rotate(-3deg);white-space:nowrap}
+.ms-st svg{flex:none}
+.ms-st.todo{border-style:dashed;border-color:var(--edge);color:var(--muted);transform:none}
+.ms-st.ok{border-color:var(--navy);color:var(--navy)}
+.ms-st.ko{border-color:var(--red);color:var(--red-ink)}
+
+/* ----- Liste : le classeur ----- */
+.ms-intro{gap:12px}
+.ms-count{display:flex;gap:6px 22px;align-items:baseline;flex-wrap:wrap;font-family:var(--f-mono);font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.ms-count b{font-family:var(--f-display);font-size:26px;color:var(--ink);letter-spacing:0;margin:0 1px 0 4px}
+.ms-count.sm b{font-size:20px}
+.ms-segs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.ms-segs i{height:12px;border-radius:2px;border:1.5px dashed var(--edge);display:flex;align-items:center;justify-content:center}
+.ms-segs i.read{background:var(--muted);border:1.5px solid var(--muted)}
+.ms-segs i.ok{background:var(--navy);border:1.5px solid var(--navy);color:var(--on-navy)}
+.ms-allread{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--green-ink)}
+.ms-group{display:flex;flex-direction:column;margin-top:8px}
+.ms-gh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+/* onglet du classeur, posé sur la pochette */
+.ms-gtab{margin:0;font-family:var(--f-display);font-size:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--kraft2);border:2px solid var(--ink);border-bottom:none;border-radius:8px 8px 0 0;padding:6px 14px 4px;position:relative;top:2px;line-height:1.1}
+.ms-gsub{font-family:var(--f-mono);font-size:13px;color:var(--muted);padding:10px 0 2px;letter-spacing:.02em}
+.ms-gsub + .ms-row{border-top:none}
+.ms-off{margin-bottom:6px}
+.ms-rows{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:0 10px 10px 10px;padding:0 14px;box-shadow:var(--shadow)}
+.ms-group.off .ms-rows{border-color:var(--edge);box-shadow:none}
+.ms-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1.5px dashed var(--edge);border-radius:0;padding:12px 0;min-height:68px;color:var(--ink)}
+.ms-rows > .ms-row:first-child{border-top:none}
+.ms-row:hover .ms-rn{text-decoration:underline;text-underline-offset:3px}
+.ms-badge{width:46px;height:46px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--kraft3);border:2px solid var(--ink);color:var(--ink);font-family:var(--f-mono);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.ms-badge.sw{font-size:12px;letter-spacing:-.02em}
+.ms-row.ok .ms-badge{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.ms-rt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.ms-rn{font-size:17px;font-weight:700;line-height:1.25}
+.ms-rsub{font-size:14px;color:var(--muted);line-height:1.35}
+.ms-rs{flex-shrink:0}
+.ms-weak{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-mono);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--red-ink)}
+
+/* ----- Fiche : en-tête ----- */
+.ms-sheet{gap:18px}
+.ms-gate{background:var(--navy-tint);border:2px solid var(--navy);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;line-height:1.5}
+.ms-gate-h{font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.ms-hero{display:flex;flex-direction:column;gap:8px}
+.ms-file{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted);border-bottom:1.5px dashed var(--edge);padding-bottom:8px;margin-bottom:4px}
+.ms-hero .h1{font-size:30px;line-height:1.05}
+.ms-facts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.ms-fact{display:inline-flex;align-items:center;gap:5px}
+.ms-hst{margin-left:auto}
+.ms-hst .ms-st{font-size:14px;padding:3px 9px;border-width:2.5px}
+.ms-goal{margin:0;font-size:17px;line-height:1.55}
+/* « Ton réflexe » : carte encre à ombre dure, comme la mission en cours de la maquette */
+.ms-reflex{background:var(--card);border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ms-rx-h{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red-ink)}
+.ms-reflex p{margin:0;font-size:18px;font-weight:600;line-height:1.45}
+/* onglets du classeur (aller à une section) */
+.ms-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--ink);padding:0 2px}
+.ms-nav::-webkit-scrollbar{display:none}
+.ms-tab{flex-shrink:0;min-height:44px;padding:0 10px;border:1.5px solid var(--edge);border-bottom:none;border-radius:8px 8px 0 0;background:var(--kraft3);color:var(--ink);font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.ms-tab:hover{background:var(--card);border-color:var(--ink)}
+/* Interrupteur des traductions */
+.ms-sw{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 8px 6px 14px;font-size:14px;font-weight:700;min-height:44px}
+.ms-sw-t{width:36px;height:22px;border-radius:11px;background:var(--line);position:relative;transition:background .2s}
+.ms-sw-t i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--card);transition:left .2s}
+.ms-sw[aria-pressed="true"] .ms-sw-t{background:var(--navy)}
+.ms-sw[aria-pressed="true"] .ms-sw-t i{left:17px;background:var(--on-navy)}
+/* Titres de section : filet pointillé, étiquette machine à écrire, titre pochoir */
+.ms-sh{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:14px 2px 0;border-top:1.5px dashed var(--edge);scroll-margin-top:16px}
+.ms-sh.row-x{flex-direction:row;justify-content:space-between;align-items:flex-end;gap:10px}
+.ms-sh .h2{font-size:24px}
+/* À l'examen */
+.ms-exam{padding:0;gap:0;background:var(--kraft3);border-style:dashed;border-color:var(--edge)}
+.ms-exam summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;min-height:60px}
+.ms-exam summary::-webkit-details-marker{display:none}
+.ms-exam-h{font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ms-chev{color:var(--ink);display:inline-flex;transition:transform .2s;flex-shrink:0}
+.ms-exam[open] .ms-chev{transform:rotate(90deg)}
+.ms-dots{margin:0;padding:0 16px 16px 34px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.55}
+.ms-dots li::marker{color:var(--navy)}
+/* Réflexes : étapes à pastilles, reliées par un trait pointillé */
+.ms-steps{list-style:none;margin:0;padding:18px 16px;gap:0}
+.ms-steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;position:relative;padding-bottom:20px}
+.ms-steps li:last-child{padding-bottom:0}
+.ms-steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:36px;bottom:4px;border-left:2px dashed var(--edge)}
+.ms-dn{width:32px;height:32px;background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-size:16px}
+.ms-steps b{display:block;font-size:17px;line-height:1.3;padding-top:4px}
+.ms-steps p{margin:4px 0 0;font-size:16px;line-height:1.55;color:var(--ink)}
+/* Pièges : carte dossier avec tampon « PIÈGE n » à cheval sur le bord */
+.ms-trap{gap:10px;position:relative;margin-top:14px;padding-top:24px}
+.ms-tn{position:absolute;top:-14px;left:12px;transform:rotate(-3deg);background:var(--paper);border:2.5px solid var(--red);color:var(--red);font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;padding:2px 10px;border-radius:3px}
+.ms-trap h3{margin:0;font-family:var(--f-sans);font-size:20px;font-weight:700;line-height:1.25}
+.ms-trap > p{margin:0;font-size:16px;line-height:1.55}
+.ms-ex{display:flex;flex-direction:column;gap:8px;margin-top:2px;background:var(--paper);border:1.5px dashed var(--edge);border-radius:8px;padding:8px}
+.ms-l{display:flex;align-items:flex-start;gap:10px;padding:8px 8px 8px 10px;border-radius:8px;font-size:16px;line-height:1.5}
+.ms-en{font-size:17px}
+.ms-en i{font-style:normal}
+.ms-l.ctx .ms-en{font-weight:600}
+.ms-l.note .ms-en{font-size:15px;font-weight:400;color:var(--muted)}
+.ms-l.ko{background:var(--card);border:2px solid var(--red)}
+.ms-l.ko .ms-en i,.ms-l.ko .ms-en b,.ms-l.ko .ms-en.raw{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px}
+.ms-l.ok{background:var(--green-soft);border:2px solid var(--green);color:var(--green-ink)}
+.ms-l.ok .ms-en{font-weight:700}
+.ms-lt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.ms-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ms-l.ok .ms-tag{color:var(--green-ink)}
+.ms-l.ko .ms-tag svg{color:var(--red)}
+.ms-l.ko .ms-tag{color:var(--red-ink)}
+.ms-fr{font-size:15px;line-height:1.45;color:var(--muted);font-weight:400}
+.ms-l.ok .ms-fr{color:var(--green-ink)}
+.ms-fr i,.ms-fr b{font-style:normal;font-weight:400;text-decoration:none}
+.ms-frblock{font-size:15px;line-height:1.5;color:var(--muted);border-top:1.5px dashed var(--edge);padding:8px 2px 2px}
+.ms-ex .ms-frblock{margin:0 4px}
+.ms-exfoot{display:flex;justify-content:flex-end}
+.ms-frbtn{display:inline-flex;align-items:center;gap:8px;border:none;background:none;color:var(--ink);font-size:15px;font-weight:600;padding:8px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ms-frk{font-family:var(--f-mono);font-size:11px;font-weight:700;border:1.5px solid currentColor;border-radius:3px;padding:0 3px;text-decoration:none;line-height:1.3}
+/* Boutons d'écoute : cercle net de 44 px, haut-parleur */
+.ms-play{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:15px;font-weight:700;padding:0}
+.ms-play .ms-pi{display:inline-flex}
+.ms-play .ms-pi svg{width:20px;height:20px}
+.ms-play:hover{background:var(--kraft3)}
+.ms-play.big,.ms-play.soft{height:48px;padding:0 18px 0 14px;font-size:16px}
+.ms-play.big{background:var(--navy);border-color:var(--navy);color:var(--on-navy);box-shadow:0 3px 0 var(--btn-edge)}
+.ms-play.big.soft{background:transparent;border-color:var(--ink);color:var(--ink);box-shadow:none}
+.ms-play.on{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:none}
+.ms-play.on .ms-pi svg{width:16px;height:16px}
+.ms-listen{display:flex;gap:10px;flex-wrap:wrap}
+/* Démo */
+.ms-demo{gap:14px}
+.ms-how{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.ms-qh{display:block;font-family:var(--f-mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--edge);padding-bottom:4px;margin-bottom:6px}
+.ms-q{font-size:17px;line-height:1.6;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:10px 14px 12px;overflow-wrap:anywhere;transform:rotate(-.4deg)}
+.ms-q i{font-style:normal}
+.ms-model{font-size:16px;line-height:1.65;background:var(--green-soft);color:var(--ink);border:2px solid var(--green);border-radius:8px;padding:10px 14px 14px;overflow-wrap:anywhere}
+.ms-model .ms-qh{color:var(--green-ink);border-color:var(--green)}
+.ms-scene{margin:0}
+.ms-opt{justify-content:flex-start;gap:12px;align-items:flex-start;text-align:left;padding:10px 12px;min-height:52px}
+.ms-ol{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:14px;font-weight:700;margin-top:-1px}
+.ms-ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.4;padding-top:2px}
+.ms-om{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-mono);font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ms .opt.ko{text-decoration:none;background:var(--card);color:var(--ink)}
+.ms .opt.ko .ms-otx{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.ms .opt.ko .ms-om,.ms .opt.ko .ms-ol{color:var(--red-ink)}
+.ms .opt.ok .ms-ol{background:var(--green);border-color:var(--green);color:var(--card)}
+.ms-verdict{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.5;border:2px solid}
+.ms-vk{flex:none;margin-top:2px}
+.ms-verdict.ok{background:var(--green-soft);color:var(--green-ink);border-color:var(--green)}
+.ms-verdict.ko{background:var(--card);color:var(--red-ink);border-color:var(--red)}
+.ms-why{display:flex;flex-direction:column;gap:10px;border-top:1.5px dashed var(--edge);padding-top:14px}
+.ms-walk,.ms-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.55}
+.ms-walk li{display:flex;gap:10px;align-items:flex-start}
+.ms-wl{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:14px;font-weight:700;border:2px dashed var(--edge);color:var(--muted)}
+.ms-walk li.ok .ms-wl{border:2px solid var(--green);background:var(--green);color:var(--card)}
+.ms-walk .ms-wl + .ms-wl{margin-left:-14px;background:var(--card)}
+.ms-walk li.ans{font-weight:700;color:var(--green-ink)}
+.ms-walk li.ans .ms-wl{border:2px solid var(--green);background:var(--green-soft);color:var(--green-ink)}
+.ms-ticks li{display:flex;gap:10px;align-items:flex-start}
+.ms-tick{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--green-soft);color:var(--green-ink);border:1.5px solid var(--green);margin-top:1px}
+.ms-demo .btn svg,.ms-quiz .btn svg{vertical-align:-4px;margin-right:6px}
+/* Mots utiles et lexique : tableau tapé à la machine */
+.ms-words,.ms-terms{padding:4px 16px 8px;gap:0}
+.ms-wh{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 0 8px;border-bottom:2px solid var(--ink)}
+.ms-w{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1.5px dashed var(--edge);min-height:64px}
+.ms-wh + .ms-w{border-top:none}
+.ms-wt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ms-wen{font-size:17px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.ms-wfr{font-size:15px;color:var(--muted);line-height:1.4}
+.ms-whd{display:none}
+@media (min-width:520px){
+  .ms-wt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:baseline}
+  .ms-whm{display:none}
+  .ms-words .ms-wh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px}
+  .ms-whd{display:inline}
+}
+/* Repère de temps */
+.ms-time{display:flex;gap:12px;align-items:flex-start;background:var(--kraft3);border:1.5px dashed var(--edge);border-radius:10px;padding:14px 16px;margin-top:6px}
+.ms-ti{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ms-time p{margin:4px 0 0;font-size:16px;line-height:1.55;color:var(--ink)}
+/* Mots techniques : un mot par ligne, explication au toucher */
+.ms-terms details{border-top:1.5px dashed var(--edge)}
+.ms-terms .ms-wh + details{border-top:none}
+.ms-terms summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 0;cursor:pointer;font-weight:700;color:var(--ink);font-size:16px}
+.ms-terms summary::-webkit-details-marker{display:none}
+.ms-terms details[open] .ms-chev{transform:rotate(90deg)}
+.ms-terms details[open] summary{color:var(--navy)}
+.ms-terms p{margin:0 0 14px;font-size:15px;line-height:1.55}
+/* Quiz */
+.ms-quiz{gap:20px}
+.ms-qz{display:flex;flex-direction:column;gap:10px}
+.ms-qz + .ms-qz{border-top:1.5px dashed var(--edge);padding-top:18px}
+.ms-qq{margin:0;display:flex;gap:12px;font-size:17px;font-weight:700;line-height:1.45}
+.ms-qq .dot{margin-top:-2px}
+.ms-qq .dot svg{width:16px;height:16px}
+.ms-qq .dot.ms-qok{background:var(--green);border-color:var(--green);color:var(--card)}
+.ms-qq .dot.ms-qko{border-color:var(--red);color:var(--red)}
+.ms-quiz .opt{font-size:16px}
+.ms-qx{border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.5;background:var(--paper);border:1.5px solid var(--line)}
+.ms-qx.ok b{color:var(--green-ink)}
+.ms-qx.ko b{color:var(--red-ink)}
+.ms-res{display:flex;align-items:center;gap:16px;border-radius:10px;padding:14px 16px;border:2px solid var(--ink);background:var(--paper)}
+.ms-score{font-family:var(--f-display);font-size:40px;font-weight:700;line-height:1;flex-shrink:0}
+.ms-score small{font-size:22px;color:var(--muted)}
+.ms-res .ms-st{align-self:flex-start;font-size:14px}
+.ms-best{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+/* Pied de fiche */
+.ms-foot{gap:10px;margin-top:8px;border-top:1.5px dashed var(--edge);padding-top:18px}
+.ms-done{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:6px 0 4px}
+.ms-done .ms-st{font-size:14px;padding:4px 10px;border-width:2.5px}
+.ms-link{display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:8px 0;min-height:44px;color:var(--ink);font-size:15px;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px}
+/* ----- Accès ----- */
+.ms-card{border:1.5px solid var(--line);width:100%;text-align:left;gap:10px;color:var(--ink)}
+.ms-card:hover{border-color:var(--ink)}
+.ms-card-h{display:flex;align-items:center;gap:12px;width:100%}
+.ms-card-t{font-size:17px;font-weight:700;line-height:1.25}
+.ms-ico{width:36px;height:36px}
+.ms-go{display:inline-flex;color:var(--ink);flex-shrink:0}
+.ms-mis .dot svg{width:16px;height:16px}
+.ms-mis .mis-end svg{display:block}
+.ms-mis b{overflow-wrap:anywhere}
+/* lien sous une correction : compact, net, cible de 44 px */
+.ms-xlink{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);font-size:15px;font-weight:700;text-align:left}
+.ms-xlink:hover{background:var(--kraft3)}
+.ms-swcard{gap:8px}
+.ms-swcard .ms-rows{border:none;border-radius:0;box-shadow:none;background:none;padding:0}
+@media (prefers-reduced-motion: reduce){.ms-sw-t,.ms-sw-t i,.ms-chev{transition:none}}
