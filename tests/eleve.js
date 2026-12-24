@@ -11,7 +11,7 @@ function make(seed) {
   const M = Object.create(Math); for (const k of Object.getOwnPropertyNames(Math)) M[k] = Math[k]; M.random = rnd;
   const ctx = { console, Date: FD, Math: M, setInterval: () => 0, setTimeout: () => 0, clearTimeout: () => 0, clearInterval: () => 0, navigator: {}, NodeFilter: { SHOW_TEXT: 4 }, location: { hash: '' }, history: { replaceState() { } }, localStorage: { getItem: k => store[k] ?? null, setItem(k, v) { store[k] = v; } }, btoa: x => Buffer.from(x, 'binary').toString('base64'), atob: x => Buffer.from(x, 'base64').toString('binary'), escape, unescape, URL };
   ctx.document = { querySelector: () => el(), querySelectorAll: () => [], getElementById: () => null, createElement: () => el(), createTreeWalker: () => ({ nextNode: () => null }), addEventListener() { }, body: el(), documentElement: Object.assign(el(), { dataset: {} }) };
-  ctx.window = ctx; ctx.scrollTo = () => { }; ctx.addEventListener = () => { }; ctx.Audio = function () { return { play() { }, pause() { } }; };
+  ctx.window = ctx; ctx.scrollTo = () => { }; ctx.addEventListener = () => { }; ctx.Audio = function () { return { play() { }, pause() { } }; }; ctx.Image = function () { };
   vm.createContext(ctx);
   if (!make.code) {
     let c = ''; for (const f of srcs) { if (f === 'js/boot.js') continue; c += '\n;' + fs.readFileSync(root + f, 'utf8').replace(/^'use strict';/m, ''); }
