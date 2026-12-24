@@ -1,0 +1,75 @@
+/* Examen blanc au rythme réel (js/exam.js) : même papier que les séries, options plus serrées pour garder trois questions sous les yeux */
+.ex .r-opts{gap:7px}
+.ex .r-opt{min-height:46px;padding:7px 10px;gap:10px}
+.ex .r-let{width:28px;height:28px;font-size:15px}
+.ex .r-letters .r-opt{min-height:72px}
+.ex .r-letters .r-let{width:auto;height:auto;font-size:32px}
+.ex .r-q + .r-q{padding-top:14px}
+.ex .r-stem{margin:0;font-size:17px;line-height:1.4}
+.ex .r-q{scroll-margin:12px 0 96px}
+.ex .r-q.ex-now .r-num{padding:0 6px;margin:0 -3px 0 -6px;border-radius:3px;background:var(--navy);color:var(--on-navy)}
+.ex .r-clock.low{color:var(--red-ink)}
+/* consignes en début de partie */
+.ex-prep{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:8px;background:var(--navy);color:var(--on-navy);font-size:16px;line-height:1.4}
+.ex-prep strong{font-family:var(--f-display);font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+/* bas de l'écran : compte à rebours ou écoute */
+.ex-cd{flex:none;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--ink);border-radius:50%;background:var(--card);font-family:var(--f-mono);font-size:20px;font-weight:700}
+.ex-cd.hot{border-color:var(--red);color:var(--red-ink)}
+/* Reading : grille, marque, navigation */
+.ex-grid{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font-family:var(--f-mono);font-size:14px;font-weight:700}
+.ex-stem{display:flex;align-items:flex-start;gap:4px}
+.ex-stem .r-stem{flex:1;min-width:0}
+.ex-flag{flex:none;width:44px;height:44px;margin:-10px -10px -8px 0;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--muted)}
+.ex-flag svg{width:21px;height:21px}
+.ex-flag.on{color:var(--red)}
+.ex-flag.on svg path{fill:currentColor}
+.ex-nav{display:flex;gap:8px;align-items:center}
+.ex-nav .btn{min-height:50px;padding-left:12px;padding-right:12px;width:auto}
+.ex-nav .btn.grow{flex:1}
+.ex-nav .btn:disabled{opacity:.4}
+.ex-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px}
+.ex-cells button{position:relative;min-height:44px;border:1.5px dashed var(--edge);border-radius:6px;background:var(--paper);color:var(--ink);font-family:var(--f-mono);font-size:15px;font-weight:700}
+.ex-cells button.ok{border-style:solid;border-color:var(--navy);background:var(--navy);color:var(--on-navy)}
+.ex-cells button.fl::after{content:"";position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+.ex-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.ex-leg span{display:flex;align-items:center;gap:6px}
+.ex-leg i{width:16px;height:16px;border:1.5px dashed var(--edge);border-radius:4px}
+.ex-leg i.ok{border:none;background:var(--navy)}
+.ex-leg i.fl{width:12px;height:12px;border:none;border-radius:50%;background:var(--red)}
+/* débriefing */
+.ex-rep{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.ex-miss{color:var(--red-ink);font-weight:700}
+.ex-see{gap:10px;padding-top:4px}
+.ex-see .btn{align-self:flex-start}
+/* accueil des examens et format */
+.ex-fmt{gap:8px}
+.ex-fmt .t-opt{min-height:60px}
+.ex-more{padding:0 16px}
+.ex-more summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;cursor:pointer;list-style:none;font-size:16px}
+.ex-more summary::-webkit-details-marker{display:none}
+.ex-morein{gap:12px;padding:4px 0 16px}
+/* score officiel saisi, à côté de l'estimation */
+.of-row{display:flex;align-items:center;gap:12px;padding-top:12px;border-top:1.5px dashed var(--edge)}
+.of-row b{font-size:17px}
+.of-row small{display:block;font-size:14px;line-height:1.4;color:var(--muted)}
+.of-row .btn{width:auto;flex:none}
+.of-form{gap:12px;padding-top:12px;border-top:1.5px dashed var(--edge)}
+.of-form label{display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:600}
+.of-form .field{width:100%;min-width:0}
+.of-err{color:var(--red-ink);font-size:15px;font-weight:600}
+/* rappel quotidien */
+.rp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.rp-row select{min-height:48px;font-size:17px}
+.rp-mis{flex-wrap:wrap}
+.rp-act{display:flex;gap:8px;width:100%;padding-left:44px}
+.rp-act .btn{width:auto;flex:0 1 auto;padding-left:16px;padding-right:16px}
+a.btn{text-decoration:none}
+.ex-ko .r-row.ok{display:none}
+.ex-filt .chip{min-height:44px;font-weight:600}
+/* mode d'emploi */
+.ad-in p{margin:0;font-size:16px;line-height:1.5}
+.ad-pb{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.45}
+.ad-pb span{color:var(--muted)}
+.ad-open{display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;text-align:left;color:var(--ink);font:inherit}
+.ad-open b{display:block;font-size:17px}
+.ad-open small{display:block;font-size:14px;color:var(--muted)}

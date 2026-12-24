@@ -48,7 +48,7 @@ function planWeekStats(week) {
   const traps = week.reduce((s, d) => s + (P.traps[d] || 0), 0);
   const mocks = (S.mocks || []).filter(m => inW(m.d));
   const sw = S.sw && S.sw.done && !Array.isArray(S.sw) ? Object.values(S.sw.done).reduce((s, h) => s + (h || []).filter(e => inW(e.d)).length, 0) : 0;
-  return { sets, q, c, active, ear, earN, read, quizW, mastered, readAll, traps, full: mocks.filter(m => !m.half).length, half: mocks.length, sw };
+  return { sets, q, c, active, ear, earN, read, quizW, mastered, readAll, traps, full: mocks.filter(m => !m.half && m.fmt !== 'msa').length, half: mocks.length, sw };
 }
 const PLAN_SHEETS = () => (BANK.method || []).length || 11;
 /* Objectifs de la semaine selon la phase. have/need, action pour s'y mettre. */
@@ -57,7 +57,7 @@ function planGoals(ph, w, dl, week) {
   /* jours disponibles cette semaine : la semaine de l'examen s'arrête la veille */
   const exIdx = S.examDate ? week.indexOf(S.examDate) : -1;
   const avail = exIdx >= 0 ? exIdx : 7;
-  const cap = n => Math.max(1, Math.min(n, avail));
+  const cap = n => Math.max(1, Math.min(n, avail)), msa = S.examFmt === 'msa';
   const G = [];
   const sets = { 1: 5, 2: 5, 3: 6 }[ph.k];
   G.push({ id: 'sets', l: `${cap(sets)} missions`, h: 'Une par jour, environ 20 minutes.', have: w.sets, need: cap(sets), to: 'today' });
@@ -70,10 +70,11 @@ function planGoals(ph, w, dl, week) {
     if (!allMastered) G.push({ id: 'quiz', l: '2 quiz de fiche réussis', h: 'Les réflexes de chaque partie : lis la fiche, puis réussis son quiz.', have: w.quizW, need: 2, to: 'method' });
     else G.push({ id: 'read', l: '1 fiche relue', h: 'Toutes tes fiches sont maîtrisées : relis celle de ta partie la plus faible.', have: w.read, need: 1, to: 'method' });
     G.push({ id: 'traps', l: '2 entraînements sur mes pièges', h: '10 questions ciblées sur un type de piège.', have: w.traps, need: 2, to: 'traps' });
-    G.push({ id: 'mock', l: '1 demi-examen blanc', h: "100 questions en 1 heure, aux conditions de l'examen.", have: w.half, need: 1, to: 'mock' });
+    G.push({ id: 'mock', l: msa ? "1 examen blanc d'une heure" : '1 demi-examen blanc', h: `${msa ? 90 : 100} questions en 1 heure, au rythme de l'examen.`, have: w.half, need: 1, to: 'mock' });
     G.push({ id: 'ear', l: 'Oreille : 2 jours', h: '5 minutes de paires de sons ou de dictée.', have: w.ear, need: cap(2), to: 'listen' });
   } else {
-    if (dl > 3) G.push({ id: 'mock', l: '1 examen blanc complet', h: "200 questions en 2 heures : l'entraînement le plus proche du jour J.", have: w.full, need: 1, to: 'mock' });
+    if (dl > 3) G.push(msa ? { id: 'mock', l: `${cap(2)} examen${cap(2) > 1 ? 's' : ''} blanc${cap(2) > 1 ? 's' : ''} d'une heure`, h: "90 questions : l'entraînement le plus proche du jour J.", have: w.half, need: cap(2), to: 'mock' }
+      : { id: 'mock', l: '1 examen blanc complet', h: "200 questions en 2 heures : l'entraînement le plus proche du jour J.", have: w.full, need: 1, to: 'mock' });
     G.push({ id: 'traps', l: '2 entraînements sur mes pièges', h: 'Tes pièges en priorité : ce sont les points les plus rapides à gagner.', have: w.traps, need: 2, to: 'traps' });
     G.push({ id: 'ear', l: 'Oreille : 3 jours', h: "5 minutes pour garder l'oreille chaude.", have: w.ear, need: cap(3), to: 'listen' });
   }
@@ -109,7 +110,7 @@ function planReport() {
   }
   L.push(`Fiches méthode : ${w.read} lue${w.read > 1 ? 's' : ''} cette semaine · ${w.mastered} / ${PLAN_SHEETS()} maîtrisée${w.mastered > 1 ? 's' : ''}`);
   L.push(`Oreille : ${w.ear} jour${w.ear > 1 ? 's' : ''}${w.earN ? ` · ${w.earN} exercice${w.earN > 1 ? 's' : ''}` : ''}`);
-  if (w.half) L.push(`Examen blanc : ${(S.mocks || []).filter(m => st.week.includes(m.d)).map(m => (m.half ? 'demi ' : 'complet ') + m.total).join(' · ')}`);
+  if (w.half) L.push(`Examen blanc : ${(S.mocks || []).filter(m => st.week.includes(m.d)).map(m => (m.fmt === 'msa' ? '1 h ' : m.half ? 'demi ' : 'complet ') + m.total).join(' · ')}`);
   if (st.goals.length) L.push(`Objectifs de la semaine : ${st.done} / ${st.goals.length}`);
   if (window.trapStats) { const t = trapStats().top[0]; if (t) L.push(`Piège n°1 à abattre : ${TRAP_INFO[t.code].l.toLowerCase()}`); }
   const allDone = st.goals.length && st.done === st.goals.length;
@@ -157,6 +158,7 @@ function planCard() {
       ${planHead('Mon programme', 'Quand passes-tu le TOEIC ?')}
       <span class="pl-p">Donne la date de ta session : tu auras un programme en 3 phases et des objectifs chaque semaine, cochés tout seuls.</span>
       ${planDateInput('plandate')}
+      ${fmtCard()}
       <button class="btn ghost" data-act="plan8">Pas encore de date ? Viser dans 8 semaines</button>
     </div>`;
   }
@@ -165,6 +167,7 @@ function planCard() {
       ${planHead('Mon programme', 'Session passée')}
       <span class="pl-p">Ta session du <b>${planDay(S.examDate, true)}</b> est passée. Bravo pour le travail fait. Si tu repasses le TOEIC, indique la nouvelle date.</span>
       ${planDateInput('plandate')}
+      <button class="btn line sm" data-act="offgo">Saisir mon score officiel</button>
       ${planReportBlock()}
     </div>`;
   }
@@ -181,6 +184,7 @@ function planCard() {
   return `<div class="card pl-card" id="plan">
     ${planHead(`Mon programme · J−${dl}`, esc(ph.name), `<span class="ms-st ${all ? 'ok' : 'read'} num">${all ? plI('check', 14, 3) : ''}${st.done} / ${st.goals.length}</span>`)}
     <span class="pl-p">${esc(ph.goal)}</span>
+    ${S.examFmt ? '' : fmtCard()}
     ${planTrack(ph, dl)}
     ${tip}
     <div class="col" style="gap:8px"><span class="eyebrow pl-wk">Objectifs · semaine du ${planRange(st.week)}</span>
@@ -226,6 +230,7 @@ Object.assign(ACT, {
     go(to);
   },
   plangoto: () => go('plan'),
+  offgo: () => { UI.off = { L: '', R: '', d: S.examDate && S.examDate <= dayStr() ? S.examDate : dayStr() }; go('toeic'); const f = $('#offform'); if (f) f.scrollIntoView({ block: 'center' }); },
   plan8: () => { S.examDate = addDays(dayStr(), 56); save(); render(); toast('Date cible fixée dans 8 semaines. Tu peux la changer à tout moment.'); },
   plancopy: () => {
     const txt = planReport();
