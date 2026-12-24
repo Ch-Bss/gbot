@@ -37,11 +37,14 @@ try:
     print('Test de niveau et examen blanc'); J("beginPlacement()"); k = 0
     while J("return UI.screen") == 'run' and k < 80: J(JOUE, -1 if k % 2 else 1); k += 1
     ok(J('return UI.screen') == 'plresult', 'test de niveau terminé'); cap('10-test')
-    J("startMock();const e=document.querySelector('[data-act=mocksealed]');e&&e.click()"); time.sleep(.3)
-    if not J("return !!RUN&&RUN.mode==='mock'"): J("const b=document.querySelector('#app .btn');b&&b.click()"); time.sleep(.3)
-    k = 0
-    while J("return UI.screen==='run'&&RUN&&RUN.mode==='mock'") and k < 140: J(JOUE, -1 if k % 3 else 2); k += 1
-    ok(k > 50, f"examen blanc déroulé ({k} écrans), fin : {J('return UI.screen')}")
+    J("startMock();document.querySelector('[data-act=mocksealed]').scrollIntoView({block:'center'})"); time.sleep(.3); d.find_element('css selector', '[data-act=mocksealed]').click(); time.sleep(.4); ok(J("return RUN.x.ph.k") == 'prep', 'examen lancé sur les consignes'); cap('11-examen')
+    # trois extraits de la même planche, à la suite : chacun joué une seule fois, sans toucher, et sans relecture en voix de synthèse (défaut corrigé en 8.1)
+    J("const f=AUDIO_IDX.units,k=u=>String(f[u.id]).split(':')[1],P=BANK.units.filter(u=>u.p===2&&!u.seal),g=k(P[0]);RUN.x.blocks[0].ids=P.filter(u=>k(u)===g).slice(0,3).map(u=>u.id+'#0').concat(RUN.x.blocks[0].ids);RUN.qids=RUN.x.blocks[0].ids.concat(RUN.x.blocks[1].ids);RUN.x.u=0;window.SYN=0;const v=Voice.play;Voice.play=function(){SYN++;return v.apply(this,arguments)};RUN.x.ph.until=0")
+    t0 = time.time(); vu = set()
+    while time.time() - t0 < 75 and J("return RUN.x.u") < 3:
+        a = J("return [RUN.x.u,RUN.x.ph.k,!!Player.el&&!Player.el.paused]"); vu.add(a[0]) if a[1] == 'audio' and a[2] else None; time.sleep(.2)
+    ok(vu >= {0, 1, 2} and J("return RUN.x.u") == 3, f'trois sons enchaînés sans toucher en {time.time() - t0:.0f} s'); ok(J("return SYN") == 0, 'aucune relecture en voix de synthèse')
+    J("""(()=>{let n=0;while(RUN&&!RUN.done&&RUN.x&&n++<9){const X=RUN.x;X.blocks[X.b].ids.forEach((id,i)=>{X.sel[id]=i%3?Q[id].q.a:0});ACT.exend();if(RUN&&!RUN.done&&RUN.x.inter)ACT.exnow()}return n})()"""); ok(J('return UI.screen') == 'summary', 'examen terminé'); cap('12-resultat')
     print('Code de reprise'); d.set_script_timeout(20); code = d.execute_async_script("const f=arguments[0];packCode().then(f)"); av = J("return JSON.stringify([S.days,S.deck,S.est])")
     J("S=freshState();save()"); d.execute_async_script("const f=arguments[1];importCode(arguments[0]).then(()=>f(1),e=>f(String(e)))", code); ok(code.startswith('GBOT2:') and J("return JSON.stringify([S.days,S.deck,S.est])") == av, f'code compressé ({len(code)} caractères) : aller-retour identique')
     print('Écrans'); D = {}

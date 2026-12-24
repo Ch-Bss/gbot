@@ -14,7 +14,7 @@ function totalEst() { return (S.est.L != null && S.est.R != null) ? r5(S.est.L) 
    tant que les difficultés des questions n'ont pas été étalonnées sur de vrais candidats. */
 const SD_FLOOR = 30;
 function estPm() { const a = (S.sd && S.sd.L) || 110, b = (S.sd && S.sd.R) || 110; return r5(1.28 * Math.sqrt(a * a + b * b)); }
-function estMeasured() { return !(S.placement && S.placement.skipped) || (S.mocks && S.mocks.length > 0); }
+function estMeasured() { return !(S.placement && S.placement.skipped) || (S.mocks && S.mocks.length > 0) || (S.official && S.official.length > 0); }
 function estLabel() { const e = totalEst(); if (e == null) return ''; return estMeasured() ? `${e} ± ${estPm()}` : `≈ ${e} · non mesuré`; }
 function partAcc(p) { const x = S.parts[p]; return x.n >= 4 ? x.c / x.n : null; }
 
@@ -91,11 +91,18 @@ function buildSet(n, sections, opts = {}) {
   return out.sort((a, b) => Q[a].u.p - Q[b].u.p);
 }
 
-/* Rattrapage : au plus n erreurs de la veille, en alternant Reading et Listening, d'abord celles qui sont à la portée de l'élève */
+/* Rattrapage : au plus n erreurs, en alternant Reading et Listening, d'abord celles qui sont à la portée de l'élève.
+   Une place va aux erreurs du dernier examen blanc tant qu'il en reste (S.mockErr) ; les autres viennent de la veille. */
 function pickRetry(n) {
-  const t = dayStr(); if (!(S.retryDay && S.retryDay < t)) return [];
+  const t = dayStr(), ex = S.mockErrDay && S.mockErrDay < t ? retryFrom(S.mockErr, n) : [], hier = S.retryDay && S.retryDay < t ? retryFrom(S.retry, n) : [];
+  const used = new Set(), out = [], add = id => { if (id && out.length < n && !used.has(Q[id].u.id)) { used.add(Q[id].u.id); out.push(id); } };
+  add(ex[0]); hier.forEach(add); ex.slice(1).forEach(add);
+  if (ex.length) S.mockErr = S.mockErr.filter(id => !out.includes(id));
+  return out;
+}
+function retryFrom(list, n) {
   const by = { R: [], L: [] };
-  (S.retry || []).filter(id => Q[id] && S.tests[secOf(id)]).forEach(id => by[secOf(id)].push(id));
+  (list || []).filter(id => Q[id] && S.tests[secOf(id)]).forEach(id => by[secOf(id)].push(id));
   for (const s in by) by[s] = shuffle(by[s]).sort((a, b) => Math.max(0, Q[a].u.d - lvlFor(S.est[s])) - Math.max(0, Q[b].u.d - lvlFor(S.est[s])));
   const out = [], used = new Set();
   for (let k = 0; out.length < n && (by.R.length || by.L.length); k++) {
@@ -150,7 +157,7 @@ function playUnit(qid) {
   else Voice.play(audioLines(u), onAudioEnd);
 }
 function autoAudio() {
-  const qid = curQid(); if (!qid) return;
+  const qid = curQid(); if (!qid || RUN.x) return;
   const u = Q[qid].u;
   if (PART[u.p].s !== 'L' || !isFirstOfGroup(qid) || RUN.ans[qid]) return;
   if (isGroupPart(u)) { RUN.gp = { uid: u.id, until: Date.now() + PREVIEW_S * u.qs.length * 1000 }; if (UI.screen === 'run') render(); return; }
@@ -401,6 +408,7 @@ function viewGroup() {
   <div class="fab r-dock">${audio}<div class="r-foot">${foot}</div></div></div>`;
 }
 function viewRun() {
+  if (RUN.x) return viewExam();   /* examen blanc : js/exam.js */
   const qid = curQid(); const { u, i, q } = Q[qid];
   if (isGroupPart(u)) return viewGroup();
   if (u.p === 7) return viewPage7();
@@ -483,12 +491,12 @@ function viewSummary() {
     const st = ok ? 'ok' : a && a.c >= 0 ? 'ko' : 'skip';
     return `<details class="r-row ${st}"><summary>
       <span class="r-ico" aria-hidden="true">${ok ? ICON.check : ICON.cross}</span>
-      <span class="grow"><b>Q${k + 1}</b> · Part ${u.p} · <span class="r-st">${ok ? 'juste' : a && a.c >= 0 ? 'faux' : 'sans réponse'}</span><small class="num">${a ? `${fmtSec(a.ms)} · repère ${fmtSec(benchFor(id))}` : 'pas de temps'}</small></span>
+      <span class="grow"><b>Q${k + 1}</b> · Part ${u.p} · <span class="r-st">${ok ? 'juste' : a && a.c >= 0 ? 'faux' : 'sans réponse'}</span>${R.x && secOf(id) === 'L' ? '' : `<small class="num">${a ? `${fmtSec(a.ms)} · repère ${fmtSec(benchFor(id))}` : 'pas de temps'}</small>`}</span>
       <span class="r-chev" aria-hidden="true">${ICON.chev}</span></summary>
       <div class="r-rowx">${u.p !== 1 && u.p !== 2 && u.p !== 6 ? `<p class="r-rq" lang="en">${esc(q.q)}</p>` : ''}
         <p class="r-good">${ICON.check}<span>Bonne réponse : <b>(${LETTERS[q.a]}) <span lang="en">${esc(q.o[q.a])}</span></b></span></p>
         ${a && !a.ok && a.c >= 0 ? `<p class="r-bad">${ICON.cross}<span>Ta réponse : <s lang="en">(${LETTERS[a.c]}) ${esc(q.o[a.c])}</s></span></p>` : ''}
-        ${q.x ? `<p class="r-x">${q.x}</p>` : ''}${q.t ? `<p class="r-trap"><span class="r-trapk">Le piège ici</span> ${q.t}</p>` : ''}</div></details>`;
+        ${q.x ? `<p class="r-x">${q.x}</p>` : ''}${q.t ? `<p class="r-trap"><span class="r-trapk">Le piège ici</span> ${q.t}</p>` : ''}${R.x && u.p !== 5 ? `<button type="button" class="btn line sm" data-act="exsee" data-q="${id}">${PART[u.p].s === 'L' ? "Revoir l'extrait" : 'Relire le texte'}</button>` : ''}</div></details>`;
   }).join('');
   const extra = R.summaryExtra ? R.summaryExtra(R) : '';
   const rate = n ? c / n : 0;
@@ -505,12 +513,12 @@ function viewSummary() {
     ${bySec.L[1] || bySec.R[1] ? `<div class="r-secs">${sec('L', 'Listening')}${sec('R', 'Reading')}</div>` : ''}
   </div>
   ${extra}
-  <div class="card r-tcard">
+  ${R.timeCard ? R.timeCard(R) : `<div class="card r-tcard">
     <span class="eyebrow">Temps · indicatif</span>
     <div class="r-tline">Temps total : <b class="num">${fmtDur(R.ms)}</b>. Temps de réflexion cumulé : <b class="num">${fmtSec(think)}</b> pour un repère examen d'environ <b class="num">${fmtSec(bench)}</b>${audio ? ` (plus ${fmtDur(audio)} d'écoute)` : ''}.</div>
     <div class="r-tnote">Repères : Part 1 et 2 ≈ 5 s de réflexion, Parts 3 et 4 ≈ 8 s par question, Part 5 ≈ 25 s, Part 6 ≈ 30 s, Part 7 ≈ 55 s par question.</div>
-  </div>
-  <div class="card r-qcard"><span class="eyebrow">Question par question</span><span class="r-tnote">Touche une ligne pour voir la correction.</span><div class="list">${rows}</div></div>
+  </div>`}
+  <div class="card r-qcard"><span class="eyebrow">Question par question</span><span class="r-tnote">Touche une ligne pour voir la correction.</span>${R.x && c && c < n ? `<div class="grid2 ex-filt" role="group" aria-label="Questions affichées"><button type="button" class="chip on" data-act="exfilt" data-v="ko" aria-pressed="true">À corriger · ${n - c}</button><button type="button" class="chip" data-act="exfilt" data-v="" aria-pressed="false">Toutes · ${n}</button></div>` : ''}<div class="list${R.x && c && c < n ? ' ex-ko' : ''}">${rows}</div></div>
   <div class="col" style="gap:8px">${R.mode === 'today' ? '<button class="btn" data-act="go" data-to="travel">Voir ma nouvelle ville</button>' : ''}<button class="btn ${R.mode === 'today' ? 'line' : ''}" data-act="go" data-to="${R.back || 'today'}">Terminer</button></div>
   </div>`;
 }

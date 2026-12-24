@@ -51,7 +51,6 @@
 .m-rule summary b{font-size:18px;line-height:1.3;grid-column:1}
 .m-rule summary .eyebrow{grid-column:1}
 .m-rule summary .r-chev{grid-column:2;grid-row:1 / span 2;transition:transform .2s}
-.m-rule[open] summary .r-chev{transform:rotate(90deg)}
 .m-rule .rv-rule{font-size:16px;line-height:1.5;border-top:1.5px dashed var(--edge);padding-top:10px}
 .m-ear .dr-big{align-self:stretch;justify-content:center}
 .m-step{min-height:70vh;justify-content:center;gap:16px}

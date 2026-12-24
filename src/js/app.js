@@ -87,7 +87,7 @@ VIEWS.settings = () => {
       <div class="h-ct"><span class="h-ci">${ICON.retry}</span><span class="eyebrow">Recommencer à zéro</span></div>
       ${UI.confirmReset ? `<span class="h-txt"><strong>Attention :</strong> toute ta progression sera effacée sur cet appareil et dans ton espace. Confirmer ?</span><div class="grid2"><button class="btn sm red" data-act="reset">Tout effacer</button><button class="btn line sm" data-act="noreset">Annuler</button></div>` : `<button class="btn line sm h-del" data-act="askreset">Effacer ma progression</button>`}
     </div>
-    ${window.installPossible && installPossible() ? `<div class="card"><div class="h-ct"><span class="h-ci">${ICON.flag}</span><span class="eyebrow">Installer l'application</span></div><span class="h-txt">Une icône sur ton téléphone, sans réseau, avec ta progression gardée.</span><button class="btn line sm" data-act="go" data-to="install">Voir comment faire</button></div>` : ''}
+    ${window.installPossible && installPossible() ? `<div class="card"><div class="h-ct"><span class="h-ci">${ICON.flag}</span><span class="eyebrow">Installer l'application</span></div><span class="h-txt">Une icône sur ton appareil, sans réseau, avec ta progression gardée.</span><button class="btn line sm" data-act="go" data-to="install">Voir comment faire</button></div>` : ''}
     ${hooks('settings')}
     <span class="h-foot">Version ${APP_VERSION}. Contenu original, au format de l'examen.<br>TOEIC® est une marque déposée d'ETS. Cette application n'est ni approuvée ni soutenue par ETS.</span>
   </div>`;
@@ -148,7 +148,7 @@ const ACT = {
 };
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
-  const f = ACT[el.dataset.act]; if (f) { e.preventDefault(); f(el, e); }
+  const f = ACT[el.dataset.act]; if (f) { if (!el.href) e.preventDefault(); f(el, e); }
 });
 document.addEventListener('input', e => {
   const el = e.target;

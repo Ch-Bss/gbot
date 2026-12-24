@@ -67,7 +67,7 @@ VIEWS.toeic = () => {
   if (weak.length) prio.push(weak.slice(0, 2).map(p => 'Part ' + p + ' (' + PART[p].fr.toLowerCase() + ')').join(', '));
   if (meas && S.tests.L && S.tests.R) { const gL = T.L - r5(S.est.L), gR = T.R - r5(S.est.R); if (Math.max(gL, gR) > 0) prio.push((gL >= gR ? 'Listening' : 'Reading') + ' : le plus gros écart'); }
   const lastMock = S.mocks.length ? S.mocks[S.mocks.length - 1] : null;
-  const mockTile = `<button type="button" class="t-mock" data-act="mock"><span class="t-mic">${ICON.dMock}</span><span class="grow"><span class="t-mtag">200 Q · 2 H · CHRONO IMPOSÉ</span><b>Examen blanc L&amp;R</b><small>${lastMock ? 'Dernier : <b class="num">' + lastMock.total + '</b> / 990 · le ' + shortDate(lastMock.d) : window.startMock ? ((typeof sealUnits === 'function' && sealUnits(1).length) ? 'Dont 2 examens scellés aux questions jamais vues' : 'Le format complet, comme le jour J') : "arrive à l'étape 7"}</small></span><span class="t-chev">${ICON.chev}</span></button>`;
+  const mockTile = `<button type="button" class="t-mock" data-act="mock"><span class="t-mic">${ICON.dMock}</span><span class="grow"><span class="t-mtag">${S.examFmt === 'msa' ? '90 Q · 1 H' : '200 Q · 2 H'} · RYTHME RÉEL</span><b>Examen blanc L&amp;R</b><small>${lastMock ? 'Dernier : <b class="num">' + lastMock.total + '</b> / 990 · le ' + shortDate(lastMock.d) : window.startMock ? ((typeof sealUnits === 'function' && sealUnits(1).length) ? 'Dont 2 examens scellés aux questions jamais vues' : 'Le format complet, comme le jour J') : "arrive à l'étape 7"}</small></span><span class="t-chev">${ICON.chev}</span></button>`;
   const stamp = est == null ? '' : !estMeasured() ? '<span class="stampx r">À mesurer</span>' : est >= tgt ? '<span class="stampx ok r">Objectif atteint</span>' : dl != null && dl >= 0 ? `<span class="stampx ink r num">J−${dl}</span>` : '';
   const kick = dl == null ? 'SESSION À FIXER' : dl < 0 ? 'SESSION PASSÉE' : 'SESSION LE ' + shortDate(S.examDate).toUpperCase();
   const swIc = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -76,19 +76,20 @@ VIEWS.toeic = () => {
     .concat(['S', 'W'].filter(k => S.tests[k]).map(k => { const ps = typeof swPickSet === 'function' ? swPickSet(k) : null; if (!ps) return ''; const mins = Math.round(ps.tasks.reduce((s, t) => s + swBench(t), 0) / 60000); const ls = swStore().sets.filter(x => x.sk === k).slice(-1)[0];
       return tRow({ act: 'swfull', attrs: `data-sk="${k}" data-back="toeic"`, ico: ICON.dMock, title: `Examen blanc ${k === 'S' ? 'Speaking' : 'Writing'}`, sub: `${ps.tasks.length} tâches · ${mins} min · chrono imposé`, end: ls ? `<span class="num">${ls.raw}/200</span>` : '' }); })).join('') : '';
   const setOpen = !!UI.tSet;
-  const setSum = `${dl == null ? '<b class="t2-warn2">Session à fixer</b>' : dl < 0 ? 'Session passée' : 'Session le ' + shortDate(S.examDate)} · ${['L', 'R', 'S', 'W'].filter(k => S.tests[k]).join('+')} · cible ${tgt}`;
+  const setSum = `${dl == null ? '<b class="t2-warn2">Session à fixer</b>' : dl < 0 ? 'Session passée' : 'Session le ' + shortDate(S.examDate)}${S.examFmt ? (S.examFmt === 'msa' ? ' · 1 h' : ' · 2 h') : ''} · ${['L', 'R', 'S', 'W'].filter(k => S.tests[k]).join('+')} · cible ${tgt}`;
   return `<div class="col t-toeic t2">
     <div class="t-head"><span class="t-kick">DOSSIER TOEIC · ${kick}</span><h1 class="h1">OBJECTIF TOEIC</h1></div>
     <section class="card t-fiche" aria-label="Score et objectif">
       <div class="t-fl"><span class="eyebrow">Niveau estimé</span>${countdown && dl >= 0 ? `<span class="t-fobj num">J−${dl}</span>` : ''}</div>
       ${meas ? `<div class="t-score"><strong class="t-big m-trange num">${estRange()}</strong><span class="t-to num">→ ${tgt}</span>${stamp}</div>
-      <span class="t-pm">Estimation de l'application, jamais comparée à de vrais résultats.</span>` : `<div class="t-score"><strong class="t-big m-tna">Pas encore mesuré</strong><span class="t-to num">→ ${tgt}</span></div>
+      <span class="t-pm">${S.official && S.official.length ? 'Estimation recalée sur ton score officiel.' : "Estimation de l'application, jamais comparée à de vrais résultats."}</span>` : `<div class="t-score"><strong class="t-big m-tna">Pas encore mesuré</strong><span class="t-to num">→ ${tgt}</span></div>
       <span class="t-pm">Tes missions s'adaptent déjà à tes réponses. Pour avoir une estimation, fais le test de niveau ou un examen blanc.</span><button class="btn line sm" data-act="placement">Faire le test · 30 min</button>`}
       ${meas ? `<hr class="rule">
       ${S.tests.L ? gapBar('Listening', S.est.L, 495, T.L, secRange('L')) : ''}
       ${S.tests.R ? gapBar('Reading', S.est.R, 495, T.R, secRange('R')) : ''}
       ${swLines}
       ${prio.length ? `<div class="t-prio">${ICON.target}<span><b>Priorité :</b> ${esc(prio.join(' · '))}</span></div>` : ''}` : ''}
+      ${window.officialBlock ? officialBlock() : ''}
     </section>
     <span class="eyebrow t-sect">S'entraîner · 10 questions par partie</span>
     ${group('L', 'Listening · Parts 1 à 4')}
@@ -103,6 +104,7 @@ VIEWS.toeic = () => {
       <div class="t-date"><label for="examdate" class="eyebrow">Ma session</label>
         <input id="examdate" class="field t-dinput" type="date" value="${esc(S.examDate)}" min="${dayStr()}" data-onchange="examdate"></div>
       ${countdown}
+      ${window.fmtCard ? fmtCard() : ''}
       <hr class="rule">
       <div class="col" style="gap:8px"><span class="eyebrow">Épreuves que je prépare</span><div class="grid2 t-seg">${tests}</div></div>
       <div class="col" style="gap:8px"><span class="eyebrow">Mon score cible · L&amp;R sur 990</span><div class="grid4 t-seg">${tg}</div>

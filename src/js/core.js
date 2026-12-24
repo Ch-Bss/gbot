@@ -1,6 +1,6 @@
 /* ===== Saving Private GBOT · noyau : utilitaires, état, stockage, audio ===== */
 'use strict';
-const APP_VERSION = '8.0';
+const APP_VERSION = '8.1';
 const RATE_NAT = 0.9;   // réglage qui correspond à la vitesse naturelle des enregistrements
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -56,7 +56,7 @@ function freshState() {
   return {
     v: 1, updatedAt: 0, created: t,
     tests: { L: true, R: true, S: false, W: false },
-    target: 785, examDate: '',
+    target: 785, examDate: '', examFmt: '',   /* format : 'std' 2 h, 'msa' 1 h adaptatif, '' inconnu */
     est: { L: null, R: null, S: null, W: null }, sd: { L: null, R: null }, start: null,
     placement: { done: false, at: null, skipped: false, parts: {} },
     parts: { 1: { n: 0, c: 0, ms: 0 }, 2: { n: 0, c: 0, ms: 0 }, 3: { n: 0, c: 0, ms: 0 }, 4: { n: 0, c: 0, ms: 0 }, 5: { n: 0, c: 0, ms: 0 }, 6: { n: 0, c: 0, ms: 0 }, 7: { n: 0, c: 0, ms: 0 } },
@@ -65,6 +65,7 @@ function freshState() {
     today: null,           // set du jour en cours
     retry: [],             // qids ratés au dernier set terminé (rattrapage)
     retryDay: '',
+    mockErr: [], mockErrDay: '',   // erreurs du dernier examen blanc, reprises peu à peu en mission
     hist: [],              // [{d, L, R}]
     srs: {},               // cardId -> {n, c, due, iv, h:[...last results]}
     deck: [],              // cartes ajoutées à la révision
@@ -78,7 +79,9 @@ function freshState() {
     gramx: {},             // exercices de grammaire en mission : id -> { n, a, c }
     nEst: 0,               // réponses à des questions jamais vues prises en compte dans l'estimation
     declared: null,        // dernier score officiel déclaré à l'entrée
+    official: [],          // scores officiels saisis : [{ d, L, R, app }]
     install: { no: false },
+    rappel: null,          // rappel quotidien : { h: '20-00', ok: jour } ou { no: true }
     plRun: null,           // test de niveau en pause (reprise pendant 24 h)
     settings: { rate: 0.9, accent: 'mix', ai: true, theme: 'auto' }
   };
@@ -179,11 +182,11 @@ const Player = {
     this.stop(); const seq = this.seq = { files: files.slice(), i: 0 };
     const next = () => {
       if (this.seq !== seq) return;
-      if (seq.i >= seq.files.length) { done(); return; }
+      if (seq.i >= seq.files.length) { this.seq = null; clearInterval(this.tick); done(); return; }   /* terminé : plus rien ne peut relancer cet extrait */
       const f = seq.files[seq.i];
       const fail1 = () => { if (this.seq === seq) { clearInterval(this.tick); this.seq = null; fail(); } };
       a.onerror = fail1;
-      const go = () => { try { a.playbackRate = rate; a.defaultPlaybackRate = rate; a.preservesPitch = true; } catch (e) { } const p = a.play(); if (p && p.catch) p.catch(fail1); };
+      const go = () => { try { a.playbackRate = rate; a.defaultPlaybackRate = rate; a.preservesPitch = true; } catch (e) { } const p = a.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== 'AbortError') fail1(); }); };   /* AbortError : coupure voulue (fin d'extrait, arrêt), pas une panne. Sans ce tri, Safari pouvait relire tout l'extrait en voix de synthèse. */
       if (f.slice(0, 2) === 's:') {
         /* extrait d'une planche : audio/<nom>.mp3, de début à fin (secondes), avec un peu de marge dans le silence de 0,6 s qui sépare deux extraits.
            Safari peut ignorer un saut demandé trop tôt (bugs WebKit 201216 et 219490) : la lecture partirait du début de la planche, donc d'une autre question.

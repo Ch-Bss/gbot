@@ -20,7 +20,7 @@ async function part(r, h) {
 }
 const HASH = new Map(MEDIA.map(m => [at(m[0]), key(m)]));
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('.ics')) return;   /* rappels de calendrier : toujours le vrai fichier */
   e.respondWith((async () => {
     const plain = u.origin + u.pathname, k = HASH.get(plain);
     let r = k ? await (await caches.open(M)).match(k) : await (await caches.open(V)).match(e.request.mode === 'navigate' ? at('index.html') : plain);

@@ -70,12 +70,23 @@
     if (!rx[k]) { const b = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const e = /[^aeiou]e$/.test(k) ? `(?:${b}(?:s|d)?|${b.slice(0, -1)}ing)` : /[^aeiou]y$/.test(k) ? `(?:${b}|${b.slice(0, -1)}ie(?:s|d)|${b}ing)` : `${b}(?:s|es|ed|ing)?`; rx[k] = new RegExp('(?:^|[^a-z])' + e + '(?![a-z])'); }
     return rx[k].test(txt);
   }
+  /* Mots transparents (restaurant, session, strategy) : un francophone les connaît déjà, ils ne sont pas demandés en mission.
+     Un mot qui a un piège (faux ami) n'en fait jamais partie. */
+  let CLAIR = null;
+  function transparent(v) {
+    if (!CLAIR) {
+      const n = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(?:an? |to |the |le |la |les |l'|un |une |des |se |s')/, '').trim();
+      const near = (a, b, k) => { let r = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(r[j] + 1, q[j - 1] + 1, r[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); r = q; } return r[b.length] <= k; };
+      CLAIR = new Set(BANK.vocab.filter(x => { if (x.fa) return false; const w = n(x.w), s = x.fr.replace(/\([^)]*\)/g, '').split(/[,;/]| ou /).map(n).filter(Boolean); return s.includes(w) || (w.length >= 5 && !!s[0] && near(w, s[0], w.length >= 8 ? 2 : 1)); }).map(x => x.id));
+    }
+    return CLAIR.has(v.id);
+  }
   /* Mots : d'abord ceux que l'élève va rencontrer dans les questions du jour, puis les plus fréquents */
   function pickWords(n, T) {
     if (!n) return [];
     const txt = [...new Set(T.qids.map(id => Q[id].u))].map(unitText).join(' '), deck = new Set(S.deck || []);
     const hard = { A1: 0, A2: 0, B1: 1, B2: 2.5, C1: 4 }, easy = mix().lv <= 1 ? 1 : 0;
-    return BANK.vocab.filter(v => !deck.has(v.id) && !(S.words[v.id] && S.words[v.id][2]))
+    return BANK.vocab.filter(v => !deck.has(v.id) && !(S.words[v.id] && S.words[v.id][2]) && !transparent(v))
       .map(v => { const hit = inText(v.w, txt); return { v, hit, k: (hit ? 0 : 10) + (3 - (v.freq || 1)) * 1.5 + (hard[v.lvl] || 1) * easy + Math.random() }; })
       .sort((a, b) => a.k - b.k).slice(0, n).map(x => ({ k: 'w', id: x.v.id, c: choices(x.v), hit: x.hit ? 1 : 0 }));
   }
@@ -151,6 +162,14 @@
   }
   /* Le test de niveau remplace la mission du jour */
   window.missionByTest = () => { S.mix = null; S.mission = { date: dayStr(), lv: mix().lv, sheet: null, focus: 0, sheetDone: true, cards: { n: 0, done: true }, base: [], bi: 0, done: true, test: true }; };
+  /* Un examen blanc terminé valide la journée ; il remplace la mission si elle n'est pas commencée. Ses erreurs reviennent dans les missions suivantes (sauf examens scellés). */
+  window.missionByMock = R => {
+    const t = dayStr(), m = S.mission && S.mission.date === t ? S.mission : null, T = S.today && S.today.date === t ? S.today : null, begun = m && (m.done || m.bi > 0 || (T && Object.keys(T.ans).length > 0));
+    const bad = R.qids.filter(id => R.ans[id] && !R.ans[id].ok && !Q[id].u.mock); if (bad.length) { S.mockErr = bad.slice(-60); S.mockErrDay = t; }
+    const dd = S.days[t] || (S.days[t] = { sets: 0, q: 0, c: 0 }); if (!dd.sets) dd.sets = 1;
+    if (!begun) { S.today = null; S.mission = { date: t, lv: mix().lv, sheet: null, focus: 0, sheetDone: true, cards: { n: 0, done: true }, base: [], bi: 0, done: true, test: 'mock' }; }
+    try { if (window.onTodayDone) onTodayDone({ qids: [], ans: {} }); } catch (e) { console.error(e); }
+  };
 
   /* ---------- Compteurs de l'accueil : ce qui avance avec le travail ---------- */
   const missions = () => Object.values(S.days || {}).filter(d => d.sets > 0).length;
@@ -232,7 +251,8 @@
     const city = window.nextCity ? nextCity() : null;
     const row = (s, i) => { const now = s === nx; const cls = s.done ? 'done' : now ? 'cur' : 'todo';
       return `<div class="m-row ${cls}"><span class="dot ${s.done ? 'done' : now ? '' : 'todo'}">${s.done ? ICON.check : i + 1}</span><span class="grow"><b>${s.t}</b><small>${esc(s.s)}</small></span><span class="mis-end num">${s.done ? 'FAIT' : s.at ? s.at + '/' + s.of : minOf(s) + ' min'}</span></div>`; };
-    const card = m.test ? `<div class="card kraft h-done"><p>Test de niveau terminé : il compte comme mission du jour.</p></div><button class="btn" data-act="go" data-to="plresult">Voir mon résultat</button>`
+    const card = m.test === 'mock' ? `<div class="card kraft h-done"><p>Examen blanc terminé : il compte comme mission du jour.${(S.mockErr || []).length ? ' Ses erreurs reviendront dans tes missions.' : ''}</p></div><button class="btn" data-act="go" data-to="mock">Voir mes examens</button><button class="btn ghost" data-act="misanyway">Faire quand même une mission</button>`
+      : m.test ? `<div class="card kraft h-done"><p>Test de niveau terminé : il compte comme mission du jour.</p></div><button class="btn" data-act="go" data-to="plresult">Voir mon résultat</button>`
       : m.done ? `<section class="card m-card"><div class="m-top"><b>Mission du jour</b><span>${L.length} étape${L.length > 1 ? 's' : ''} sur ${L.length}</span></div><div class="m-rows">${L.map(row).join('')}</div></section>
         <div class="grid2 m-after"><button class="btn line sm" data-act="reviewtoday">Revoir la correction</button><button class="btn line sm" data-act="bonusset">10 questions de plus</button></div>`
       : `<section class="card hot m-card"><div class="m-top"><b>Mission du jour</b><span>environ ${totalMin(L)} min</span></div><div class="m-rows">${L.map(row).join('')}</div>
@@ -282,11 +302,11 @@
     const st = (n, t, ic) => `<li><span class="dot h-num">${n}</span><span class="grow">${t}</span>${ic ? `<span class="m-ic" aria-hidden="true">${ic}</span>` : ''}</li>`;
     const how = f === 'ios' ? st(1, 'Dans Safari, touche <b>Partager</b>. Il est parfois rangé sous <b>•••</b>.', I_SHARE) + st(2, "Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.", I_PLUS) + st(3, "Ferme Safari et ouvre l'icône <b>GBOT</b>.", '<span class="m-icon">GBOT</span>')
       : f === 'android' ? (bip ? '' : st(1, 'Dans Chrome, touche le menu <b>⋮</b> en haut à droite.') + st(2, "Choisis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.", I_PLUS)) + st(bip ? 1 : 3, "Ouvre ensuite l'icône <b>GBOT</b>.", '<span class="m-icon">GBOT</span>')
-      : st(1, "Dans Chrome ou Edge, clique sur l'icône d'installation, à droite de la barre d'adresse.", I_PLUS) + st(2, 'Ouvre ensuite <b>Saving Private GBOT</b> comme un programme.');
+      : (bip ? '' : st(1, "Dans Chrome ou Edge, clique sur l'icône d'installation, à droite de la barre d'adresse.", I_PLUS)) + st(bip ? 1 : 2, 'Ouvre ensuite <b>Saving Private GBOT</b> comme un programme.', bip ? '<span class="m-icon">GBOT</span>' : '');
     const has = !!S.updatedAt && S.placement.done;
     return `<div class="h-open m-inst ${UI.anim ? 'anim' : ''}">
       <div class="h-file"><span>AVANT DE PARTIR</span><span>1 MINUTE</span></div>
-      <div class="h-title"><span class="h-op">SAVING PRIVATE GBOT</span><h1 class="m-h1">INSTALLE<br>L'APPLI</h1><p>Une icône sur ton téléphone, sans compte et sans réseau. Et surtout : <strong>ta progression est gardée</strong>.</p></div>
+      <div class="h-title"><span class="h-op">SAVING PRIVATE GBOT</span><h1 class="m-h1">INSTALLE<br>L'APPLI</h1><p>Une icône sur ton ${f === 'pc' ? 'ordinateur' : 'téléphone'}, sans compte et sans réseau. Et surtout : <strong>ta progression est gardée</strong>.</p></div>
       ${has ? `<div class="card m-has"><b>Tu as déjà une progression ici.</b><span>Copie ton code de reprise : tu le colleras dans l'application installée.</span><button class="btn line sm" data-act="copycode">Copier mon code de reprise</button></div>` : ''}
       ${bip && f !== 'ios' ? `<button class="btn" data-act="insprompt">Installer</button>` : ''}
       <ol class="card m-how">${how}</ol>
@@ -299,6 +319,7 @@
   Object.assign(ACT, {
     declare: el => { declare(el.dataset.k); go('today'); },
     misgo: () => missionGo(),
+    misanyway: () => { S.mission = null; S.today = null; save(); go('today'); },
     misquit: () => { Voice.stop(); go('today'); },
     mispick: el => answerBase(el.dataset.k),
     misplay: () => playPair(),
@@ -321,7 +342,7 @@
     if (RUN.mode === 'today') { S.today.idx = RUN.qids.indexOf(ids[0]); save(); }
     render();
   }
-  window.GBOTMission = { mission, steps, missionGo, complete, mix, MIX, declare, choices, inText, BANDS };
+  window.GBOTMission = { mission, steps, missionGo, complete, mix, MIX, declare, choices, inText, BANDS, transparent };
 })();
 /* Fourchette affichée après un test ou un examen blanc : jamais un chiffre seul */
 function estRange() { const e = totalEst(); if (e == null) return ''; const p = estPm(); return `${clamp(r5(e - p), 10, 990)} à ${clamp(r5(e + p), 10, 990)}`; }

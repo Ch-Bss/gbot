@@ -9,6 +9,16 @@ VERSION = re.search(r"APP_VERSION = '([^']+)'", (SRC/'js/core.js').read_text(enc
 BASE = ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}"
 FACES = [('CourierPrime-Regular', 'Courier Prime', '400', 'normal'), ('CourierPrime-Bold', 'Courier Prime', '700', 'normal'), ('CourierPrime-Italic', 'Courier Prime', '400', 'italic'), ('StardosStencil-Regular', 'Stardos Stencil', '400', 'normal'), ('StardosStencil-Bold', 'Stardos Stencil', '700', 'normal'), ('SourceSans3-var', 'Source Sans 3', '200 900', 'normal'), ('SourceSans3-Italic-var', 'Source Sans 3', '200 900', 'italic')]
 
+FIN = '2027-06-30'                                              # dernier rappel quotidien des fichiers de calendrier (fin de l'année scolaire)
+def rappels(out):
+    """Un événement quotidien de 20 minutes par demi-heure, de 5 h 30 à 23 h, heure locale du téléphone"""
+    d = out/'rappels'; d.mkdir()
+    for m in range(330, 1381, 30):
+        h, n = divmod(m, 60); f = divmod(m + 20, 60); t = lambda a, b: f'20270104T{a:02d}{b:02d}00'
+        L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GBOT//Rappel quotidien//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', f'UID:rappel-{h:02d}{n:02d}@ch-bss.github.io', 'DTSTAMP:20261224T000000Z', f'DTSTART:{t(h, n)}', f'DTEND:{t(*f)}', f"RRULE:FREQ=DAILY;UNTIL={FIN.replace('-', '')}T235959",
+             'SUMMARY:Mission GBOT · 20 minutes', "DESCRIPTION:Ouvre l'icône GBOT et fais ta mission du jour.", 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Mission GBOT', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', '']
+        (d/f'{h:02d}-{n:02d}.ics').write_bytes('\r\n'.join(L).encode('utf-8'))
+
 def copie(out):
     shutil.rmtree(out, ignore_errors=True); shutil.copytree(SRC, out)
 
@@ -30,7 +40,7 @@ def site():
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GBOT"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
 <style>{BASE}{faces}</style>
-<script>window.GBOT_SITE={{v:"{VERSION}",mb:{MB}}}</script>
+<script>window.GBOT_SITE={{v:"{VERSION}",mb:{MB},fin:"{FIN}"}}</script>
 {tete}</head><body>
 {corps}<script src="site.js"></script>
 </body></html>
@@ -38,7 +48,8 @@ def site():
     (out/'index.html').write_text(page, encoding='utf-8'); shutil.copy(SITE/'site.js', out/'site.js')
     json.dump({"id": "./", "name": "Saving Private GBOT", "short_name": "GBOT", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#E9DFC7", "theme_color": "#E9DFC7", "icons": [{"src": f"icons/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p} for n in (192, 512) for p in ("any", "maskable")]}, open(out/'manifest.webmanifest', 'w'), ensure_ascii=False)
     (out/'.nojekyll').write_text('')
-    F = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name not in ('.nojekyll',))
+    rappels(out)
+    F = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name != '.nojekyll' and p.suffix != '.ics')
     media = [f for f in F if f.startswith(('audio/', 'img/'))]; core = [f for f in F if f not in media]
     sha = lambda f: hashlib.sha1((out/f).read_bytes()).hexdigest()[:8]
     ver = hashlib.sha1(''.join(sha(f) for f in core).encode()).hexdigest()[:8]

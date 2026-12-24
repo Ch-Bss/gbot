@@ -24,12 +24,18 @@ python3 tools/construire.py tout
 
 Avant chaque publication, changer `APP_VERSION` dans `src/js/core.js`.
 
+## Mettre en ligne
+
+Le site https://ch-bss.github.io/gbot/ est la branche `gh-pages` de ce dépôt, copie exacte de `dist/site` ; la branche `main` contient les sources. Pousser `gh-pages` suffit : la page change en une minute environ, et les téléphones prennent la nouvelle version au lancement suivant.
+
 ## Vérifier
 
 ```
 node tests/simulation.js 10       54 jours d'élèves simulés, sept niveaux : difficulté, score, révisions, durée
 node tests/pieges.js 20           « Mes pièges » : fausses alertes et points faibles repérés
+node tests/examens.js 60          examens blancs : composition, durée, précision du score par format
 python3 tests/parcours.py         parcours complet dans un téléphone simulé, puis réseau coupé
+python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne
 python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
 python3 tests/maj.py              arrivée d'une nouvelle version sans couper une série
 python3 tests/migration.py <dossier de l'ancienne version>   aucune progression perdue, retour arrière possible
@@ -50,7 +56,10 @@ Chaque version publiée est un « commit ». Pour revenir à la précédente : r
 | le tirage des questions, le score, la Part 7 | `src/js/engine.js` |
 | les révisions (nouvelles cartes par jour : `NEW_MAX`) | `src/js/review.js` |
 | les pièges | `src/js/traps.js` |
-| les examens blancs | `src/js/mock.js` |
+| les examens blancs : composition et score | `src/js/mock.js` |
+| les examens blancs : rythme, pauses, écrans | `src/js/exam.js` |
+| le score officiel, le rappel quotidien, le mode d'emploi | `src/js/suivi.js` |
+| la date de fin des rappels de calendrier (`FIN`) | `tools/construire.py` |
 | une question | `src/content/` : l'identifiant (`p7-213`) se retrouve par recherche |
 
 Modifier une phrase enregistrée oblige à refaire son enregistrement et `src/content/audio-index.js`.

@@ -9,8 +9,8 @@ function make(seed) {
   const store = {};
   const el = () => ({ classList: { toggle() { }, add() { }, remove() { }, contains() { return false; } }, dataset: {}, style: {}, setAttribute() { }, removeAttribute() { }, hasAttribute() { return false; }, appendChild() { }, querySelector() { return null; }, querySelectorAll() { return []; }, addEventListener() { }, innerHTML: '', scrollIntoView() { }, focus() { }, select() { } });
   const M = Object.create(Math); for (const k of Object.getOwnPropertyNames(Math)) M[k] = Math[k]; M.random = rnd;
-  const ctx = { console, Date: FD, Math: M, setInterval: () => 0, setTimeout: () => 0, clearTimeout: () => 0, clearInterval: () => 0, navigator: {}, location: { hash: '' }, history: { replaceState() { } }, localStorage: { getItem: k => store[k] ?? null, setItem(k, v) { store[k] = v; } }, btoa: x => Buffer.from(x, 'binary').toString('base64'), atob: x => Buffer.from(x, 'base64').toString('binary'), escape, unescape, URL };
-  ctx.document = { querySelector: () => el(), querySelectorAll: () => [], getElementById: () => null, createElement: () => el(), addEventListener() { }, body: el(), documentElement: Object.assign(el(), { dataset: {} }) };
+  const ctx = { console, Date: FD, Math: M, setInterval: () => 0, setTimeout: () => 0, clearTimeout: () => 0, clearInterval: () => 0, navigator: {}, NodeFilter: { SHOW_TEXT: 4 }, location: { hash: '' }, history: { replaceState() { } }, localStorage: { getItem: k => store[k] ?? null, setItem(k, v) { store[k] = v; } }, btoa: x => Buffer.from(x, 'binary').toString('base64'), atob: x => Buffer.from(x, 'base64').toString('binary'), escape, unescape, URL };
+  ctx.document = { querySelector: () => el(), querySelectorAll: () => [], getElementById: () => null, createElement: () => el(), createTreeWalker: () => ({ nextNode: () => null }), addEventListener() { }, body: el(), documentElement: Object.assign(el(), { dataset: {} }) };
   ctx.window = ctx; ctx.scrollTo = () => { }; ctx.addEventListener = () => { }; ctx.Audio = function () { return { play() { }, pause() { } }; };
   vm.createContext(ctx);
   if (!make.code) {
