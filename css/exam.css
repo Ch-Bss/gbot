@@ -44,7 +44,7 @@
 /* accueil des examens et format */
 .ex-fmt{gap:8px}
 .ex-fmt .t-opt{min-height:60px}
-.ex-more{padding:0 16px}
+.card.ex-more{display:block;padding:0 16px}
 .ex-more summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;cursor:pointer;list-style:none;font-size:16px}
 .ex-more summary::-webkit-details-marker{display:none}
 .ex-morein{gap:12px;padding:4px 0 16px}

@@ -69,6 +69,7 @@
     const x = X(), L = unitsOf(B().ids), u = L[i], first = i === 0 || L[i - 1].p !== u.p; x.u = i; x.tok = (x.tok || 0) + 1; Voice.stop();
     const s = prep || (first ? PREP : LEAD)[u.p]; x.ph = { k: 'prep', s, note: first || !!prep, until: Date.now() + s * 1000 };
     render(); window.scrollTo(0, 0); keep();
+    const nx = L[i + 1], src = nx && nx.p === 1 && photoSrc(nx); if (src) new Image().src = src;   /* photo suivante prête d'avance */
   }
   function listen(synth) {
     const x = X(), u = unitsOf(B().ids)[x.u], tok = x.tok = (x.tok || 0) + 1, t0 = Date.now(); Voice.stop();
@@ -85,8 +86,8 @@
     const x = X(), u = unitsOf(B().ids)[x.u], W = windows(u);
     if (w >= W.length) { after(); return; }
     x.ph = { k: 'rep', w, q: W[w].q, until: Date.now() + W[w].s * 1000 }; paint();
-    /* la question en cours reste visible, sans bouger la page sous le doigt */
-    const e = u.p > 2 && document.querySelector(`[data-qs="${W[w].q}"]`); if (e && Date.now() - (x.tap || 0) > 900) e.scrollIntoView({ block: 'nearest', behavior: document.documentElement.dataset.still ? 'auto' : 'smooth' });
+    /* la question en cours reste visible, sans bouger la page sous le doigt ni quand elle a déjà sa réponse */
+    const e = u.p > 2 && x.sel[W[w].q] == null && document.querySelector(`[data-qs="${W[w].q}"]`); if (e && Date.now() - (x.tap || 0) > 900) e.scrollIntoView({ block: 'nearest', behavior: document.documentElement.dataset.still ? 'auto' : 'smooth' });
   }
   function after() { const x = X(); if (x.u + 1 < unitsOf(B().ids).length) begin(x.u + 1); else close(); }
 
