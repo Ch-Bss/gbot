@@ -71,10 +71,12 @@
     render(); window.scrollTo(0, 0); keep();
   }
   function listen(synth) {
-    const x = X(), u = unitsOf(B().ids)[x.u], tok = x.tok = (x.tok || 0) + 1; Voice.stop();
+    const x = X(), u = unitsOf(B().ids)[x.u], tok = x.tok = (x.tok || 0) + 1, t0 = Date.now(); Voice.stop();
     /* délai de sécurité : un son qui ne vient pas (réseau coupé) ne doit pas bloquer l'examen */
     x.ph = { k: 'audio', synth: !!synth, until: Date.now() + (audioS(u) * (synth ? 1.8 : 1) + 20) * 1000 }; paint();
     const fin = r => { if (!on() || X().tok !== tok || X().paused) return;
+      /* « fini » bien trop tôt : le son n'est pas parti (refusé par le navigateur, coupé). L'examen se met en pause au lieu de défiler en silence ; au deuxième échec, le texte remplace le son. */
+      if (r !== 'none' && Date.now() - t0 < audioS(u) * 400) { if (x.bad === u.id) r = 'none'; else { x.bad = u.id; x.nosound = x.paused = true; x.tok++; Voice.stop(); keep(); render(); return; } }
       if (r === 'none') { x.mute = u.id; x.ph = { k: 'lire', until: Date.now() + audioS(u) * 1000 }; render(); return; }
       slot(0); };
     if (x.mute === u.id) fin('none'); else if (audioOf(u) && !synth) Voice.playFiles([audioOf(u)], fin, 1, audioLines(u)); else Voice.play(audioLines(u), fin, true);
@@ -211,7 +213,7 @@
     return `<div class="col m-step ex"><span class="stampx ink r m-ok">${b.k[1] === '2' ? 'Unité 1 terminée' : 'Listening terminé'}</span><h1 class="h1">${T[0]}</h1><p class="m-res">${T[1]}</p>
       <p class="h-txt">Départ dans <b class="num" id="exleft">${Math.max(0, Math.ceil((x.inter.until - Date.now()) / 1000))}</b> s</p><button class="btn" data-act="exnow">Commencer</button><button class="btn ghost" data-act="quit">Mettre en pause</button></div>`;
   }
-  const viewPause = () => `<div class="col m-step ex"><span class="stampx r m-ok">En pause</span><h1 class="h1">EXAMEN EN PAUSE</h1><p class="m-res">Le chrono est arrêté. ${X().inter ? '' : B().sec === 'L' ? "L'extrait en cours repartira du début." : 'Tu reprends à la même page.'}</p><button class="btn" data-act="excont">Reprendre</button><button class="btn ghost" data-act="quit">Continuer plus tard</button></div>`;
+  const viewPause = () => X().nosound ? `<div class="col m-step ex"><span class="stampx r m-ok">En pause</span><h1 class="h1">LE SON N'EST PAS PARTI</h1><p class="m-res">Monte le volume, vérifie tes écouteurs et ta connexion, puis touche Reprendre. L'extrait repartira du début.</p><button class="btn" data-act="excont">Reprendre</button><button class="btn ghost" data-act="quit">Continuer plus tard</button></div>` : `<div class="col m-step ex"><span class="stampx r m-ok">En pause</span><h1 class="h1">EXAMEN EN PAUSE</h1><p class="m-res">Le chrono est arrêté. ${X().inter ? '' : B().sec === 'L' ? "L'extrait en cours repartira du début." : 'Tu reprends à la même page.'}</p><button class="btn" data-act="excont">Reprendre</button><button class="btn ghost" data-act="quit">Continuer plus tard</button></div>`;
   window.viewExam = () => { const x = X(); return x.paused ? viewPause() : x.inter ? viewInter() : B().sec === 'L' ? viewL() : x.grid ? viewGrid() : viewR(); };
 
   /* Débriefing : le temps passé par partie du Reading, là où l'examen se joue */
@@ -243,7 +245,7 @@
     exask: el => { X().ask = !!el.dataset.v; render(); if (X().ask) window.scrollTo(0, document.documentElement.scrollHeight); },
     exend: () => close(),
     exnow: () => go2(),
-    excont: () => { const x = X(); x.paused = false; x.ts = Date.now(); if (x.inter) between(); else if (B().sec === 'L') begin(x.u, 6); else render(); },
+    excont: () => { const x = X(); x.paused = x.nosound = false; x.ts = Date.now(); if (x.inter) between(); else if (B().sec === 'L') begin(x.u, 6); else render(); },
     exsee: el => { const id = el.dataset.q, d = document.createElement('div'); d.className = 'col ex-see'; d.innerHTML = review(id); nbspIn(d); el.replaceWith(d); },
     exfilt: el => { const c = el.closest('.r-qcard'), ko = !!el.dataset.v; c.querySelector('.list').classList.toggle('ex-ko', ko); c.querySelectorAll('.ex-filt .chip').forEach(b => { const s = b === el; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); }); },
     exhear: el => { const u = BANK.units.find(v => v.id === el.dataset.u); if (Voice.playing) { Voice.stop(); return; } if (audioOf(u)) Voice.playFiles([audioOf(u)], null, null, audioLines(u)); else Voice.play(audioLines(u)); }
