@@ -68,7 +68,7 @@
   /* Accueil, une fois la mission finie : proposé une seule fois */
   HOOKS.today.push(() => !window.GBOT_SITE || (S.rappel && (S.rappel.ok || S.rappel.no)) || !(S.mission && S.mission.done) ? '' : `<div class="mis todo rp-mis"><span class="dot todo">${bell.replace(/width="24" height="24"/, 'width="16" height="16"')}</span><span class="grow"><b>Un rappel chaque jour ?</b><small>Choisis ton heure, ton téléphone te prévient.</small></span><span class="rp-act"><button type="button" class="btn sm" data-act="go" data-to="rappel">Choisir</button><button type="button" class="btn ghost" data-act="rappelno">Non merci</button></span></div>`);
 
-  /* ---------- Mode d'emploi : tout ce qu'un élève doit savoir, sans passer par Christopher ni par Claude ---------- */
+  /* ---------- Mode d'emploi : tout ce qu'un élève doit savoir, dans l'application ---------- */
   VIEWS.aide = () => {
     const site = !!window.GBOT_SITE, part = (t, h, open) => `<details class="card ex-more"${open ? ' open' : ''}><summary><b>${t}</b><span class="r-chev" aria-hidden="true">${ICON.chev}</span></summary><div class="col ex-morein ad-in">${h}</div></details>`, p = t => `<p>${t}</p>`;
     const pb = (q, r) => `<div class="ad-pb"><b>${q}</b><span>${r}</span></div>`;
