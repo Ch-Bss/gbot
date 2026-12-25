@@ -26,7 +26,7 @@
 
   /* ---------- Composition de la version adaptative ---------- */
   /* difficulté (1 à 5) de l'unité 2 : niveau estimé sur les seules réponses de l'unité 1 */
-  function level(ids) { let w = plNorm(PL_GRID.map(t => Math.exp(-((t - 250) ** 2) / (2 * 220 * 220)))); ids.forEach(id => { w = plUpdate(w, Q[id].u.d, nopt(id), X().sel[id] === Q[id].q.a); }); return lvlFor(plStat(w).m); }
+  function level(ids) { let w = plNorm(PL_GRID.map(t => Math.exp(-((t - 250) ** 2) / (2 * 220 * 220)))); const nw = ids.filter(mockNew); (nw.length < 10 ? ids : nw).forEach(id => { w = plUpdate(w, Q[id].u.d, nopt(id), X().sel[id] === Q[id].q.a); }); return lvlFor(plStat(w).m); }
   function stage(k, lvl) {
     const q = MSA[k], used = mockUsed(), taken = new Set((on() ? RUN.qids : []).map(id => Q[id].u.id)), by = p => BANK.units.filter(u => u.p === p && !u.seal);
     const mix = lvl ? [lvl, lvl, clamp(lvl - 1, 1, 5), lvl, clamp(lvl + 1, 1, 5)] : null; let us = [];

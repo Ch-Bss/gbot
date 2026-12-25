@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saving Private GBOT</title>
+<meta name="claude:search" content="Avis de changement d'adresse d'une application d'entraînement au TOEIC. La page donne le lien de la nouvelle version et un bouton pour copier sa progression, à coller dans la nouvelle application. Style dossier militaire des années 1940 : papier kraft, titres au pochoir, tampon rouge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&family=Courier+Prime:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#E9DFC7;--card:#F4EEDD;--ink:#1F1D17;--muted:#5A5345;--edge:#8A7F66;--kaki:#4B5320;--on-kaki:#FFFFFF;--kaki-edge:#2E3313;--red:#A8322D}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#16150F;--card:#221F17;--ink:#EDE5CF;--muted:#B4A98F;--edge:#6B6250;--kaki:#B5BF73;--on-kaki:#16150F;--kaki-edge:#6E7540;--red:#E5776B}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#16150F;--card:#221F17;--ink:#EDE5CF;--muted:#B4A98F;--edge:#6B6250;--kaki:#B5BF73;--on-kaki:#16150F;--kaki-edge:#6E7540;--red:#E5776B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:22px 18px 40px;display:flex;flex-direction:column;gap:18px}
+p{margin:0}
+.file{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1.5px dashed var(--edge);font:700 14px 'Courier Prime','Courier New',monospace;color:var(--muted)}
+h1{margin:0;color:var(--kaki);font:700 clamp(38px,11.5vw,56px)/1.02 'Stardos Stencil','Source Sans 3',sans-serif;text-transform:uppercase}
+.card{display:flex;flex-direction:column;gap:12px;padding:18px;background:var(--card);border:1.5px solid var(--edge);border-radius:10px}
+.card h2{margin:0;font-size:19px;line-height:1.25}
+.addr{display:flex;align-items:center;gap:12px}
+.icon{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:12px;background:#4B5320;color:#F4EEDD;font:700 18px 'Stardos Stencil','Source Sans 3',sans-serif}
+a.u{color:inherit;font:700 clamp(18px,5.4vw,22px)/1.3 'Courier Prime','Courier New',monospace;white-space:nowrap}
+.stamp{align-self:flex-start;transform:rotate(-4deg);padding:4px 10px 3px;border:2.5px solid var(--red);border-radius:4px;color:var(--red);font:700 17px 'Stardos Stencil','Source Sans 3',sans-serif;text-transform:uppercase}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:10px 16px;border:0;border-radius:9px;background:var(--kaki);color:var(--on-kaki);box-shadow:0 3px 0 var(--kaki-edge);font:700 19px/1.2 'Stardos Stencil','Source Sans 3',sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font:700 17px/1.2 'Source Sans 3',system-ui,sans-serif}
+.btn:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.small{font-size:15px;color:var(--muted)}
+textarea{width:100%;height:96px;padding:10px;border:1.5px solid var(--edge);border-radius:8px;background:var(--paper);color:var(--ink);font:16px 'Courier Prime','Courier New',monospace}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+  <div class="file"><span>Dossier d'entraînement</span><span>Avis</span></div>
+  <h1>L'application<br>a déménagé</h1>
+  <p>Saving Private GBOT a une nouvelle version, à une nouvelle adresse : des missions de 20 minutes adaptées à ton niveau, et des examens blancs au rythme du vrai test.</p>
+
+  <section class="card" id="prog" hidden>
+    <span class="stamp">Avant de partir</span>
+    <h2>Emporte ta progression</h2>
+    <p id="found"></p>
+    <button type="button" class="btn line" id="copy">Copier ma progression</button>
+    <p class="small" id="state" role="status" hidden></p>
+    <textarea id="code" readonly aria-label="Ma progression, à copier" hidden></textarea>
+    <ol>
+      <li>Installe la nouvelle application, puis ouvre son icône.</li>
+      <li>Sur le premier écran, touche « J'ai un code de reprise ».</li>
+      <li>Colle, puis touche « Reprendre ma progression ».</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="addr"><span class="icon" aria-hidden="true">GBOT</span><h2>Nouvelle adresse</h2></div>
+    <a class="u" href="https://ch-bss.github.io/gbot/" target="_blank" rel="noopener">ch-bss.github.io/gbot</a>
+    <p>Sans compte. Une fois installée, elle marche sans réseau et garde ta progression.</p>
+    <a class="btn" href="https://ch-bss.github.io/gbot/" target="_blank" rel="noopener">Ouvrir la nouvelle application</a>
+    <p class="small">Sur iPhone, ouvre cette adresse dans Safari : c'est de là qu'on l'installe.</p>
+  </section>
+
+  <p class="small" id="none" hidden>Aucune progression n'est enregistrée ici sur cet appareil : tu peux commencer directement.</p>
+  <p class="small">Cette page ne sera plus mise à jour. TOEIC® est une marque déposée d'ETS. Cette application n'est ni approuvée ni soutenue par ETS.</p>
+</main>
+<script>
+/* Progression de l'ancienne version : dans ce navigateur (clé gbot.v1) et, pour le compte de l'auteur, dans la base de la page. La plus récente est gardée.
+   Le code produit est celui que lit la nouvelle application : GBOT2 (compressé), ou GBOT1 si le navigateur ne sait pas compresser. Rien n'est modifié ni effacé ici. */
+{
+  const $ = id => document.getElementById(id);
+  let raw = null, code = '';
+  const parse = t => { try { const o = JSON.parse(t); return o && o.v === 1 ? o : null; } catch (e) { return null; } };
+  const count = o => Object.keys(o.seen || {}).length;
+  const plural = (n, a) => n + '\u00a0' + a + (n > 1 ? 's' : '');
+  function plain(t) { return 'GBOT1:' + btoa(unescape(encodeURIComponent(t))); }
+  async function pack(t) {
+    if (!window.CompressionStream) return plain(t);
+    const b = new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+    let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+    return 'GBOT2:' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function local() { try { return localStorage.getItem('gbot.v1'); } catch (e) { return null; } }
+  async function online() {
+    try {
+      if (!window.claude || !claude.use) return null;
+      const user = await claude.use('user'), id = user && await user.id(), db = id && await claude.use('db'); if (!db) return null;
+      const snap = await db.doc('data/users/' + id + '/state').get(), d = snap.exists && snap.data(); return d && d.json ? d.json : null;
+    } catch (e) { return null; }
+  }
+  async function show(t) {
+    const o = t && parse(t); if (!o || !count(o)) return false;
+    const old = raw && parse(raw); if (old && (old.updatedAt || 0) >= (o.updatedAt || 0)) return true;
+    raw = t; try { code = await pack(t); } catch (e) { code = plain(t); }
+    const days = Object.keys(o.days || {}).filter(d => (o.days[d] || {}).q > 0).length;
+    $('found').textContent = 'Trouvée ici : ' + (days ? plural(days, 'jour') + " d'entraînement, " : '') + plural(count(o), 'question') + '.';
+    $('prog').hidden = false; $('none').hidden = true; return true;
+  }
+  (async () => { const a = await show(local()); if (!a) $('none').hidden = false; await show(await online()); })();
+  const say = t => { $('state').textContent = t; $('state').hidden = false; };
+  function byHand() { const c = $('code'); c.value = code; c.hidden = false; c.focus(); c.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } if (ok) { c.hidden = true; done(); } else say('Copie automatique refusée : sélectionne tout le texte ci-dessous et copie-le.'); }
+  function done() { $('copy').textContent = 'Progression copiée'; say('Garde-la dans tes notes si tu installes l\'application plus tard.'); }
+  $('copy').addEventListener('click', () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, byHand); else byHand(); });
+}
+</script>
+</body></html>

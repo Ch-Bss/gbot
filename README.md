@@ -11,6 +11,7 @@ TOEIC® is a registered trademark of ETS. This app is not endorsed or approved b
 | `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3), `img/` (photos) |
 | `site/` | Ce que le site installable ajoute : icônes, polices, copie hors ligne (`sw.js`), mises à jour (`site.js`) |
 | `tools/construire.py` | Assemble les deux versions dans `dist/` (jamais modifié à la main, non versionné) |
+| `claude/` | L'avis « L'application a déménagé », posé le 25/12/2026 sur l'ancienne page claude.ai (`demenagement.html`), et la page d'avant (`v7-index.html`), à republier pour revenir en arrière |
 | `tests/` | Essais automatiques |
 
 ## Fabriquer
@@ -34,11 +35,13 @@ Le site https://ch-bss.github.io/gbot/ est la branche `gh-pages` de ce dépôt, 
 node tests/simulation.js 10       54 jours d'élèves simulés, sept niveaux : difficulté, score, révisions, durée
 node tests/pieges.js 20           « Mes pièges » : fausses alertes et points faibles repérés
 node tests/examens.js 60          examens blancs : composition, durée, précision du score par format
+node tests/redites.js 10 10       questions qui reviennent, semaine par semaine, et justesse des examens quand la banque s'use
 python3 tests/parcours.py         parcours complet dans un téléphone simulé, puis réseau coupé
 python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne
 python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
 python3 tests/maj.py              arrivée d'une nouvelle version sans couper une série
 python3 tests/migration.py <dossier de l'ancienne version>   aucune progression perdue, retour arrière possible
+python3 tests/demenagement.py <dossier de l'ancienne version>   l'avis de déménagement : progression copiée puis reprise dans le site
 xvfb-run -a -s "-screen 0 1400x1100x24" python3 tests/webkit.py   le même parcours dans WebKit, le moteur de Safari
 ```
 
