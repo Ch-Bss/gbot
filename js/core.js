@@ -1,6 +1,6 @@
 /* ===== Saving Private GBOT · noyau : utilitaires, état, stockage, audio ===== */
 'use strict';
-const APP_VERSION = '8.1';
+const APP_VERSION = '8.2';
 const RATE_NAT = 0.9;   // réglage qui correspond à la vitesse naturelle des enregistrements
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
