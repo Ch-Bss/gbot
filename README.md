@@ -39,6 +39,7 @@ node tests/examens.js 60          examens blancs : composition, durée, précisi
 node tests/redites.js 10 10       questions qui reviennent, semaine par semaine, et justesse des examens quand la banque s'use
 python3 tests/parcours.py         parcours complet dans un téléphone simulé, puis réseau coupé
 python3 tests/ambiance.py         introduction, musiques, silence pendant le travail, carte et 60 fiches de ville, avec et sans réseau
+python3 tests/premiere.py         toute première ouverture sur un réseau lent : le film démarre vite, ne se fige pas, le réseau lui est réservé (ou : webkit, sous xvfb-run)
 python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne
 python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
 python3 tests/maj.py              arrivée d'une nouvelle version sans couper une série

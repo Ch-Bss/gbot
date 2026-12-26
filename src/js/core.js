@@ -1,6 +1,6 @@
 /* ===== Saving Private GBOT · noyau : utilitaires, état, stockage, audio ===== */
 'use strict';
-const APP_VERSION = '8.3';
+const APP_VERSION = '8.3.1';
 const RATE_NAT = 0.9;   // réglage qui correspond à la vitesse naturelle des enregistrements
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -83,7 +83,7 @@ function freshState() {
     install: { no: false },
     rappel: null,          // rappel quotidien : { h: '20-00', ok: jour } ou { no: true }
     plRun: null,           // test de niveau en pause (reprise pendant 24 h)
-    settings: { rate: 0.9, accent: 'mix', ai: true, theme: 'auto', musique: 'normale', intro: 'jour' }
+    settings: { rate: 0.9, accent: 'mix', ai: true, theme: 'auto', musique: 'normale', intro: 'toujours' }
   };
 }
 let S = freshState();

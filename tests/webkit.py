@@ -75,7 +75,7 @@ try:
     d.set_script_timeout(20)
     for uid, l in (('p1-003', 'Part 1'), ('p2-134', 'Part 2'), ('p3-211', 'Part 3'), ('p4-101', 'Part 4')): ecoute(uid, l)
     print('Hors ligne'); d.set_script_timeout(150); J("go('settings')"); m = d.execute_async_script("const f=arguments[0];gbotFill(true);const t=setInterval(()=>{if(window.GBOT_MEDIA&&GBOT_MEDIA.total>1&&GBOT_MEDIA.done>=GBOT_MEDIA.total){clearInterval(t);f(GBOT_MEDIA)}},300)"); ok(m['done'] == m['total'], f"{m['done']} sons et photos copiés"); av = J("save();return S.updatedAt"); time.sleep(.5)
-    s.shutdown(); s.server_close(); J("location.reload()"); time.sleep(3); ok(J("return typeof S!=='undefined'&&Object.keys(S.days).length") >= 1, 'serveur coupé : ouverture et progression gardée')
+    s.shutdown(); s.server_close(); J("localStorage.setItem('gbot.intro','9999-12-31');location.reload()"); time.sleep(3); ok(J("return typeof S!=='undefined'&&Object.keys(S.days).length") >= 1, 'serveur coupé : ouverture et progression gardée')
     ecoute('p3-211', 'serveur coupé, Part 3'); J("Voice.stop();localStorage.setItem('gbot.intro','2026-01-01');history.replaceState(null,'','#today');location.reload()"); time.sleep(3); ok(J('return Intro.ouverte'), 'serveur coupé : introduction'); d.find_element('css selector', '.i-allume').click(); film('serveur coupé'); clic('.i-passe'); time.sleep(.8)
     J("go('travel')"); time.sleep(1.5); ok(J("return !!document.querySelector('.tv-carte.pret')"), 'serveur coupé : la carte'); J("go('city',{city:BANK.cities.find(c=>c.day===20).id})"); ok(attend("return document.querySelector('.tv-press img').naturalWidth===960"), 'serveur coupé : la photo de la ville')
     e = J('return __err'); ok(not e, 'aucune erreur de programme ' + str(e[:3]))
