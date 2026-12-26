@@ -10,7 +10,7 @@ AUDIT = r"""()=>{
  const vis=e=>{if(e.closest('details:not([open])')&&!e.closest('summary'))return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&s.display!=='none'&&Number(s.opacity)>.3};
  const ct=[],nm=[],pt=[];
  document.querySelectorAll('body *').forEach(e=>{if(!vis(e)||e.closest('[aria-hidden=true],svg,script,style'))return;const t=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join('');if(!t)return;const s=getComputedStyle(e);const b=bg(e);if(b==null)return;const c=L(s.color);if(c.a<.99&&c.a>0)return;const r=(Math.max(b,c.l)+.05)/(Math.min(b,c.l)+.05);const px=parseFloat(s.fontSize),big=px>=24||(px>=18.6&&Number(s.fontWeight)>=700);if(e.closest('[disabled]'))return;if(r<(big?3:4.5))ct.push(t.slice(0,24)+' '+r.toFixed(1)+' ('+Math.round(px)+'px '+(e.className||e.tagName)+')')});
- document.querySelectorAll('button,a[href],input,select,textarea,[role=button]').forEach(e=>{if(!vis(e))return;const n=(e.getAttribute('aria-label')||e.innerText||e.getAttribute('placeholder')||(e.labels&&e.labels[0]&&e.labels[0].innerText)||e.title||'').trim();if(!n)nm.push(e.outerHTML.slice(0,90));const r=e.getBoundingClientRect();if(e.closest('p,.md,.expl')||e.type==='checkbox'||e.type==='radio')return;if(r.height<40||r.width<40)pt.push((n||'?').slice(0,22)+' '+Math.round(r.width)+'x'+Math.round(r.height))});
+ document.querySelectorAll('button,a[href],input,select,textarea,[role=button]').forEach(e=>{if(!vis(e))return;const n=(e.getAttribute('aria-label')||e.innerText||e.getAttribute('placeholder')||(e.labels&&e.labels[0]&&e.labels[0].innerText)||e.title||'').trim();if(!n)nm.push(e.outerHTML.slice(0,90));const r=e.getBoundingClientRect();if(e.closest('p,.md,.expl,figcaption')||e.type==='checkbox'||e.type==='radio')return;if(r.height<40||r.width<40)pt.push((n||'?').slice(0,22)+' '+Math.round(r.width)+'x'+Math.round(r.height))});
  return {ct:[...new Set(ct)].slice(0,8),nm:nm.slice(0,4),pt:[...new Set(pt)].slice(0,8)}}"""
 DEB = "(()=>{const w=document.documentElement.clientWidth;return document.documentElement.scrollWidth>w+1?document.documentElement.scrollWidth-w:0})()"
 SEED = """()=>{S.install={no:true};GBOTMission.declare('c');const t=dayStr();for(let i=1;i<9;i++)S.days[addDays(t,-i)]={sets:1,q:26,c:17};S.created=addDays(t,-9);
@@ -27,6 +27,7 @@ with sync_playwright() as p:
         b, c, g, err = tel(p, **kw); g.goto(u); g.wait_for_timeout(900); g.evaluate(SEED); g.reload(); g.wait_for_timeout(600); D = {}
         for v in VUES:
             g.evaluate("v=>go(v)", v); g.wait_for_timeout(120); D[v] = g.evaluate(AUDIT); D[v]['deb'] = g.evaluate(DEB)
+        g.evaluate("go('city',{city:BANK.cities.find(c=>c.day===2).id})"); g.wait_for_timeout(300); D['city'] = g.evaluate(AUDIT); D['city']['deb'] = g.evaluate(DEB)
         def mis(x): g.evaluate(x); g.wait_for_timeout(150)
         mis("go('today')"); g.click('.m-go'); g.wait_for_timeout(150); D['session'] = g.evaluate(AUDIT)
         mis("S.mission.cards.done=true;save();GBOTMission.missionGo()"); D['base'] = g.evaluate(AUDIT); g.click('[data-act=mispick] >> nth=1'); D['base corrigée'] = g.evaluate(AUDIT)

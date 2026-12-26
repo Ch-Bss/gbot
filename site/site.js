@@ -17,11 +17,13 @@
   addEventListener('load', async () => {
     try { if (sessionStorage.getItem('gbotBack') === 'today' && S.placement.done) go('today'); sessionStorage.removeItem('gbotBack'); } catch (e) { }
     try {
-      const had = !!sw.controller, reg = await sw.register('sw.js');
+      const had = !!sw.controller; if (!had && window.Intro && Intro.ouverte) await Intro.charge;   /* premier passage : le film d'abord, la copie hors ligne ensuite */
+      const reg = await sw.register('sw.js');
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
       const calm = () => typeof UI === 'undefined' || ['opening', 'today', 'install'].includes(UI.screen);
       /* rechargement seulement sur un écran calme ; sinon la nouvelle version servira au prochain lancement */
-      let done = false; sw.addEventListener('controllerchange', () => { if (!had || done || !calm()) return; done = true; try { sessionStorage.setItem('gbotBack', UI.screen); } catch (e) { } location.reload(); });
+      let done = false; const redo = () => { if (done || !calm()) return; done = true; try { sessionStorage.setItem('gbotBack', UI.screen); } catch (e) { } location.reload(); };
+      sw.addEventListener('controllerchange', () => { if (!had || done) return; if (window.Intro && Intro.ouverte) window.gbotReload = () => { window.gbotReload = null; redo(); return done; }; else redo(); });   /* introduction en cours : on attend la fin */
       gbotFill();
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => { }); });
     } catch (e) { /* sans service worker, le site marche avec le réseau */ }

@@ -8,11 +8,12 @@ TOEIC® is a registered trademark of ETS. This app is not endorsed or approved b
 
 | Dossier | Contenu |
 |---|---|
-| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3), `img/` (photos) |
+| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3, musiques), `img/` (photos des exercices et des villes, carte, introduction) |
 | `site/` | Ce que le site installable ajoute : icônes, polices, copie hors ligne (`sw.js`), mises à jour (`site.js`) |
 | `tools/construire.py` | Assemble les deux versions dans `dist/` (jamais modifié à la main, non versionné) |
 | `claude/` | L'avis « L'application a déménagé », posé le 25/12/2026 sur l'ancienne page claude.ai (`demenagement.html`), et la page d'avant (`v7-index.html`), à republier pour revenir en arrière |
 | `tests/` | Essais automatiques |
+| `fabrique/` | Les scripts qui ont produit l'introduction, les musiques, la carte et les photos des villes (l'application n'en a pas besoin) |
 
 ## Fabriquer
 
@@ -37,6 +38,7 @@ node tests/pieges.js 20           « Mes pièges » : fausses alertes et points 
 node tests/examens.js 60          examens blancs : composition, durée, précision du score par format
 node tests/redites.js 10 10       questions qui reviennent, semaine par semaine, et justesse des examens quand la banque s'use
 python3 tests/parcours.py         parcours complet dans un téléphone simulé, puis réseau coupé
+python3 tests/ambiance.py         introduction, musiques, silence pendant le travail, carte et 60 fiches de ville, avec et sans réseau
 python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne
 python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
 python3 tests/maj.py              arrivée d'une nouvelle version sans couper une série
@@ -61,6 +63,9 @@ Chaque version publiée est un « commit ». Pour revenir à la précédente : r
 | les pièges | `src/js/traps.js` |
 | les examens blancs : composition et score | `src/js/mock.js` |
 | les examens blancs : rythme, pauses, écrans | `src/js/exam.js` |
+| les écrans avec ou sans musique (`PISTE`, `RESULTATS`), l'introduction du jour | `src/js/ambiance.js` |
+| la carte et le vol du Dakota | `src/js/carte.js` |
+| la photo, le titre de presse et le crédit d'une ville | `src/content/cityp.js` |
 | le score officiel, le rappel quotidien, le mode d'emploi | `src/js/suivi.js` |
 | la date de fin des rappels de calendrier (`FIN`) | `tools/construire.py` |
 | une question | `src/content/` : l'identifiant (`p7-213`) se retrouve par recherche |
@@ -69,4 +74,6 @@ Modifier une phrase enregistrée oblige à refaire son enregistrement et `src/co
 
 ## Sources
 
-Questions, fiches et textes originaux, au format de l'examen, rédigés avec Claude ; aucun texte repris d'ETS. Photos : Pexels, numéro de chaque photo dans `src/content/` (champ `credit`). Voix : Kokoro (synthèse). Polices : Stardos Stencil, Courier Prime, Source Sans 3.
+Questions, fiches et textes originaux, au format de l'examen, rédigés avec Claude ; aucun texte repris d'ETS. Photos : Pexels, numéro de chaque photo dans `src/content/` (champ `credit`). Voix : Kokoro (synthèse). Polices : Stardos Stencil, Courier Prime, Source Sans 3, League Gothic, Manufacturing Consent, Old Standard TT, Hammersmith One.
+
+Villes : 60 photos de Wikimedia Commons, recadrées et vieillies ; auteur, licence et page d'origine dans `src/content/cityp.js`, affichés sous chaque photo. Les photos sous licence CC BY-SA restent sous cette licence, version vieillie comprise. Introduction : film « D-Day », actualités United News, 1944, Archives nationales des États-Unis, domaine public ; poste de radio : photo de Daderot, CC0. Carte : Natural Earth (domaine public), côtes GSHHG. Musiques originales, jouées avec les échantillons de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).

@@ -24,10 +24,19 @@ def cadre(att=1.5): d.switch_to.default_content(); d.get(u + 'cadre.html'); time
 def cap(n):
     if CAP: d.switch_to.default_content(); d.find_element('id', 'f').screenshot(f'{CAP}/{n}.png'); d.switch_to.frame(0)
 def clic(q, i=0): J("document.querySelectorAll(arguments[0])[arguments[1]].click()", q, i)
+def attend(x, s=6):
+    t = time.time()
+    while time.time() - t < s:
+        if J(x): return True
+        time.sleep(.1)
+    return False
+def film(l):
+    a = attend("return !!document.querySelector('.intro.joue')", 14); time.sleep(1.6); v = J("const v=document.querySelector('.i-film');return v?[+v.currentTime.toFixed(2),v.src.slice(0,5),v.videoWidth,v.error&&v.error.code]:null"); ok(a and v and v[0] > .5 and v[2] == 720, f'{l} : le film avance {v}, moteur du son ' + str(J('return Son.etat.ctx')))
 txt = lambda: J("return document.getElementById('app').innerText")
 try:
     d.set_window_size(900, 1000); cadre(); print('Moteur', J("return navigator.userAgent.match(/AppleWebKit\\/[\\d.]+/)[0]"), '· largeur', J('return innerWidth'))
-    print('Installation et entrée'); ok('INSTALLE' in txt(), "écran d'installation"); cap('01-installation'); clic('[data-act=insno]'); time.sleep(.4); cap('02-entree'); clic('[data-act=declare][data-k=a]'); ok(J('return UI.screen') == 'today', 'un toucher mène à la mission'); time.sleep(.2); cap('03-mission')
+    print('Installation et entrée'); ok('INSTALLE' in txt(), "écran d'installation"); cap('01-installation'); clic('[data-act=insno]'); time.sleep(.6)
+    ok(J('return Intro.ouverte'), "introduction à l'entrée"); cap('02-poste'); d.find_element('css selector', '.i-allume').click(); film('introduction'); cap('02-film'); ok(attend("return !Intro.ouverte", 18), "elle va jusqu'au bout et se ferme seule"); ok(attend("return Son.etat.joue&&Son.etat.nom==='marche'", 5), 'la marche prend le relais'); cap('02-entree'); clic('[data-act=declare][data-k=a]'); ok(J('return UI.screen') == 'today', 'un toucher mène à la mission'); time.sleep(.2); cap('03-mission')
     clic('[data-act=misgo]'); n = 0
     while J('return UI.screen') == 'base': clic('[data-act=mispick]'); n += 1; cap(f'04-base{n}') if n in (1, 8, 13) else None; clic('[data-act=misnextq]')
     ok(n == 16, f'{n} exercices de base'); clic('[data-act=misgo]'); ok(J('return UI.screen') == 'msheet', 'fiche méthode'); time.sleep(.2); cap('05-fiche'); clic('[data-act=mcont][data-read]'); k = 0
@@ -52,6 +61,10 @@ try:
         J("go(arguments[0])", v); time.sleep(.15); x = J(DEB); cap('20-' + v)
         if x: D[v] = x
     ok(not D, f'aucun débordement à 390 px {D}')
+    print('Musiques, silence et carte'); J("go('today')"); ok(attend("return Son.etat.joue&&Son.etat.nom==='marche'"), 'menus : la marche'); J("const u=BANK.units.find(u=>u.p===5&&!u.mock);startRun({mode:'practice',title:'t',qids:unitQids(u),K:0,back:'toeic'})"); ok(attend("return !Son.etat.joue&&Son.etat.ctx!=='running'"), 'question : silence')
+    J("RUN=null;go('settings')"); ok(attend('return Son.etat.joue'), 'réglages : la marche reprend'); clic('[data-act=testvoice]'); time.sleep(.4); ok(J('return Son.etat.parle&&!Son.etat.joue'), 'une voix parle : la musique se tait'); J('Voice.stop()'); ok(attend('return Son.etat.joue'), 'puis revient')
+    J("const t=dayStr(),L=BANK.cities.slice().sort((a,b)=>a.day-b.day);S.days={};for(let i=1;i<=20;i++)S.days[addDays(t,-i)]={sets:1,q:26,c:17};S.travel={unlocked:L.slice(0,20).map((c,i)=>({id:c.id,d:addDays(t,i-20)})),vu:19};save();go('travel')"); ok(attend("return Son.etat.joue&&Son.etat.nom==='angleterre'"), 'carte : « Quelque part en Angleterre »'); attend('return Carte.occupe'); time.sleep(1.9); cap('30-vol')
+    ok(attend("return UI.screen==='city'", 15) and 'EIGHT TOWERS' in J("return document.querySelector('.tv-press').innerText").upper(), 'vol du Dakota, puis coupure de presse'); time.sleep(.9); cap('31-coupure'); clic('[data-act=tvBack]'); time.sleep(2.5); ok(J('return Carte.vue().z') == 1, 'retour : la carte entière'); cap('32-carte'); J("window.scrollTo(0,760)"); time.sleep(.6); cap('33-photos')
     print('Sons')
     # lecture réelle : un vrai clic, puis position suivie pendant deux secondes ; la planche est rechargée à chaque fois
     SUIVI = "const f=arguments[0],t=[];let k=0;const i=setInterval(()=>{const a=Player.el;t.push(a.paused?null:+a.currentTime.toFixed(2));if(++k>45){clearInterval(i);f(t)}},50)"
@@ -63,7 +76,8 @@ try:
     for uid, l in (('p1-003', 'Part 1'), ('p2-134', 'Part 2'), ('p3-211', 'Part 3'), ('p4-101', 'Part 4')): ecoute(uid, l)
     print('Hors ligne'); d.set_script_timeout(150); J("go('settings')"); m = d.execute_async_script("const f=arguments[0];gbotFill(true);const t=setInterval(()=>{if(window.GBOT_MEDIA&&GBOT_MEDIA.total>1&&GBOT_MEDIA.done>=GBOT_MEDIA.total){clearInterval(t);f(GBOT_MEDIA)}},300)"); ok(m['done'] == m['total'], f"{m['done']} sons et photos copiés"); av = J("save();return S.updatedAt"); time.sleep(.5)
     s.shutdown(); s.server_close(); J("location.reload()"); time.sleep(3); ok(J("return typeof S!=='undefined'&&Object.keys(S.days).length") >= 1, 'serveur coupé : ouverture et progression gardée')
-    ecoute('p3-211', 'serveur coupé, Part 3')
+    ecoute('p3-211', 'serveur coupé, Part 3'); J("Voice.stop();localStorage.setItem('gbot.intro','2026-01-01');history.replaceState(null,'','#today');location.reload()"); time.sleep(3); ok(J('return Intro.ouverte'), 'serveur coupé : introduction'); d.find_element('css selector', '.i-allume').click(); film('serveur coupé'); clic('.i-passe'); time.sleep(.8)
+    J("go('travel')"); time.sleep(1.5); ok(J("return !!document.querySelector('.tv-carte.pret')"), 'serveur coupé : la carte'); J("go('city',{city:BANK.cities.find(c=>c.day===20).id})"); ok(attend("return document.querySelector('.tv-press img').naturalWidth===960"), 'serveur coupé : la photo de la ville')
     e = J('return __err'); ok(not e, 'aucune erreur de programme ' + str(e[:3]))
 finally: d.quit(); shutil.rmtree(T.parent, ignore_errors=True)
 print(f'\n{len(KO)} échec(s)' if KO else '\nTout passe'); sys.exit(bool(KO))

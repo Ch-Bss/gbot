@@ -15,9 +15,11 @@ class H(http.server.SimpleHTTPRequestHandler):
 def serveur(d='dist/site', port=0):
     s = http.server.ThreadingHTTPServer(('127.0.0.1', port), functools.partial(H, directory=str(R/d))); threading.Thread(target=s.serve_forever, daemon=True).start(); return s, f'http://localhost:{s.server_address[1]}/'
 IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1'
-def tel(p, w=390, h=844, dark=False, ua=IOS, chrome='/usr/bin/google-chrome', **k):
+def tel(p, w=390, h=844, dark=False, ua=IOS, chrome='/usr/bin/google-chrome', intro=False, **k):
+    """intro=False : l'introduction du jour est réputée déjà vue, pour que les essais commencent tout de suite"""
     b = p.chromium.launch(executable_path=chrome, args=['--autoplay-policy=no-user-gesture-required', '--no-sandbox'])
     c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme='dark' if dark else 'light', locale='fr-FR', timezone_id='Europe/Paris', user_agent=ua, **k)
+    if not intro: c.add_init_script("try{localStorage.getItem('gbot.intro')||localStorage.setItem('gbot.intro','9999-12-31')}catch(e){}")
     g = c.new_page(); err = []
     g.on('pageerror', lambda e: err.append('page: ' + str(e))); g.on('console', lambda m: err.append('console: ' + m.text + ' ' + (m.location or {}).get('url', '')) if m.type == 'error' and 'favicon.ico' not in (m.location or {}).get('url', '') else None)
     return b, c, g, err

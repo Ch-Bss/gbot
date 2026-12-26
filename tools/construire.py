@@ -7,7 +7,8 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent; SRC, SITE, DIST = R/'src', R/'site', R/'dist'
 VERSION = re.search(r"APP_VERSION = '([^']+)'", (SRC/'js/core.js').read_text(encoding='utf-8')).group(1)
 BASE = ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}"
-FACES = [('CourierPrime-Regular', 'Courier Prime', '400', 'normal'), ('CourierPrime-Bold', 'Courier Prime', '700', 'normal'), ('CourierPrime-Italic', 'Courier Prime', '400', 'italic'), ('StardosStencil-Regular', 'Stardos Stencil', '400', 'normal'), ('StardosStencil-Bold', 'Stardos Stencil', '700', 'normal'), ('SourceSans3-var', 'Source Sans 3', '200 900', 'normal'), ('SourceSans3-Italic-var', 'Source Sans 3', '200 900', 'italic')]
+FACES = [('CourierPrime-Regular', 'Courier Prime', '400', 'normal'), ('CourierPrime-Bold', 'Courier Prime', '700', 'normal'), ('CourierPrime-Italic', 'Courier Prime', '400', 'italic'), ('StardosStencil-Regular', 'Stardos Stencil', '400', 'normal'), ('StardosStencil-Bold', 'Stardos Stencil', '700', 'normal'), ('SourceSans3-var', 'Source Sans 3', '200 900', 'normal'), ('SourceSans3-Italic-var', 'Source Sans 3', '200 900', 'italic'),
+         ('LeagueGothic', 'League Gothic', '400', 'normal'), ('Consent', 'Manufacturing Consent', '400', 'normal'), ('OldStandard', 'Old Standard TT', '400', 'normal'), ('OldStandard-I', 'Old Standard TT', '400', 'italic'), ('Hammersmith', 'Hammersmith One', '400', 'normal')]
 
 FIN = '2027-06-30'                                              # dernier rappel quotidien des fichiers de calendrier (fin de l'année scolaire)
 def rappels(out):
@@ -50,7 +51,9 @@ def site():
     (out/'.nojekyll').write_text('')
     rappels(out)
     F = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name != '.nojekyll' and p.suffix != '.ics')
-    media = [f for f in F if f.startswith(('audio/', 'img/'))]; core = [f for f in F if f not in media]
+    # copie hors ligne dans l'ordre d'utilité : introduction et musiques, carte, sons des exercices, photos
+    rang = lambda f: next((i for i, d in enumerate(('img/intro/', 'audio/musique/', 'img/carte/', 'audio/', 'img/')) if f.startswith(d)), 9)
+    media = sorted((f for f in F if f.startswith(('audio/', 'img/'))), key=lambda f: (rang(f), f)); core = [f for f in F if f not in media]
     sha = lambda f: hashlib.sha1((out/f).read_bytes()).hexdigest()[:8]
     ver = hashlib.sha1(''.join(sha(f) for f in core).encode()).hexdigest()[:8]
     sw = (SITE/'sw.js').read_text(encoding='utf-8').replace('__VERSION__', f'{VERSION}-{ver}').replace('__CORE__', json.dumps(['./'] + core)).replace('__MEDIA__', json.dumps([[f, sha(f)] for f in media]))
@@ -72,7 +75,8 @@ def essai():
         if n == 'js/core.js': t = t.replace(f"APP_VERSION = '{VERSION}'", f"APP_VERSION = '{VERSION} · essai'")
         blocs.append(f'<script>/* {n} */\n{t}\n</script>' + (f'<script>{photo}</script>' if n == 'js/engine.js' else ''))
     F, L, taille = [], [], 0
-    for p in sorted((SRC/'img').rglob('*.*')) + [None]:
+    for d in ('intro', 'carte', 'villes'): shutil.copytree(SRC/'img'/d, out/'img'/d)          # fichiers à part : vidéo, carte et photos des villes
+    for p in sorted(q for q in (SRC/'img').rglob('*.*') if q.parent.name not in ('intro', 'carte', 'villes')) + [None]:
         if p is None or taille > 3e6: F.append(L); L, taille = [], 0
         if p: d = 'data:image/' + ('jpeg' if p.suffix == '.jpg' else p.suffix[1:]) + ';base64,' + base64.b64encode(p.read_bytes()).decode(); L.append((str(p.relative_to(SRC)), d)); taille += len(d)
     for i, L in enumerate(F, 1): (out/f'photos-{i}.js').write_text('Object.assign(window.GBOT_IMG=window.GBOT_IMG||{},' + json.dumps(dict(L)) + ');', encoding='utf-8')
