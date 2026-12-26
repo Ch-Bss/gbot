@@ -82,59 +82,91 @@
   }
   ACT.musique = el => { const n = SUIV[niveau()]; geste = true; Son.niveau(n); el.innerHTML = icone(n); el.setAttribute('aria-label', NOM[n] + '. Changer.'); toast(NOM[n] + '.'); };
 
-  /* ---------- Introduction : une fois par jour, à la première ouverture ---------- */
-  const CLE = 'gbot.intro', IMG = 'img/intro/';
-  let boite = null, piste = null, jet = 0, teintes = null;
-  const vue = () => { try { return localStorage.getItem(CLE) || ''; } catch (e) { return '9999'; } }, note = () => { try { localStorage.setItem(CLE, dayStr()); } catch (e) { } };
+  /* ---------- Introduction : à chaque ouverture de l'application ----------
+     Le film ne commence qu'une fois entier sur l'appareil, et rien d'autre ne se télécharge avant sa fin (site.js attend Intro.finie).
+     Démarré trop tôt, il se figeait à la toute première ouverture pendant que le son continuait (8.3, corrigé en 8.3.1). */
+  const CLE = 'gbot.intro', IMG = 'img/intro/', FILM = IMG + 'intro.mp4', delai = ms => new Promise(ok => setTimeout(ok, ms));
+  let boite = null, piste = null, jet = 0, teintes = null, attente = [], avance = 0, film = null, filmLa = null, parCopie = false, bande = null, bandeLa = null;
+  const vue = () => { try { return localStorage.getItem(CLE) || ''; } catch (e) { return ''; } }, note = () => { try { localStorage.setItem(CLE, dayStr()); } catch (e) { } };
+  const reglage = () => { const r = S.settings.intro; return r === 'jamais' || r === 'unefois' ? r : 'toujours'; };
   const barre = noir => { if (noir) { teintes = [...document.querySelectorAll('meta[name=theme-color]')].map(m => [m, m.content]); teintes.forEach(([m]) => { m.content = '#050504'; }); } else if (teintes) { teintes.forEach(([m, c]) => { m.content = c; }); teintes = null; } };
   const fond = d => document.querySelectorAll('body > :not(.intro):not(script)').forEach(e => { e.inert = d; });   /* rien n'est accessible derrière l'introduction */
+  async function prend(u, dit) {
+    const r = await fetch(u); if (!r.ok) throw new Error('introduction ' + r.status); const n = Number(r.headers.get('Content-Length')) || 0; if (!dit || !n || !r.body || !r.body.getReader) return r.arrayBuffer();
+    const l = r.body.getReader(), T = []; let o = 0; for (;;) { const { done, value } = await l.read(); if (done) break; T.push(value); o += value.length; dit(Math.min(1, o / n)); }
+    const s = new Uint8Array(o); let p = 0; T.forEach(x => { s.set(x, p); p += x.length; }); return s.buffer;
+  }
+  /* Décodage sans attendre le premier toucher ; en cas d'échec, les données brutes seront décodées au toucher */
+  const decodeTot = d => new Promise(ok => { const brut = d.slice(0), C = window.OfflineAudioContext || window.webkitOfflineAudioContext; try { const p = new C(2, 1, 44100).decodeAudioData(d, ok, () => ok(brut)); if (p && p.catch) p.catch(() => ok(brut)); } catch (e) { ok(brut); } });
+  const tenue = () => !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  const prendFilm = () => { if (!film) { parCopie = tenue(); film = prend(FILM, p => { avance = p; if (boite) boite.jauge(); }).then(d => filmLa = new Blob([d], { type: 'video/mp4' })).catch(e => { film = null; throw e; }); } return film; };
+  const prendBande = () => bande = bande || prend(DOS + 'intro.mp3').then(decodeTot).then(b => bandeLa = b).catch(e => { bande = null; throw e; });
   const Intro = window.Intro = {
+    montree: false,
     get ouverte() { return !!boite; },
-    siBesoin() {
-      const c = navigator.connection; if (boite || S.settings.intro === 'jamais' || vue() >= dayStr() || document.querySelector('.m-inst') || matchMedia('(prefers-reduced-motion: reduce)').matches || (c && c.saveData)) return false;
+    get etat() { const v = boite && boite.querySelector('video'); return { film: v ? v.currentTime : null, son: piste ? piste.de + ctx.currentTime - piste.t0 : null }; },
+    finie: () => boite ? new Promise(ok => attente.push(ok)) : Promise.resolve(),
+    /* entre : l'écran d'installation vient d'être quitté mais il est encore affiché */
+    siBesoin(entre) {
+      const c = navigator.connection, r = reglage(), d = vue(); let saut = false; try { saut = sessionStorage.getItem('gbotSansIntro') === '1'; sessionStorage.removeItem('gbotSansIntro'); } catch (e) { }   /* rechargement après une mise à jour : déjà vue */
+      if (saut || boite || r === 'jamais' || (r === 'unefois' && d >= dayStr()) || d === '9999-12-31' /* essais automatiques */ || (!entre && document.querySelector('.m-inst')) || matchMedia('(prefers-reduced-motion: reduce)').matches || (c && c.saveData)) return false;
       Intro.lance(); return true;
     },
-    charge: Promise.resolve(),   /* tenue quand le film et sa bande-son sont prêts : site.js attend ce moment pour lancer la copie hors ligne */
     lance() {
-      if (boite) return; const j = ++jet, b = boite = document.createElement('div'); b.className = 'intro'; b.tabIndex = -1; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', 'Introduction');
-      b.innerHTML = `<img class="i-fixe" src="${IMG}poste.webp" alt="Un vieux poste de radio, éteint"><video class="i-film" muted playsinline webkit-playsinline preload="auto" disableremoteplayback></video><img class="i-une" src="${IMG}une.webp" alt="Une du Daily Tailor : Saving Private GBOT"><button type="button" class="i-allume"><span>Touche le poste<br>pour l'allumer</span></button><button type="button" class="i-passe">Passer</button>`;
+      if (boite) return; const j = ++jet, ici = () => j === jet, b = boite = document.createElement('div'); Intro.montree = true; b.className = 'intro'; b.tabIndex = -1; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', 'Introduction');
+      b.innerHTML = `<img class="i-fixe" src="${IMG}poste.webp" fetchpriority="high" alt="Un vieux poste de radio, éteint"><video class="i-film" muted playsinline webkit-playsinline preload="auto" disableremoteplayback></video><img class="i-une" alt="Une du Daily Tailor : Saving Private GBOT"><button type="button" class="i-allume"><span>Touche le poste<br>pour l'allumer</span><i class="i-jauge" aria-hidden="true"><b></b></i></button><button type="button" class="i-passe">Passer</button>`;
+      const v = b.querySelector('video'), al = b.querySelector('.i-allume'), poste = b.querySelector('.i-fixe'), une = b.querySelector('.i-une'), muet = NIVEAUX[niveau()] === 0; let objet = '', parti = false; v.muted = true;
+      b.jauge = () => { b.querySelector('.i-jauge b').style.width = Math.round((filmLa ? 1 : avance) * 100) + '%'; }; b.jauge(); b.libere = () => { if (objet) URL.revokeObjectURL(objet); };
       document.body.append(b); document.documentElement.classList.add('plein'); fond(true); barre(true); if (ctx) silence(.2);
-      const v = b.querySelector('video'), al = b.querySelector('.i-allume'), muet = NIVEAUX[niveau()] === 0; v.muted = true;
-      b.querySelector('.i-passe').onclick = () => { geste = true; note(); Intro.ferme(); }; b.querySelector('.i-fixe').onerror = () => { if (boite === b) Intro.ferme(); };   /* sans réseau et pas encore copiée : on passe */
+      b.querySelector('.i-passe').onclick = () => { geste = true; note(); Intro.ferme(); }; poste.onerror = () => { if (ici()) Intro.ferme(); };   /* sans réseau et pas encore copiée : on passe */
       b.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === b) { e.preventDefault(); al.click(); } }; try { b.focus({ preventScroll: true }); } catch (e) { }
-      /* Film : adresse directe (servie par morceaux, y compris sans réseau) ; en cas de panne ou de blocage, le fichier entier, d'un bloc */
-      let perdu = false, secours = false, objet = '', prets = () => { }; const direct = IMG + 'intro.mp4', delai = ms => new Promise(ok => setTimeout(ok, ms));
-      const autre = () => { if (j !== jet || perdu) return; if (secours) { perdu = !!objet; if (perdu) prets(); return; } secours = true; fetch(direct).then(r => r.ok ? r.blob() : Promise.reject()).then(f => { if (j !== jet) return; v.src = objet = URL.createObjectURL(f); if (al.disabled) v.play().catch(() => { }); }).catch(() => { perdu = true; prets(); }); };
-      v.addEventListener('error', autre); v.src = direct;
-      const pret = new Promise(ok => { prets = ok; v.addEventListener('canplaythrough', () => ok(), { once: true }); }), donnees = muet ? Promise.resolve(null) : fetch(DOS + 'intro.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
-      Intro.charge = Promise.race([Promise.all([pret, donnees]), delai(12000)]); b.fin = () => { if (objet) URL.revokeObjectURL(objet); };
-      const une = ms => { b.classList.remove('attend'); b.classList.add('une'); setTimeout(() => { if (j === jet) Intro.ferme(true); }, ms); };
-      al.onclick = async () => {
-        al.disabled = true; geste = true; note(); al.firstChild.textContent = 'Le poste chauffe…'; b.classList.add('attend'); const son = !muet && ouvre(); const p = v.play(); if (p && p.catch) p.catch(() => { }); setTimeout(() => { if (v.readyState === 0) autre(); }, 5000);
-        const [tamp] = await Promise.all([son ? Promise.race([donnees.then(d => d ? decode(d) : null).catch(() => null), delai(11000)]) : null, Promise.race([pret, delai(11000)])]);
-        if (j !== jet) return; if (perdu || v.readyState < 2) { une(2200); return; } try { v.pause(); v.currentTime = 0; } catch (e) { }
-        let parti = false; v.addEventListener('playing', () => { if (parti || j !== jet) return; parti = true; b.classList.remove('attend'); b.classList.add('joue'); if (tamp && ctx) piste = source(tamp, 1, 0, Math.max(0, v.currentTime)); });
-        v.addEventListener('ended', () => { if (j === jet) une(1500); }, { once: true }); v.play().catch(() => { if (j === jet) une(2200); });
-        setTimeout(() => { if (j === jet && !b.classList.contains('une')) une(600); }, 20000);   /* garde-fou : jamais bloqué sur l'introduction */
+      /* Dans l'ordre : le poste, puis le film et sa bande-son, puis la une (secours, et dernière image plus nette) */
+      Promise.race([poste.decode ? poste.decode().catch(() => { }) : delai(300), delai(1500)]).then(() => Promise.all([prendFilm(), muet ? null : prendBande()].map(p => p && p.catch(() => { })))).then(() => { if (ici()) une.src = IMG + 'une.webp'; });
+      const fin = ms => { if (!ici() || b.classList.contains('fin')) return; b.classList.remove('attend'); b.classList.add('fin'); const la = une.naturalWidth > 0; if (la) b.classList.add('une'); setTimeout(() => { if (ici()) Intro.ferme(true); }, la || parti ? ms : 250); };
+      /* Deux façons de lire le fichier déjà là : par la copie hors ligne si c'est elle qui l'a apporté, sinon d'un bloc en mémoire. L'autre prend le relais si rien ne vient. */
+      const essaie = u => new Promise(ok => { let m = 0; const rend = r => { clearTimeout(m); v.onloadeddata = v.onerror = null; ok(r); }; m = setTimeout(() => rend(v.readyState >= 2), 2500); v.onloadeddata = () => rend(true); v.onerror = () => rend(false); v.src = u; try { v.load(); } catch (e) { } const p = v.play(); if (p && p.catch) p.catch(() => { }); });
+      const branche = async f => { const memoire = () => objet = objet || URL.createObjectURL(f), copie = () => FILM, L = parCopie ? [copie, memoire] : [memoire, copie]; for (const u of L) { if (!ici()) return true; if (await essaie(u())) return true; } return false; };
+      const joue = async (f, s) => {
+        if (!ici()) return; if (s instanceof ArrayBuffer) s = ctx ? await decode(s).catch(() => null) : null; if (!ici()) return;
+        const cale = () => { if (piste) arrete(piste, .04); const t = Math.max(0, v.currentTime); piste = s && ctx ? source(s, 1, 0, t) : null; if (piste) { piste.de = t; piste.t0 = ctx.currentTime; } };
+        v.addEventListener('playing', () => {
+          if (parti || !ici()) return; parti = true; b.classList.remove('attend'); b.classList.add('joue'); cale(); let der = v.currentTime, fige = 0, ecart = 0;
+          /* Le son suit l'image : il s'arrête si elle se fige, et repart avec elle */
+          const garde = setInterval(() => {
+            if (!ici() || v.ended || b.classList.contains('fin')) { clearInterval(garde); return; } if (document.hidden) return; const t = v.currentTime;
+            if (t > der + .005) { der = t; fige = 0; ecart = piste && Math.abs(piste.de + ctx.currentTime - piste.t0 - t) > .2 ? ecart + 1 : 0; if ((s && ctx && !piste) || ecart > 2) { ecart = 0; cale(); } }
+            else { fige += 100; if (fige >= 400 && piste) { arrete(piste, .08); piste = null; } if (v.paused) v.play().catch(() => { }); if (fige > 5000) { clearInterval(garde); fin(900); } }
+          }, 100);
+        });
+        v.addEventListener('ended', () => fin(1500), { once: true }); if (!await branche(f)) fin(2200); else setTimeout(() => { if (ici() && !parti) fin(2200); }, 4000);
+      };
+      al.onclick = () => {
+        if (al.disabled) return; al.disabled = true; geste = true; note(); al.firstChild.textContent = 'Le poste chauffe…'; b.classList.add('attend'); if (!muet) ouvre();
+        if (filmLa && (muet || bandeLa)) { joue(filmLa, bandeLa); return; }   /* tout est là : le film part dans le geste même */
+        const p = v.play(); if (p && p.catch) p.catch(() => { });   /* autorise la lecture dès le toucher, même si le film arrive encore */
+        Promise.race([Promise.all([prendFilm(), muet ? null : prendBande().catch(() => null)]), delai(20000).then(() => null)]).then(r => r ? joue(r[0], r[1]) : fin(2200)).catch(() => fin(2200));
       };
     },
     /* fini : l'introduction est allée au bout ; la marche des menus attend alors un souffle de plus */
     ferme(fini) {
       if (!boite) return; jet++; const b = boite; boite = null; if (piste) { arrete(piste, .35); piste = null; } b.classList.add('part'); fond(false); barre(false); document.documentElement.classList.remove('plein');
-      setTimeout(() => { const v = b.querySelector('video'); try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } b.fin(); b.remove(); }, 650);
+      setTimeout(() => { const v = b.querySelector('video'); try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } b.libere(); b.remove(); }, 650); attente.splice(0).forEach(f => f());
       if (window.gbotReload && gbotReload()) return; const d = fini ? 1300 : 600; repos = performance.now() + d; setTimeout(() => accorde(), d + 30);
       if (UI.screen === 'opening') { UI.anim = true; render(); } else accorde();
     }
   };
+  /* Application rouverte après une demi-heure ou plus, restée en mémoire : c'est aussi une ouverture. Jamais par-dessus un exercice ou un examen. */
+  let parti = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { parti = Date.now(); return; } if (parti && Date.now() - parti >= 18e5 && (PISTE[UI.screen] || RESULTATS.includes(UI.screen)) && !(UI.screen === 'words' && UI.word)) Intro.siBesoin(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && boite) { note(); Intro.ferme(); } });
 
   /* ---------- Réglages (carte affichée par app.js) ---------- */
   Son.reglages = () => {
-    const n = niveau(), jamais = S.settings.intro === 'jamais', seg = (nom, L, act, cur, deux) => `<span class="h-lab"><span>${nom}</span></span><div class="h-seg${deux ? ' deux' : ''}" role="group" aria-label="${nom}">${L.map(([k, l]) => `<button type="button" class="chip ${cur === k ? 'on' : ''}" data-act="${act}" data-k="${k}" aria-pressed="${cur === k}">${cur === k ? ICON.check : ''}${l}</button>`).join('')}</div>`;
+    const n = niveau(), seg = (nom, L, act, cur, large) => `<span class="h-lab"><span>${nom}</span></span><div class="h-seg${large ? ' i-seg' : ''}" role="group" aria-label="${nom}">${L.map(([k, l]) => `<button type="button" class="chip ${cur === k ? 'on' : ''}" data-act="${act}" data-k="${k}" aria-pressed="${cur === k}">${cur === k ? ICON.check : ''}${l}</button>`).join('')}</div>`;
     return `<div class="card"><div class="h-ct"><span class="h-ci">${icone('normale')}</span><span class="eyebrow">Musique et introduction</span></div>
       ${seg('Musique des menus', [['normale', 'Normale'], ['douce', 'Douce'], ['coupee', 'Coupée']], 'musiqueset', n)}
       <span class="h-hint">Elle se tait toute seule pendant les exercices, les tests et les examens.</span>
-      ${seg('Introduction', [['jour', 'Une fois par jour'], ['jamais', 'Jamais']], 'introset', jamais ? 'jamais' : 'jour', true)}
+      ${seg('Introduction', [['toujours', 'Toujours'], ['unefois', 'Une fois par jour'], ['jamais', 'Jamais']], 'introset', reglage(), true)}
+      <span class="h-hint">Toujours : à chaque ouverture de l'application.</span>
       <button type="button" class="btn line sm" data-act="introvoir">${ICON.play} Revoir l'introduction</button></div>`;
   };
   Object.assign(ACT, { musiqueset: el => { geste = true; Son.niveau(el.dataset.k); render(); }, introset: el => { S.settings.intro = el.dataset.k; save(); render(); }, introvoir: () => Intro.lance() });

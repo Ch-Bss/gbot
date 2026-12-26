@@ -46,10 +46,11 @@ html.plein body{overflow:hidden}
 .intro{outline:none;position:fixed;inset:0;z-index:60;background:#050504;transition:opacity .6s}.intro.part{opacity:0;pointer-events:none}
 .intro img,.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media (min-aspect-ratio:3/4){.intro img,.intro video{object-fit:contain}}
 .i-film,.i-une{opacity:0}.joue .i-film{opacity:1}.joue .i-fixe{opacity:0}.i-une{transition:opacity .5s}.intro.une .i-une{opacity:1}
-.i-allume{position:absolute;inset:0;border:0;background:none;color:#f3e6c4;display:grid;align-items:end;justify-items:center;padding:0 20px 17vh;-webkit-tap-highlight-color:transparent}.i-allume:disabled{opacity:1}
+.i-allume{position:absolute;inset:0;border:0;background:none;color:#f3e6c4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 17vh;-webkit-tap-highlight-color:transparent}.i-allume:disabled{opacity:1}
 .i-allume span{font:700 21px/1.35 var(--f-mono);text-align:center;text-shadow:0 0 14px #000;animation:ilueur 2.2s ease-in-out infinite}@keyframes ilueur{50%{opacity:.45}}
 .i-allume:focus-visible{outline:none}.i-allume:focus-visible span{outline:2px solid #f3e6c4;outline-offset:8px}
-.attend .i-allume span{animation:iattend 1s .5s both}@keyframes iattend{from{opacity:0}}.joue .i-allume,.intro.une .i-allume{visibility:hidden}
+.i-jauge{width:150px;height:3px;margin-top:16px;border-radius:2px;background:rgba(243,230,196,.22);overflow:hidden;opacity:0}.i-jauge b{display:block;height:100%;width:0;background:#f3e6c4;transition:width .25s}.attend .i-jauge{opacity:1;transition:opacity .3s .6s}
+.attend .i-allume span{animation:iattend 1s .5s both}@keyframes iattend{from{opacity:0}}.joue .i-allume,.intro.fin .i-allume{visibility:hidden}
 .i-passe{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));min-height:44px;padding:8px 16px;border:1px solid rgba(243,230,196,.5);border-radius:6px;background:rgba(10,10,6,.6);color:#f3e6c4;font:700 15px var(--f-mono)}
-.h-seg.deux{grid-template-columns:1.6fr 1fr}
+.h-seg.i-seg{grid-template-columns:1.05fr 1.35fr .9fr}.i-seg .chip{padding-inline:8px}
 .ex-morein a{color:inherit}

@@ -15,7 +15,7 @@ let bootDay = dayStr();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || dayStr() === bootDay) return;
   if ((UI.screen === 'run' && RUN && RUN.mode !== 'today') || ['swrun', 'plsw'].includes(UI.screen)) return;
-  bootDay = dayStr(); Voice.stop(); RUN = null; go('opening'); if (window.Intro) Intro.siBesoin();
+  bootDay = dayStr(); Voice.stop(); RUN = null; if (window.Intro) Intro.siBesoin(); go('opening');
 });
 
 boot();

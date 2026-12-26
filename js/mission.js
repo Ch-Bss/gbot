@@ -326,7 +326,7 @@
     missay: () => { const m = mission(), x = m.base[m.bi]; if (x) Voice.play([{ text: BANK.vocabIdx[x.id].w, lang: S.settings.accent === 'us' ? 'en-US' : 'en-GB' }]); },
     misnextq: () => { const m = mission(); Voice.stop(); m.bi++; save(); if (m.bi >= m.base.length) { stepDone('base'); return; } render(); window.scrollTo(0, 0); playPair(); },
     insos: el => { UI.instOs = el.dataset.k; render(); },
-    insno: () => { S.install = { no: true }; save(); if (window.gbotFill) gbotFill(); go('opening'); if (window.Intro) Intro.siBesoin(); },
+    insno: () => { S.install = { no: true }; save(); if (window.Intro) Intro.siBesoin(true); go('opening'); if (window.gbotFill) gbotFill(); },   /* introduction d'abord : la musique des menus ne se télécharge pas en même temps que le film */
     insprompt: () => { if (!bip) return; const b = bip; bip = null; b.prompt(); Promise.resolve(b.userChoice).then(() => render()); },
     p7pick: el => p7answer(el.dataset.q, Number(el.dataset.k)),
     p7skip: el => p7answer(el.dataset.q, -1),
