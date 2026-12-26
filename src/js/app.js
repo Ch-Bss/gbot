@@ -1,4 +1,6 @@
 /* ===== Navigation, écrans principaux, événements ===== */
+/* Application installée sur iPhone : iOS 26 estompe une trentaine de points sous la barre d'état ; tout commence un peu plus bas (--haut, index.html) */
+if (navigator.standalone === true) document.documentElement.classList.add('ios-app');
 const UI = { screen: 'opening', anim: true, confirmReset: false, revFilter: 'all', word: null, wq: '', city: null };
 const TABS = [['today', 'Mission', 'tMission'], ['review', 'Révision', 'tReview'], ['words', 'Mots', 'tWords'], ['travel', 'Voyage', 'tTravel'], ['toeic', 'TOEIC', 'tToeic']];
 const TAB_OF = { today: 'today', settings: 'today', review: 'review', words: 'words', travel: 'travel', city: 'travel', passport: 'travel', toeic: 'toeic' };

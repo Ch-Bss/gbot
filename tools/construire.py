@@ -63,10 +63,10 @@ def site():
 
 def essai():
     import base64
-    out = DIST/'essai'; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); shutil.copytree(SRC/'audio', out/'audio')
+    out = DIST/'essai'; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); shutil.copytree(SRC/'audio', out/'audio'); shutil.copytree(SRC/'plaque', out/'plaque')
     lire = lambda p: (SRC/p).read_text(encoding='utf-8')
     h = lire('index.html'); noms = re.findall(r'<script src="((?:js|content)/[^"]+)"></script>', h)
-    h = re.sub(r'<link rel="stylesheet" href="(css/[^"]+)">', lambda m: '<style>' + lire(m[1]) + '</style>', h); h = re.sub(r'<script src="(?:js|content)/[^"]+"></script>\n?', '', h)
+    h = re.sub(r'<link rel="stylesheet" href="(css/[^"]+)">', lambda m: '<style>' + lire(m[1]).replace('url(../', 'url(') + '</style>', h); h = re.sub(r'<script src="(?:js|content)/[^"]+"></script>\n?', '', h)
     photo = "(function(){const f=photoSrc;photoSrc=u=>{const p=f(u);return p&&window.GBOT_IMG&&GBOT_IMG[p]||p}})();"
     h = re.sub(r'<title>[^<]*</title>', '<title>Saving Private GBOT · essai</title>\n<meta name="claude:search" content="Page d\'essai d\'une application de préparation au TOEIC pour francophones : une mission de vingt minutes par jour, avec mots, grammaire, écoute et questions au format de l\'examen. Style dossier de campagne de 1944, papier kraft et tampons rouges.">', h, count=1)
     blocs = []

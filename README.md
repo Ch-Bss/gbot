@@ -8,12 +8,12 @@ TOEIC® is a registered trademark of ETS. This app is not endorsed or approved b
 
 | Dossier | Contenu |
 |---|---|
-| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3, musiques), `img/` (photos des exercices et des villes, carte, introduction) |
+| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3, musiques), `img/` (photos des exercices et des villes, carte, introduction), `plaque/` (plaque de l'écran d'ouverture) |
 | `site/` | Ce que le site installable ajoute : icônes, polices, copie hors ligne (`sw.js`), mises à jour (`site.js`) |
 | `tools/construire.py` | Assemble les deux versions dans `dist/` (jamais modifié à la main, non versionné) |
 | `claude/` | L'avis « L'application a déménagé », posé le 25/12/2026 sur l'ancienne page claude.ai (`demenagement.html`), et la page d'avant (`v7-index.html`), à republier pour revenir en arrière |
 | `tests/` | Essais automatiques |
-| `fabrique/` | Les scripts qui ont produit l'introduction, les musiques, la carte et les photos des villes (l'application n'en a pas besoin) |
+| `fabrique/` | Les scripts qui ont produit l'introduction, les musiques, la carte, les photos des villes et la plaque (l'application n'en a pas besoin) |
 
 ## Fabriquer
 
@@ -40,6 +40,7 @@ node tests/redites.js 10 10       questions qui reviennent, semaine par semaine,
 python3 tests/parcours.py         parcours complet dans un téléphone simulé, puis réseau coupé
 python3 tests/ambiance.py         introduction, musiques, silence pendant le travail, carte et 60 fiches de ville, avec et sans réseau
 python3 tests/premiere.py         toute première ouverture sur un réseau lent : le film démarre vite, ne se fige pas, le réseau lui est réservé (ou : webkit, sous xvfb-run)
+python3 tests/plaque.py           la plaque de l'écran d'ouverture : valeurs, onze tailles d'écran, nuit, image manquante, sans réseau ; marge du haut sur iPhone
 python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne
 python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
 python3 tests/maj.py              arrivée d'une nouvelle version sans couper une série
@@ -64,6 +65,8 @@ Chaque version publiée est un « commit ». Pour revenir à la précédente : r
 | les pièges | `src/js/traps.js` |
 | les examens blancs : composition et score | `src/js/mock.js` |
 | les examens blancs : rythme, pauses, écrans | `src/js/exam.js` |
+| la plaque de l'écran d'ouverture : lignes affichées (`mission.js`), dessin (`plaque.js`) | `src/js/mission.js`, `src/js/plaque.js` |
+| la marge du haut sur iPhone (`--haut`) | `src/index.html`, classe `ios-app` |
 | les écrans avec ou sans musique (`PISTE`, `RESULTATS`), l'introduction du jour | `src/js/ambiance.js` |
 | la carte et le vol du Dakota | `src/js/carte.js` |
 | la photo, le titre de presse et le crédit d'une ville | `src/content/cityp.js` |
@@ -77,4 +80,4 @@ Modifier une phrase enregistrée oblige à refaire son enregistrement et `src/co
 
 Questions, fiches et textes originaux, au format de l'examen, rédigés avec Claude ; aucun texte repris d'ETS. Photos : Pexels, numéro de chaque photo dans `src/content/` (champ `credit`). Voix : Kokoro (synthèse). Polices : Stardos Stencil, Courier Prime, Source Sans 3, League Gothic, Manufacturing Consent, Old Standard TT, Hammersmith One.
 
-Villes : 60 photos de Wikimedia Commons, recadrées et vieillies ; auteur, licence et page d'origine dans `src/content/cityp.js`, affichés sous chaque photo. Les photos sous licence CC BY-SA restent sous cette licence, version vieillie comprise. Introduction : film « D-Day », actualités United News, 1944, Archives nationales des États-Unis, domaine public ; poste de radio : photo de Daderot, CC0. Carte : Natural Earth (domaine public), côtes GSHHG. Musiques originales, jouées avec les échantillons de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).
+Villes : 60 photos de Wikimedia Commons, recadrées et vieillies ; auteur, licence et page d'origine dans `src/content/cityp.js`, affichés sous chaque photo. Les photos sous licence CC BY-SA restent sous cette licence, version vieillie comprise. Introduction : film « D-Day », actualités United News, 1944, Archives nationales des États-Unis, domaine public ; poste de radio : photo de Daderot, CC0. Carte : Natural Earth (domaine public), côtes GSHHG. Plaque d'identité : modelée et calculée en 3D pour l'application (`fabrique/plaque`), aux cotes d'une plaque américaine de 1944, sans aucune image extérieure. Musiques originales, jouées avec les échantillons de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).

@@ -205,7 +205,7 @@ HOOKS.toeicTop.unshift(() => {
   return tRow({ ...o, cls: all ? 't2-done' : '', title: `Programme · J−${dl}`, sub: `${esc(ph.name)} · objectifs de la semaine`, end: `<span class="num">${st.done}/${st.goals.length}</span>` });
 });
 VIEWS.plan = () => `<div class="col pl-view">
-  <div class="row"><button class="close" data-act="go" data-to="toeic" aria-label="Retour à l'onglet TOEIC">${ICON.back}</button><span class="eyebrow">Dossier TOEIC</span></div>
+  <div class="row pl-top"><button class="close" data-act="go" data-to="toeic" aria-label="Retour à l'onglet TOEIC">${ICON.back}</button><span class="eyebrow">Dossier TOEIC</span></div>
   <h1 class="h1">MON PROGRAMME</h1>
   ${planCard()}
 </div>`;

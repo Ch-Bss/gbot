@@ -278,12 +278,11 @@
   VIEWS.opening = () => {
     if (installWanted()) return viewInstall();
     const nw = !S.placement.done, k = missionCounts(), dl = window.daysLeft ? daysLeft() : null, meas = totalEst() != null && estMeasured();
-    const line = (l, v) => `<div><span>${l}</span><strong class="num">${v}</strong></div>`;
     return `<div class="h-open m-open ${nw ? 'm-new' : ''} ${UI.anim ? 'anim' : ''}">
       <div class="h-file"><span>DOSSIER D'ENTRAÎNEMENT</span><span class="num">JOUR ${dayNum()}</span></div>
       <div class="h-title"><span class="stampx r h-stamp-p" aria-hidden="true">PERSONNEL</span><span class="h-op">OPÉRATION</span><h1>SAVING<br>PRIVATE<br>GBOT</h1>
         <p>Ta mission : gagner des points au TOEIC, <strong>20 minutes par jour</strong>, sans te perdre.</p></div>
-      ${nw ? askScore() : `<div class="h-tag" role="group" aria-label="Plaque d'identité"><span class="h-hole" aria-hidden="true"></span>${line('MISSIONS', k.missions)}${line('MOTS ACQUIS', k.words)}${meas ? line('NIVEAU ESTIMÉ', estRange()) : ''}${dl != null && dl >= 0 ? line('EXAMEN', dl ? 'J−' + dl : 'AUJ.') : ''}</div>`}
+      ${nw ? askScore() : plaque([['MISSIONS', k.missions], ['MOTS ACQUIS', k.words], meas && ['NIVEAU ESTIMÉ', estRange()], dl != null && dl >= 0 && ['EXAMEN', dl ? 'J−' + dl : 'AUJ.']])}
       <div class="h-ctas">${nw ? `<button type="button" class="h-link" data-act="go" data-to="settings">J'ai un code de reprise</button>` : `<button class="btn" data-act="enter">${S.mission && S.mission.date === dayStr() && S.mission.done ? "Ouvrir l'ordre de mission" : 'Mission du jour'}</button>`}
         <p class="m-legal">${LEGAL}<br>Version ${APP_VERSION}</p></div></div>`;
   };
