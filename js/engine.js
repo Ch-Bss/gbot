@@ -161,7 +161,7 @@ function autoAudio() {
   const u = Q[qid].u;
   if (PART[u.p].s !== 'L' || !isFirstOfGroup(qid) || RUN.ans[qid]) return;
   if (isGroupPart(u)) { RUN.gp = { uid: u.id, until: Date.now() + PREVIEW_S * u.qs.length * 1000 }; if (UI.screen === 'run') render(); return; }
-  setTimeout(() => playUnit(qid), 250);
+  setTimeout(() => { if (RUN && UI.screen === 'run' && curQid() === qid) playUnit(qid); }, 250);   /* question déjà quittée : son extrait ne part pas */
 }
 /* ===== Parts 3 et 4 : lecture préalable, réponses groupées ===== */
 const PREVIEW_S = 4;   // secondes de lecture par question avant l'audio (l'examen laisse lire pendant les consignes et les réponses précédentes)

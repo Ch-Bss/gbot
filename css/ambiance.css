@@ -1,0 +1,55 @@
+/* ===== Introduction, bouton du son, carte du voyage, coupures du Daily Tailor (version 8.3) ===== */
+
+/* Bouton du son : même place sur tous les écrans où il y a de la musique */
+#app.a-son{position:relative}
+.son-btn{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;z-index:3}
+.a-son .e-head,.a-son .h-th-top,.a-son .t-head,.a-son .h-file,.a-son .h-bk,.a-son .sw-head,.a-son .ms-top,.a-son .dr-top,.a-son .tp-topbar,.a-son .r-shead,.a-son .sw-rhead,.a-son .e-bar{padding-right:54px}
+.a-son .h-file>*{white-space:nowrap}@media (max-width:379px){.a-son .h-file{font-size:12px;letter-spacing:.03em}}
+
+@media (max-width:379px){.tv-home .e-head .h1{font-size:28px}}
+/* Carte du voyage : une feuille posée sur la page, bord à bord */
+.tv-carte{position:relative;height:clamp(330px,calc(100vh - 330px),720px);height:clamp(330px,calc(100dvh - 330px - env(safe-area-inset-bottom,0px)),720px);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+#tv-toile{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .4s}
+.pret #tv-toile{opacity:1}#tv-toile:active{cursor:grabbing}#tv-toile:focus-visible{outline-offset:-4px}
+.tv-attente{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:24px;font:700 16px/1.45 var(--f-mono);color:var(--muted)}.pret .tv-attente{display:none}.tv-carte.rate{height:120px}.rate #tv-toile,.rate .tv-zoom,.tv-carte:not(.pret) .tv-zoom{display:none}
+.tv-zoom{position:absolute;left:16px;bottom:18px;display:grid;gap:8px;transition:opacity .2s}
+.tv-zoom button{width:44px;height:44px;border:1.5px solid #26231b;border-radius:8px;background:rgba(244,235,213,.95);color:#26231b;font:700 24px/1 var(--f-mono);display:grid;place-items:center;padding:0}
+.vole .tv-zoom{opacity:0;pointer-events:none}
+.tv-etat{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font:700 15px/1.3 var(--f-mono)}
+.tv-etat p{margin:0}.tv-etat b{font:700 24px/1 var(--f-display);color:var(--red)}
+.tv-jauge{flex:1 0 100%;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.tv-jauge i{display:block;height:100%;background:var(--navy);border-radius:3px}
+
+/* Villes débloquées : une vignette par ville */
+.tv-frise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.tv-vue{display:flex;flex-direction:column;gap:6px;padding:0;border:none;background:none;text-align:left;font:600 15px/1.25 var(--f-sans);color:var(--ink)}
+.tv-vue img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1.5px solid var(--edge);border-radius:3px;background:var(--line2)}
+.tv-vue b{font-family:var(--f-mono);color:var(--red)}
+
+/* Coupure du Daily Tailor */
+.tv-press{margin:2px 0 0;display:flex;flex-direction:column;gap:10px}
+.tv-ombre{filter:drop-shadow(0 5px 10px rgba(20,16,6,.42))}
+.tv-coupure{padding:18px 16px 16px;color:#221f18;background:#e7dabd url(../img/carte/papier.webp) center/100% 100%;text-align:center}
+.tv-coupure p{margin:0}
+.tv-pt{font:33px/1 'Manufacturing Consent','Old Standard TT',serif}
+.tv-coupure .tv-pd{display:flex;justify-content:space-between;margin-top:8px;padding:3px 2px;border-top:2.5px solid #26231b;border-bottom:1px solid #26231b;font:13.5px/1.3 'Old Standard TT',serif;letter-spacing:.04em}
+.tv-coupure .tv-pg{margin:13px 0 12px;font:400 clamp(41px,13vw,58px)/.96 'League Gothic',Impact,sans-serif;letter-spacing:.008em;text-wrap:balance}
+.tv-coupure .tv-pg.long{font-size:clamp(35px,10.8vw,49px)}
+.tv-coupure img{display:block;width:100%;height:auto;border:1.5px solid #2b271f}
+.tv-coupure .tv-pl{margin-top:9px;font:italic 18px/1.3 'Old Standard TT',Georgia,serif;text-wrap:balance}
+.tv-press figcaption{font-size:13.5px;line-height:1.4;color:var(--muted);text-align:center}.tv-press figcaption a{color:inherit}
+@media (prefers-reduced-motion:no-preference){.tv-press.neuve .tv-ombre{animation:tvpose .5s cubic-bezier(.2,.9,.3,1) both}}
+@keyframes tvpose{from{transform:translateY(90px) rotate(3deg);opacity:0}to{transform:none;opacity:1}}
+
+/* Introduction */
+html.plein{overflow:hidden}
+html.plein body{overflow:hidden}
+.intro{outline:none;position:fixed;inset:0;z-index:60;background:#050504;transition:opacity .6s}.intro.part{opacity:0;pointer-events:none}
+.intro img,.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media (min-aspect-ratio:3/4){.intro img,.intro video{object-fit:contain}}
+.i-film,.i-une{opacity:0}.joue .i-film{opacity:1}.joue .i-fixe{opacity:0}.i-une{transition:opacity .5s}.intro.une .i-une{opacity:1}
+.i-allume{position:absolute;inset:0;border:0;background:none;color:#f3e6c4;display:grid;align-items:end;justify-items:center;padding:0 20px 17vh;-webkit-tap-highlight-color:transparent}.i-allume:disabled{opacity:1}
+.i-allume span{font:700 21px/1.35 var(--f-mono);text-align:center;text-shadow:0 0 14px #000;animation:ilueur 2.2s ease-in-out infinite}@keyframes ilueur{50%{opacity:.45}}
+.i-allume:focus-visible{outline:none}.i-allume:focus-visible span{outline:2px solid #f3e6c4;outline-offset:8px}
+.attend .i-allume span{animation:iattend 1s .5s both}@keyframes iattend{from{opacity:0}}.joue .i-allume,.intro.une .i-allume{visibility:hidden}
+.i-passe{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));min-height:44px;padding:8px 16px;border:1px solid rgba(243,230,196,.5);border-radius:6px;background:rgba(10,10,6,.6);color:#f3e6c4;font:700 15px var(--f-mono)}
+.h-seg.deux{grid-template-columns:1.6fr 1fr}
+.ex-morein a{color:inherit}

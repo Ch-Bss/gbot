@@ -2,7 +2,7 @@
 const UI = { screen: 'opening', anim: true, confirmReset: false, revFilter: 'all', word: null, wq: '', city: null };
 const TABS = [['today', 'Mission', 'tMission'], ['review', 'Révision', 'tReview'], ['words', 'Mots', 'tWords'], ['travel', 'Voyage', 'tTravel'], ['toeic', 'TOEIC', 'tToeic']];
 const TAB_OF = { today: 'today', settings: 'today', review: 'review', words: 'words', travel: 'travel', city: 'travel', passport: 'travel', toeic: 'toeic' };
-const VIEWS = {};
+const VIEWS = {}, AFTER = {};   /* AFTER[écran] : ce qui se branche une fois l'écran affiché (carte du voyage) */
 /* Points d'accroche des modules (vague 3) : chaque module pousse des fonctions qui renvoient du HTML.
    today (écran Today, sous le set), toeicTop (onglet TOEIC, sous « Écart à combler »), toeicBottom (bas de l'onglet TOEIC),
    settings (Réglages), expl (fn(qid) : sous la correction d'une question), sw (accueil Speaking/Writing). */
@@ -38,6 +38,9 @@ function render() {
   } else nav.hidden = true;
   if (UI.screen === 'run') renderAudioBtn();
   UI.anim = false;
+  if (window.Carte && UI.screen !== 'travel') Carte.range(UI.screen !== 'city');
+  if (AFTER[UI.screen]) { try { AFTER[UI.screen](); } catch (e) { console.error(e); } }
+  if (window.ambiance) ambiance();
 }
 setInterval(() => { const c = $('#clock'); if (c && RUN && !RUN.done) c.textContent = RUN.clock ? RUN.clock() : fmtClock(Date.now() - RUN.t0) + ' · indicatif'; const c2 = $('#swclock'); if (c2 && window.SW && SW.t0 && !SW.full) c2.textContent = fmtClock(Date.now() - SW.t0) + ' · indicatif'; }, 1000);
 
@@ -62,6 +65,7 @@ VIEWS.settings = () => {
       <div class="h-seg" role="group" aria-label="Mode nuit">${[['light', 'Non'], ['dark', 'Oui'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" class="chip ${(S.settings.theme || 'auto') === k ? 'on' : ''}" data-act="theme" data-k="${k}" aria-pressed="${(S.settings.theme || 'auto') === k}">${(S.settings.theme || 'auto') === k ? ICON.check : ''}${l}</button>`).join('')}</div>
       <span class="h-hint">Auto : suit le réglage clair ou sombre de ton téléphone.</span>
     </div>
+    ${window.Son ? Son.reglages() : ''}
     <div class="card">
       <div class="h-ct"><span class="h-ci">${ICON.speaker}</span><span class="eyebrow">Voix anglaise</span></div>
       <label class="h-lab" for="rate"><span>Vitesse de lecture</span><b class="num" id="ratev">${ratePct()} %</b></label>
@@ -89,6 +93,11 @@ VIEWS.settings = () => {
     </div>
     ${window.installPossible && installPossible() ? `<div class="card"><div class="h-ct"><span class="h-ci">${ICON.flag}</span><span class="eyebrow">Installer l'application</span></div><span class="h-txt">Une icône sur ton appareil, sans réseau, avec ta progression gardée.</span><button class="btn line sm" data-act="go" data-to="install">Voir comment faire</button></div>` : ''}
     ${hooks('settings')}
+    <details class="card ex-more"><summary><b>Crédits</b><span class="r-chev" aria-hidden="true">${ICON.chev}</span></summary><div class="col ex-morein ad-in">
+      <p>Film de l'introduction : <a href="https://commons.wikimedia.org/wiki/File:D-Day_1944_Office_of_War_Information.webm" target="_blank" rel="noopener">« D-Day »</a>, actualités United News, 1944, Archives nationales des États-Unis, domaine public. Poste de radio : photo de Daderot, CC0.</p>
+      <p>Villes : photos de Wikimedia Commons, recadrées et vieillies ; l'auteur et la licence sont sous chaque photo.</p>
+      <p>Carte : Natural Earth, côtes GSHHG. Musiques originales, avec les instruments de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).</p>
+      <p>Exercices : photos de Pexels. Voix de synthèse : Kokoro.</p></div></details>
     <span class="h-foot">Version ${APP_VERSION}. Contenu original, au format de l'examen.<br>TOEIC® est une marque déposée d'ETS. Cette application n'est ni approuvée ni soutenue par ETS.</span>
   </div>`;
 };

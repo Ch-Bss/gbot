@@ -143,7 +143,7 @@ Réponds uniquement par un objet JSON, sans texte autour :
     const v = UI.word && BANK.vocabIdx && BANK.vocabIdx[UI.word];
     if (v) return `<div class="col wd-page"><div class="e-bar"><button class="close" data-act="wdBack" aria-label="Retour">${ICON.back}</button><div class="col grow" style="gap:0"><strong class="e-bar-t">Dictionnaire</strong><span class="e-bar-s">FICHE MOT${v.th ? ' · ' + esc(thName(v.th)).toUpperCase() : ''}</span></div></div>${wordSheet(v)}</div>`;
     const nb = BANK.vocab.filter(x => !x.ai).length;
-    return `<div class="col wd-page"><header class="e-head"><div class="col" style="gap:4px"><span class="eyebrow">Anglais ↔ français</span><h1 class="h1">Dictionnaire</h1></div>${nb ? `<span class="stampx r num">${nb} mots</span>` : ''}</header>
+    return `<div class="col wd-page"><header class="e-head"><div class="col" style="gap:4px"><span class="eyebrow">Anglais ↔ français${nb ? ` · <span class="num">${nb}</span> mots` : ''}</span><h1 class="h1">Dictionnaire</h1></div></header>
       <div class="wd-search"><label class="wd-sbox"><span class="wd-sico">${ICON.eSearch || ""}</span><input class="field" type="search" id="wq" data-input="wq" value="${esc(UI.wq || '')}" placeholder="Un mot : postpone, reporter…" aria-label="Rechercher un mot" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></label></div>
       <div id="wbody" class="col">${body()}</div></div>`;
   };

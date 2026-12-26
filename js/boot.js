@@ -5,6 +5,7 @@ function boot() {
   const h = location.hash.slice(1);
   UI.screen = (TAB_OF[h] && h !== 'settings' && S.updatedAt) ? h : 'opening';
   render();
+  if (window.Intro) Intro.siBesoin();
   initCloud();
 }
 
@@ -14,7 +15,7 @@ let bootDay = dayStr();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || dayStr() === bootDay) return;
   if ((UI.screen === 'run' && RUN && RUN.mode !== 'today') || ['swrun', 'plsw'].includes(UI.screen)) return;
-  bootDay = dayStr(); Voice.stop(); RUN = null; go('opening');
+  bootDay = dayStr(); Voice.stop(); RUN = null; go('opening'); if (window.Intro) Intro.siBesoin();
 });
 
 boot();
