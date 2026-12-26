@@ -11,7 +11,7 @@
 .h-sec{display:block;margin-top:4px}
 
 /* ---------- Ouverture ---------- */
-.h-open{min-height:calc(100vh - 52px);min-height:calc(100dvh - 52px);display:flex;flex-direction:column;gap:20px;padding:8px 8px 0;max-width:440px;margin:0 auto}
+.h-open{min-height:calc(100vh - 32px - var(--haut,20px));min-height:calc(100dvh - 32px - var(--haut,20px));display:flex;flex-direction:column;gap:20px;padding:8px 8px 0;max-width:440px;margin:0 auto}
 .h-title{position:relative;display:flex;flex-direction:column;gap:8px}
 .h-op{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--muted)}
 .h-title h1{margin:0;font-family:var(--f-display);font-weight:700;font-size:46px;line-height:.95;letter-spacing:.02em;color:var(--navy)}

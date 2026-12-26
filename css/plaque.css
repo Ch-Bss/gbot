@@ -1,0 +1,18 @@
+/* ===== Plaque d'identité (version 8.4) : image calculée en 3D, voir js/plaque.js =====
+   L'image déborde de la plaque : 24 px d'ombre de chaque côté à 390 px de large, la chaînette et son ombre dessous. */
+.h-tag.pl{display:block;width:100%;max-width:min(380px,87.69vw);margin-inline:auto;padding:0;border:0;border-radius:0;background:none}
+.pl-m{display:block;position:relative;width:114.035%;height:0;padding-top:81.872%;margin:-3.3% -7.0175% -6.4%;background:url(../plaque/jour.webp) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .25s;pointer-events:none}
+.pl-m.pret{opacity:1}
+.pl-m>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* La nuit : bords et chaînette reflètent un papier sombre, et la lumière baisse */
+:root[data-theme="dark"] .pl-m{background-image:url(../plaque/nuit.webp);filter:brightness(.845) contrast(1.078)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pl-m{background-image:url(../plaque/nuit.webp);filter:brightness(.845) contrast(1.078)}}
+/* Elle tombe sur le dossier : vue d'au-dessus, elle arrive plus grande et de travers. L'écran la coupe au bord, sans jamais défiler de côté. */
+.h-open.anim .h-tag.pl{animation:pl-chute .64s .3s both}
+@keyframes pl-chute{0%{opacity:0;transform:translateY(-58px) scale(1.15) rotate(-5deg);animation-timing-function:cubic-bezier(.5,.05,.85,.6)}15%{opacity:1}56%{transform:translateY(3px) scale(.988) rotate(.8deg);animation-timing-function:ease-out}78%{transform:translateY(-1px) scale(1.004) rotate(-.25deg);animation-timing-function:ease-in-out}100%{transform:none}}
+@media (max-width:472px){.m-open{margin-inline:-16px;padding-inline:24px;overflow-x:clip}}
+/* Le même texte, pour les lecteurs d'écran */
+.h-tag.pl>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Petits téléphones : tout l'écran d'ouverture tient sans défiler */
+@media (max-height:700px) and (max-width:699px){.m-open:not(.m-new){gap:14px}.m-open:not(.m-new) .h-title{gap:5px}.m-open:not(.m-new) .h-title h1{font-size:40px}.m-open .h-title p{margin-top:3px}.h-tag.pl{max-width:min(296px,87.69vw)}}
+@media (max-height:655px) and (max-width:699px){.m-open:not(.m-new){gap:12px}.m-open:not(.m-new) .h-ctas{gap:6px}.m-open:not(.m-new) .m-legal{margin-top:0}.h-tag.pl{max-width:min(268px,87.69vw)}}

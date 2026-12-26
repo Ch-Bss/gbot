@@ -8,7 +8,7 @@
 
 @media (max-width:379px){.tv-home .e-head .h1{font-size:28px}}
 /* Carte du voyage : une feuille posée sur la page, bord à bord */
-.tv-carte{position:relative;height:clamp(330px,calc(100vh - 330px),720px);height:clamp(330px,calc(100dvh - 330px - env(safe-area-inset-bottom,0px)),720px);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.tv-carte{position:relative;height:clamp(330px,calc(100vh - 310px - var(--haut,20px)),720px);height:clamp(330px,calc(100dvh - 310px - var(--haut,20px) - env(safe-area-inset-bottom,0px)),720px);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 #tv-toile{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .4s}
 .pret #tv-toile{opacity:1}#tv-toile:active{cursor:grabbing}#tv-toile:focus-visible{outline-offset:-4px}
 .tv-attente{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:24px;font:700 16px/1.45 var(--f-mono);color:var(--muted)}.pret .tv-attente{display:none}.tv-carte.rate{height:120px}.rate #tv-toile,.rate .tv-zoom,.tv-carte:not(.pret) .tv-zoom{display:none}
@@ -52,5 +52,6 @@ html.plein body{overflow:hidden}
 .i-jauge{width:150px;height:3px;margin-top:16px;border-radius:2px;background:rgba(243,230,196,.22);overflow:hidden;opacity:0}.i-jauge b{display:block;height:100%;width:0;background:#f3e6c4;transition:width .25s}.attend .i-jauge{opacity:1;transition:opacity .3s .6s}
 .attend .i-allume span{animation:iattend 1s .5s both}@keyframes iattend{from{opacity:0}}.joue .i-allume,.intro.fin .i-allume{visibility:hidden}
 .i-passe{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));min-height:44px;padding:8px 16px;border:1px solid rgba(243,230,196,.5);border-radius:6px;background:rgba(10,10,6,.6);color:#f3e6c4;font:700 15px var(--f-mono)}
+.ios-app .i-passe{top:40px}
 .h-seg.i-seg{grid-template-columns:1.05fr 1.35fr .9fr}.i-seg .chip{padding-inline:8px}
 .ex-morein a{color:inherit}

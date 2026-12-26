@@ -77,7 +77,7 @@
     const app = $('#app'), la = !!p && UI.screen !== 'settings'; app.classList.toggle('a-son', la); if (!la) return; const n = niveau();
     app.insertAdjacentHTML('beforeend', `<button type="button" class="son-btn" data-act="musique" aria-label="${NOM[n]}. Changer.">${icone(n)}</button>`);
     /* À hauteur du bouton voisin (réglages, retour), sinon du titre */
-    const tete = app.querySelector('.h-th-top .close,.h-bk .close,.sw-head .close,.ms-top .close,.dr-top .close,.tp-topbar .close,.e-bar .close,.e-head,.t-head,.h-file,.r-shead,.sw-rhead'); if (!tete) return;
+    const tete = app.querySelector('.h-th-top .close,.h-bk .close,.sw-head .close,.ms-top .close,.dr-top .close,.tp-topbar .close,.pl-top .close,.e-bar .close,.e-head,.t-head,.h-file,.r-shead,.sw-rhead'); if (!tete) return;
     const r = tete.getBoundingClientRect(), y = r.top - app.getBoundingClientRect().top + (r.height > 90 ? 22 : r.height / 2) - 22; if (y < 130) app.lastElementChild.style.top = Math.max(6, Math.round(y)) + 'px';
   }
   ACT.musique = el => { const n = SUIV[niveau()]; geste = true; Son.niveau(n); el.innerHTML = icone(n); el.setAttribute('aria-label', NOM[n] + '. Changer.'); toast(NOM[n] + '.'); };

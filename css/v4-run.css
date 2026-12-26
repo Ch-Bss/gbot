@@ -1,5 +1,5 @@
 /* V4 · Mission B : écran de série (run), Parts 3-4 groupées, lecture préalable, correction, fin de série. Classes .r- */
-.r-run{gap:14px;min-height:calc(100vh - 52px - env(safe-area-inset-bottom,0px))}
+.r-run{gap:14px;min-height:calc(100vh - 32px - var(--haut,20px) - env(safe-area-inset-bottom,0px))}
 .r-run > .r-dock{margin-top:auto}
 
 /* En-tête (maquette Part 3) : retour, PART X · NOM en pochoir, position en machine à écrire, filet encre pleine largeur */
