@@ -1,0 +1,55 @@
+/* ===== Dossier Vocabulaire (Révision) : recherche, mots recherchés, mes mots, fiches du dictionnaire ===== */
+.rv-sum1{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;font-size:15px;color:var(--muted)}
+.rv-sum1 b{font-size:19px;color:var(--ink)}
+.vo-search{top:var(--haut,0px);z-index:6;background:var(--kraft3);padding:8px 0;margin:-8px 0}
+.vo-search .field{padding-right:54px;-webkit-appearance:none;appearance:none}
+.vo-search .field::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.vo-x{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:none;background:none;color:var(--muted)}
+.vo-x[hidden]{display:none}
+.vo-x svg{width:20px;height:20px}
+.vo-corps{gap:12px}
+/* Pendant une recherche, tout ce qui n'est pas un résultat s'efface */
+.vo-cherche .rv-sum,.vo-cherche .fab,.vo-cherche .rv-legend{display:none}
+.vo-cherche .vo-corps,.vo-saisie .vo-corps{min-height:calc(100vh - 100px)}
+.vo-h{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px;margin-top:2px}
+.vo-h b{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
+.vo-h button{flex:none;min-height:44px;margin:-10px 0;padding:0 2px;border:none;background:none;color:var(--muted);font:600 14px var(--f-sans);text-decoration:underline;text-underline-offset:3px}
+.vo-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;border:none;border-top:1.5px dashed var(--line);background:none;color:var(--ink);font:inherit;text-align:left}
+.vo-row:first-child{border-top:none}
+.vo-row > svg{flex:none;width:18px;height:18px;color:var(--muted)}
+.vo-txt{flex:1;min-width:0;display:block;min-height:46px;padding:1px 0;border:none;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.vo-txt .wd-rw b{overflow-wrap:anywhere}
+.vo-txt .wd-fr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.35}
+.vo-plus{display:block;margin-top:2px;line-height:1.35}
+.vo-son,.vo-sig{flex:none;width:46px;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--ink);cursor:pointer}
+.vo-son:active,.vo-sig:active{transform:translateY(1px);box-shadow:0 1px 0 var(--ink)}
+.vo-son svg{width:21px;height:21px;margin-top:1px}
+.vo-son small{font:700 12px/1 var(--f-mono)}
+.vo-sig svg{width:22px;height:22px}
+.vo-son.on,.vo-sig.on{background:var(--navy);border-color:var(--navy);color:var(--on-navy);box-shadow:none}
+.vo-suite{align-self:flex-start;min-height:44px;margin-top:-8px;padding:0 4px;border:none;background:none;color:var(--ink);font:700 15px var(--f-sans);text-decoration:underline;text-underline-offset:3px}
+.vo-info{align-items:flex-start;gap:10px}
+.vo-info svg{width:17px;height:17px;vertical-align:-3px}
+.vo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.vo-chip{min-height:40px;padding:0 11px;border:1.5px solid var(--edge);border-radius:20px;background:transparent;color:var(--ink);font:600 14px var(--f-sans);white-space:nowrap}
+.vo-chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.vo-orig{position:absolute;top:5px;left:6px;color:var(--muted)}
+.vo-orig svg{display:block;width:14px;height:14px}
+.vo-lien{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:52px;padding:8px 14px;border:1.5px dashed var(--edge);border-radius:10px;background:transparent;color:var(--ink);font:600 15px var(--f-sans);text-align:left}
+.vo-lien svg{flex:none;width:18px;height:18px;color:var(--muted)}
+.vo-puces{display:flex;flex-wrap:wrap;gap:6px}
+.vo-puce{min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);font:600 15px var(--f-sans)}
+/* Fiche d'un mot du dictionnaire */
+.vo-nat{display:flex;flex-direction:column;gap:4px}
+.vo-nath{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vo-db{display:flex;align-items:center;gap:8px}
+.vo-nat ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:3px;font-size:17px;line-height:1.4}
+.vo-nat ol.un{padding-left:0;list-style:none}
+.vo-nat li::marker{font-family:var(--f-mono);font-size:14px;font-weight:700;color:var(--muted)}
+.vo-nat li.prem{font-size:23px;font-weight:700;line-height:1.25;color:var(--navy)}
+.vo-irr{display:flex;flex-direction:column;gap:2px;font-size:17px}
+.vo-btn{display:flex;align-items:center;justify-content:center;gap:10px}
+.vo-btn svg{flex:none;width:20px;height:20px}
+.play small{font-family:var(--f-mono);font-size:13px;font-weight:700}
+@media (max-width:360px){.vo-row{gap:8px}.vo-son,.vo-sig{width:44px;height:44px}}
+.vo-garde svg{width:22px;height:22px;color:var(--ink)}.vo-garde.on{border-style:solid;background:var(--kraft3)}

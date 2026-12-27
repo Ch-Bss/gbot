@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GBOT"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}@font-face{font-family:'Courier Prime';src:url(fonts/CourierPrime-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Courier Prime';src:url(fonts/CourierPrime-Bold.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Courier Prime';src:url(fonts/CourierPrime-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Stardos Stencil';src:url(fonts/StardosStencil-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Stardos Stencil';src:url(fonts/StardosStencil-Bold.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Source Sans 3';src:url(fonts/SourceSans3-var.woff2) format('woff2');font-weight:200 900;font-style:normal;font-display:swap}@font-face{font-family:'Source Sans 3';src:url(fonts/SourceSans3-Italic-var.woff2) format('woff2');font-weight:200 900;font-style:italic;font-display:swap}@font-face{font-family:'League Gothic';src:url(fonts/LeagueGothic.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Manufacturing Consent';src:url(fonts/Consent.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Old Standard TT';src:url(fonts/OldStandard.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Old Standard TT';src:url(fonts/OldStandard-I.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Hammersmith One';src:url(fonts/Hammersmith.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}</style>
-<script>window.GBOT_SITE={v:"8.4",mb:80,fin:"2027-06-30"}</script>
+<script>window.GBOT_SITE={v:"8.5",mb:138,fin:"2027-06-30"}</script>
 <title>Saving Private GBOT</title>
 <style>
 /* Charte V4 « dossier de campagne 1944 » (maquette validée le 17/11) : papier kraft, kaki, rouge tampon.
@@ -150,7 +150,7 @@ h1,h2,h3{text-wrap:balance}
 textarea.field{min-height:120px;resize:vertical;line-height:1.5}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--kraft2);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav.tabs > div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:66px;padding-top:6px}
+nav.tabs > div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:66px;padding-top:6px}
 nav.tabs button{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;color:var(--muted);min-height:48px;font-size:12px;font-weight:600}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button::after{content:"";width:22px;height:3px;border-radius:2px;background:transparent;margin-top:1px}
@@ -211,6 +211,7 @@ table.t th{font-size:12px;color:var(--muted);font-weight:700;border-top:none}
 <link rel="stylesheet" href="css/sw.css">
 <link rel="stylesheet" href="css/travel.css">
 <link rel="stylesheet" href="css/words.css">
+<link rel="stylesheet" href="css/vocab.css">
 <link rel="stylesheet" href="css/method.css">
 <link rel="stylesheet" href="css/drills.css">
 <link rel="stylesheet" href="css/plan.css">
@@ -276,6 +277,7 @@ table.t th{font-size:12px;color:var(--muted);font-weight:700;border-top:none}
 <script src="js/app.js"></script>
 <script src="js/placement.js"></script>
 <script src="js/toeic.js"></script>
+<script src="js/dico.js"></script>
 <script src="js/review.js"></script>
 <script src="js/words.js"></script>
 <script src="js/carte.js"></script>

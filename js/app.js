@@ -2,8 +2,8 @@
 /* Application installée sur iPhone : iOS 26 estompe une trentaine de points sous la barre d'état ; tout commence un peu plus bas (--haut, index.html) */
 if (navigator.standalone === true) document.documentElement.classList.add('ios-app');
 const UI = { screen: 'opening', anim: true, confirmReset: false, revFilter: 'all', word: null, wq: '', city: null };
-const TABS = [['today', 'Mission', 'tMission'], ['review', 'Révision', 'tReview'], ['words', 'Mots', 'tWords'], ['travel', 'Voyage', 'tTravel'], ['toeic', 'TOEIC', 'tToeic']];
-const TAB_OF = { today: 'today', settings: 'today', review: 'review', words: 'words', travel: 'travel', city: 'travel', passport: 'travel', toeic: 'toeic' };
+const TABS = [['today', 'Mission', 'tMission'], ['review', 'Révision', 'tReview'], ['travel', 'Voyage', 'tTravel'], ['toeic', 'TOEIC', 'tToeic']];
+const TAB_OF = { today: 'today', settings: 'today', review: 'review', words: 'review', travel: 'travel', city: 'travel', passport: 'travel', toeic: 'toeic' };
 const VIEWS = {}, AFTER = {};   /* AFTER[écran] : ce qui se branche une fois l'écran affiché (carte du voyage) */
 /* Points d'accroche des modules (vague 3) : chaque module pousse des fonctions qui renvoient du HTML.
    today (écran Today, sous le set), toeicTop (onglet TOEIC, sous « Écart à combler »), toeicBottom (bas de l'onglet TOEIC),
@@ -76,7 +76,7 @@ VIEWS.settings = () => {
       <span class="h-lab"><span>Accent</span></span>
       <div class="h-seg" role="group" aria-label="Accent">${[['mix', 'UK et US'], ['uk', 'UK'], ['us', 'US']].map(([k, l]) => `<button type="button" class="chip ${S.settings.accent === k ? 'on' : ''}" data-act="accent" data-k="${k}" aria-pressed="${S.settings.accent === k}">${S.settings.accent === k ? ICON.check : ''}<span>${l}</span></button>`).join('')}</div>
       <button class="btn line sm" data-act="testvoice">${ICON.play} Tester la voix</button>
-      <span class="h-hint">Les questions utilisent des voix enregistrées. ${(() => { const n = Voice.list.filter(v => /^en/i.test(v.lang)).length; return n ? 'Les mots isolés utilisent la voix anglaise de ton appareil.' : Cloud.tts ? 'Les mots isolés utilisent une voix Claude.' : "Aucune voix anglaise n'est installée sur cet appareil : les mots isolés peuvent rester muets."; })()}</span>
+      <span class="h-hint">Les questions utilisent des voix enregistrées. ${(() => { const n = Voice.list.filter(v => /^en/i.test(v.lang)).length; return n ? 'Les mots courants aussi. Les mots rares et les villes utilisent la voix anglaise de ton appareil.' : "Les mots courants aussi. Aucune voix anglaise n'est installée sur cet appareil : les mots rares et les villes restent muets."; })()}</span>
     </div>
     <div class="card">
       <div class="h-ct"><span class="h-ci">${ICON.book}</span><span class="eyebrow">Sauvegarde de ta progression</span></div>
@@ -99,7 +99,8 @@ VIEWS.settings = () => {
       <p>Film de l'introduction : <a href="https://commons.wikimedia.org/wiki/File:D-Day_1944_Office_of_War_Information.webm" target="_blank" rel="noopener">« D-Day »</a>, actualités United News, 1944, Archives nationales des États-Unis, domaine public. Poste de radio : photo de Daderot, CC0.</p>
       <p>Villes : photos de Wikimedia Commons, recadrées et vieillies ; l'auteur et la licence sont sous chaque photo.</p>
       <p>Carte : Natural Earth, côtes GSHHG. Musiques originales, avec les instruments de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).</p>
-      <p>Exercices : photos de Pexels. Voix de synthèse : Kokoro.</p></div></details>
+      <p>Exercices : photos de Pexels. Voix de synthèse : Kokoro.</p>
+      <p>Dictionnaire : d'après le <a href="https://fr.wiktionary.org/" target="_blank" rel="noopener">Wiktionnaire</a> et <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> (leurs contributeurs), extraits par kaikki.org, Langle et Vuizur, puis triés, abrégés et corrigés. Ces données restent sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Une partie des traductions a été rédigée ou classée par une IA. Phonétique du dictionnaire : misaki.</p></div></details>
     <span class="h-foot">Version ${APP_VERSION}. Contenu original, au format de l'examen.<br>TOEIC® est une marque déposée d'ETS. Cette application n'est ni approuvée ni soutenue par ETS.</span>
   </div>`;
 };

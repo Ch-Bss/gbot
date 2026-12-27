@@ -86,7 +86,7 @@
     if (!n) return [];
     const txt = [...new Set(T.qids.map(id => Q[id].u))].map(unitText).join(' '), deck = new Set(S.deck || []);
     const hard = { A1: 0, A2: 0, B1: 1, B2: 2.5, C1: 4 }, easy = mix().lv <= 1 ? 1 : 0;
-    return BANK.vocab.filter(v => !deck.has(v.id) && !(S.words[v.id] && S.words[v.id][2]) && !transparent(v))
+    return BANK.vocab.filter(v => !v.ai && !deck.has(v.id) && !(S.words[v.id] && S.words[v.id][2]) && !transparent(v))
       .map(v => { const hit = inText(v.w, txt); return { v, hit, k: (hit ? 0 : 10) + (3 - (v.freq || 1)) * 1.5 + (hard[v.lvl] || 1) * easy + Math.random() }; })
       .sort((a, b) => a.k - b.k).slice(0, n).map(x => ({ k: 'w', id: x.v.id, c: choices(x.v), hit: x.hit ? 1 : 0 }));
   }
@@ -94,7 +94,7 @@
   /* Trois autres sens : même nature, autre thème, aucun mot commun, longueur voisine (la longueur ne doit rien trahir) */
   function choices(v) {
     const sv = new Set(stems(v.fr));
-    const pool = shuffle(BANK.vocab.filter(x => x.id !== v.id && x.pos === v.pos && x.th !== v.th && x.fr !== v.fr && !stems(x.fr).some(s => sv.has(s)))).slice(0, 60)
+    const pool = shuffle(BANK.vocab.filter(x => !x.ai && x.id !== v.id && x.pos === v.pos && x.th !== v.th && x.fr !== v.fr && !stems(x.fr).some(s => sv.has(s)))).slice(0, 60)
       .sort((a, b) => Math.abs(a.fr.length - v.fr.length) - Math.abs(b.fr.length - v.fr.length));
     const out = [], used = new Set();
     for (const x of pool) { const s = stems(x.fr); if (s.some(y => used.has(y))) continue; s.forEach(y => used.add(y)); out.push(x.id); if (out.length === 3) break; }
@@ -206,7 +206,7 @@
       <div class="m-wrow"><span class="m-word" lang="en">${esc(v.w)}</span><button type="button" class="play m-say" data-act="missay" aria-label="Écouter le mot">${ICON.speaker}</button></div>
       ${v.ipa_uk ? `<div class="rv-ipa">${esc(v.ipa_uk)}</div>` : ''}
       <div class="opts">${x.c.map((id, k) => optRow(x, k, esc(BANK.vocabIdx[id].fr), id === x.id)).join('')}</div>
-      ${done ? `${v.ex ? `<div class="rv-exbox"><span class="eyebrow">Exemple</span><div class="rv-exen" lang="en">${esc(v.ex)}</div>${v.exfr ? `<div class="rv-exfr">${esc(v.exfr)}</div>` : ''}</div>` : ''}${v.fa ? eFlagCard('Piège', esc(eStripTrap(v.fa))) : ''}` : ''}</div>`;
+      ${done ? `${v.ex ? `<div class="rv-exbox"><span class="eyebrow">Exemple</span><div class="rv-exen" lang="en">${esc(v.ex)}</div>${v.exfr ? `<div class="rv-exfr">${esc(v.exfr)}</div>` : ''}</div>` : ''}${v.fa ? eFlagCard('Piège', esc(eStripTrap(v.fa))) : ''}${Voc.bouton(v.id)}` : ''}</div>`;
   }
   function viewGram(x) {
     const m = mission(), g = BANK.gramIdx[x.id], q = g.qs[x.i], done = x.ok != null;
@@ -322,7 +322,7 @@
     misquit: () => { Voice.stop(); go('today'); },
     mispick: el => answerBase(el.dataset.k),
     misplay: () => playPair(),
-    missay: () => { const m = mission(), x = m.base[m.bi]; if (x) Voice.play([{ text: BANK.vocabIdx[x.id].w, lang: S.settings.accent === 'us' ? 'en-US' : 'en-GB' }]); },
+    missay: () => { const m = mission(), x = m.base[m.bi]; if (x) { const v = BANK.vocabIdx[x.id]; Voice.play([{ text: v.w, lang: S.settings.accent === 'us' ? 'en-US' : 'en-GB', pos: { 'n.': 'n', 'v.': 'v', 'adj.': 'a', 'adv.': 'r' }[v.pos], mot: true }]); } },
     misnextq: () => { const m = mission(); Voice.stop(); m.bi++; save(); if (m.bi >= m.base.length) { stepDone('base'); return; } render(); window.scrollTo(0, 0); playPair(); },
     insos: el => { UI.instOs = el.dataset.k; render(); },
     insno: () => { S.install = { no: true }; save(); if (window.Intro) Intro.siBesoin(true); go('opening'); if (window.gbotFill) gbotFill(); },   /* introduction d'abord : la musique des menus ne se télécharge pas en même temps que le film */
