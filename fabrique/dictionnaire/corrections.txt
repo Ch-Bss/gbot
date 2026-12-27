@@ -1,0 +1,1113 @@
+# Corrections faites à la main dans l'anglais → français, après lecture des mots de nos questions (27/12/2026).
+# =  remplace la fiche      <  met ce sens en tête de sa nature      +  ajoute ce sens s'il manque      -  retire la fiche
+# natures : n nom, v verbe, a adjectif, r adverbe, p préposition, c conjonction, i interjection, x expression
+
+# Fiches fausses, incomplètes ou déplacées
+= girl | n: fille, jeune fille
+= fixed | a: fixe, fixé | z: prétérit du verbe to fix
+= registered | a: inscrit, enregistré | a: recommandé (courrier) | z: prétérit et participe passé du verbe to register
+= landlord | n: propriétaire (bailleur), patron (d'un pub)
+= closing | n: fermeture, clôture | n: fin, conclusion | a: final, de clôture | z: participe présent du verbe to close
+= hung | z: prétérit et participe passé du verbe to hang
+= lit | a: allumé, éclairé | z: prétérit et participe passé du verbe to light
+= boots | n: bottes | z: pluriel de boot
+= riding | n: équitation | z: participe présent du verbe to ride
+= filing | n: classement, archivage | n: dépôt (d'un dossier, d'une demande) | n: limaille | z: participe présent du verbe to file
+= facing | p: face à, en face de | z: participe présent du verbe to face
+= standing | a: debout | n: rang, statut, réputation | z: participe présent du verbe to stand
+= calling | n: vocation | n: appel | z: participe présent du verbe to call
+= dental | a: dentaire
+= carton | n: boîte en carton, brique (de lait, de jus)
+= fall behind | v: prendre du retard
+= first floor | n: premier étage (UK) | n: rez-de-chaussée (US)
+= ground floor | n: rez-de-chaussée (UK ; US : first floor)
+= second floor | n: deuxième étage (UK) | n: premier étage (US)
+= business day | n: jour ouvré
+= working day | n: jour ouvrable, journée de travail
+= exclusive right | n: droit exclusif
+= up front | r: d'avance | r: à l'avant
+= in order | a: en ordre, en règle | r: dans l'ordre
+= on the floor | r: par terre, au sol
+= on the shelf | r: sur l'étagère
+= one point | n: un point
+= front office | n: accueil, service en contact avec les clients
+= pass on | v: transmettre, faire passer | v: laisser passer, refuser (une offre)
+= fill in | v: remplir (un formulaire, un vide) | v: mettre au courant, renseigner | v: remplacer (quelqu'un)
+= fill out | v: remplir (un formulaire)
+= fill up | v: remplir, faire le plein | v: se remplir
+= keep up with | v: suivre le rythme de | v: se tenir au courant de
+= drop off | v: déposer | v: baisser, diminuer | v: s'endormir
+= drop-off | n: dépôt, point de dépôt | n: baisse, chute
+= pick up | v: aller chercher, passer prendre | v: ramasser | v: reprendre, s'améliorer | v: décrocher (le téléphone)
+= pickup | n: collecte, retrait, enlèvement | n: camionnette à plateau
+= respondent | n: personne interrogée, sondé | n: défendeur (en justice)
+= dealer | n: concessionnaire, revendeur, marchand | n: donneur, croupier | n: trafiquant
+= head office | n: siège social
+= outlet | n: point de vente, magasin d'usine | n: prise de courant (US) | n: débouché
+= put up | v: afficher, accrocher | v: ériger, monter | v: héberger
+= come up | v: se présenter, survenir | v: approcher | v: être abordé
+= come up with | v: trouver, proposer (une idée, une solution)
+= look after | v: s'occuper de, veiller sur
+= turn down | v: refuser, rejeter | v: baisser (le son, le chauffage)
+= turn in | v: rendre, remettre | v: aller se coucher
+= take over | v: reprendre, prendre le contrôle de | v: prendre la relève
+= take on | v: assumer, prendre en charge | v: embaucher
+= set up | v: installer, mettre en place | v: fonder, créer | v: organiser
+= carry out | v: réaliser, exécuter, mener à bien
+= put off | v: reporter, repousser | v: décourager, rebuter
+= call off | v: annuler
+= run out of | v: être à court de, ne plus avoir de
+= sign up | v: s'inscrire
+= sign up for | v: s'inscrire à
+= check in | v: se présenter à la réception, s'enregistrer
+= check out | v: quitter l'hôtel, régler sa note | v: emprunter (un livre) | v: jeter un œil à
+= on time | r: à l'heure
+= in time | r: à temps
+= in charge of | p: responsable de, chargé de
+= in charge | a: responsable
+= to go | a: à emporter | r: restant, à faire
+= up-to-date | a: à jour, actuel
+= out of order | a: en panne, hors service
+= in stock | a: en stock
+= out of stock | a: épuisé, en rupture de stock
+= as soon as | c: dès que, aussitôt que
+= as soon as possible | r: dès que possible
+= as long as | c: tant que | c: à condition que
+= as well | r: aussi, également
+= as well as | c: ainsi que
+= in advance | r: à l'avance
+= ahead of schedule | r: en avance sur le planning
+= behind schedule | r: en retard sur le planning
+= on schedule | r: dans les temps, comme prévu
+= on behalf of | p: au nom de, de la part de
+= in addition | r: en outre, de plus
+= in addition to | p: en plus de
+= due to | p: en raison de, à cause de
+= prior to | p: avant
+= instead of | p: au lieu de
+= in case | c: au cas où
+= in case of | p: en cas de
+= regardless of | p: quel que soit, sans tenir compte de
+= according to | p: selon, d'après
+= by the time | c: d'ici à ce que, au moment où
+= so far | r: jusqu'à présent
+= at least | r: au moins
+= at the latest | r: au plus tard
+= no later than | r: au plus tard
+= on sale | a: en solde (US) | a: en vente (UK)
+= for sale | a: à vendre
+= office supplies | n: fournitures de bureau
+= filing cabinet | n: classeur, meuble de classement
+= business trip | n: voyage d'affaires
+= business card | n: carte de visite
+= board of directors | n: conseil d'administration
+= job interview | n: entretien d'embauche
+= press release | n: communiqué de presse
+= trade show | n: salon professionnel
+= customer service | n: service client
+= human resources | n: ressources humaines
+= help wanted | x: on recrute (petite annonce)
+= attached | a: joint, ci-joint | a: attaché | z: prétérit du verbe to attach
+= enclosed | a: ci-joint | a: clos, fermé | z: prétérit du verbe to enclose
+= upcoming | a: prochain, à venir
+= ongoing | a: en cours, continu
+= sincerely | r: sincèrement | i: cordialement (fin de lettre)
+= attendee | n: participant, personne présente
+= attendance | n: présence, assistance | n: fréquentation
+= attend | v: assister à, participer à | v: fréquenter (une école) | v: s'occuper de (attend to)
+= facility | n: installation, établissement | n: équipement, service | n: facilité, aisance
+= facilities | n: installations, équipements
+= premises | n: locaux | z: pluriel de premise
+= merchandise | n: marchandises | v: commercialiser
+= inventory | n: stock | n: inventaire
+= shipping | n: expédition, livraison | n: transport maritime | z: participe présent du verbe to ship
+= refreshments | n: rafraîchissements, collation
+= issue | n: problème, question | n: numéro (d'un magazine) | v: émettre, délivrer, publier | n: émission, publication
+= draw | v: dessiner | v: tirer, attirer | n: tirage au sort | n: match nul
+= term | n: terme, mot | n: durée, période, mandat | n: condition, clause | n: trimestre
+= terms | n: conditions, modalités | z: pluriel de term
+= utility | n: service public (eau, gaz, électricité) | n: utilité
+= utilities | n: charges (eau, gaz, électricité)
+= proceeds | n: recettes, produit (d'une vente)
+= seating | n: places assises | n: disposition des places
+= catering | n: traiteur, restauration | z: participe présent du verbe to cater
+= caterer | n: traiteur
+= venue | n: lieu (d'un événement), salle
+= banquet | n: banquet
+= itinerary | n: itinéraire, programme de voyage
+= boarding | n: embarquement | z: participe présent du verbe to board
+= renovation | n: rénovation, travaux
+= maintenance | n: entretien, maintenance
+= expertise | n: compétence, savoir-faire
+= sensible | a: raisonnable, sensé (« sensible » se dit sensitive)
+= eventually | r: finalement, au bout du compte (et non « éventuellement »)
+= actually | r: en fait, en réalité (et non « actuellement »)
+= currently | r: actuellement
+= library | n: bibliothèque (« librairie » se dit bookshop)
+= lecture | n: conférence, cours magistral | v: faire un cours | v: sermonner
+= assist | v: aider, assister | n: passe décisive
+= resume | v: reprendre | n: CV (US)
+= demand | n: demande | v: exiger
+= deception | n: tromperie
+= injury | n: blessure
+= journey | n: voyage, trajet
+= location | n: lieu, emplacement (« location » se dit rental)
+= delay | n: retard | v: retarder, différer
+= extension | n: prolongation, délai supplémentaire | n: agrandissement | n: poste (téléphonique) | n: extension
+= appointment | n: rendez-vous | n: nomination
+= figure | n: chiffre | n: personnage, silhouette | n: schéma, figure | v: penser, se dire
+= rate | n: taux | n: tarif | n: rythme, vitesse | v: évaluer, noter
+= fare | n: prix du billet, tarif | v: s'en sortir
+= fee | n: frais, honoraires
+= charge | n: frais, coût | v: facturer, faire payer | v: charger, recharger | n: accusation | n: charge
+= balance | n: solde | n: équilibre | v: équilibrer
+= branch | n: succursale, agence | n: branche
+= position | n: poste, emploi | n: position | v: placer, positionner
+= opening | n: poste à pourvoir | n: ouverture, inauguration | a: d'ouverture | z: participe présent du verbe to open
+= vacancy | n: poste à pourvoir | n: chambre libre
+= application | n: candidature, demande | n: application
+= applicant | n: candidat, postulant
+= apply | v: postuler, faire une demande | v: s'appliquer | v: appliquer
+= order | n: commande | v: commander | n: ordre | v: ordonner
+= bill | n: facture, addition | n: projet de loi | n: billet (de banque, US) | v: facturer
+= check | v: vérifier, contrôler | n: contrôle, vérification | n: chèque (US) | n: addition (au restaurant, US)
+= staff | n: personnel, équipe | v: pourvoir en personnel
+= supply | n: provision, stock, approvisionnement | v: fournir, approvisionner | n: offre (face à la demande)
+= supplies | n: fournitures | z: pluriel de supply
+= floor | n: étage | n: sol, plancher
+= counter | n: comptoir, guichet | v: contrer | n: compteur
+= stage | n: scène | n: étape, phase (« stage » se dit internship) | v: organiser, mettre en scène
+= chair | n: chaise | v: présider | n: président, présidente
+= board | n: conseil, comité | n: tableau, panneau | v: embarquer, monter à bord | n: planche | n: pension
+= file | n: dossier, fichier | v: classer | v: déposer (une plainte, une demande) | n: lime | n: file
+= cabinet | n: armoire, meuble de rangement | n: cabinet, gouvernement
+= pool | n: piscine | n: réserve, groupe | n: billard | v: mettre en commun
+= firm | n: entreprise, cabinet | a: ferme, solide
+= clearance | n: autorisation, habilitation | n: liquidation, soldes | n: espace libre, dégagement
+= collect | v: percevoir, encaisser | v: aller chercher, récupérer | v: collectionner, rassembler
+= hire | v: embaucher | v: louer (UK) | n: recrue
+= lease | n: bail | v: louer (à bail)
+= rent | n: loyer | v: louer
+= tip | n: pourboire | n: conseil, astuce | n: bout, pointe | v: donner un pourboire
+= ship | v: expédier | n: navire
+= mind | n: esprit | v: voir un inconvénient à (do you mind…?) | v: faire attention à
+= wonder | v: se demander | n: merveille, émerveillement
+= last | a: dernier | v: durer | r: en dernier
+= right | a: exact, juste | n: droite | n: droit | a: droit | r: juste, exactement
+= fine | a: bien, bon | n: amende | a: fin | v: condamner à une amende
+= even | r: même | a: pair | a: régulier, égal | v: égaliser
+= still | r: encore, toujours | a: immobile | r: quand même
+= yet | r: encore, déjà | c: pourtant
+= rather | r: plutôt | r: assez
+= though | c: bien que | r: cependant, pourtant
+= while | c: pendant que | c: alors que, tandis que | n: moment
+= since | c: depuis que | c: puisque | p: depuis
+= unless | c: à moins que, sauf si
+= whether | c: si (oui ou non) | c: que… ou que
+= until | c: jusqu'à ce que | p: jusqu'à
+= throughout | p: pendant tout, durant | p: partout dans
+= following | p: après, à la suite de | a: suivant | n: partisans | z: participe présent du verbe to follow
+= given | p: étant donné | a: donné | z: participe passé du verbe to give
+= provided | c: à condition que, pourvu que | a: fourni | z: prétérit du verbe to provide
+= concerning | p: concernant, au sujet de
+= regarding | p: concernant, au sujet de | z: participe présent du verbe to regard
+= including | p: y compris, notamment | z: participe présent du verbe to include
+= pending | a: en attente, en suspens | p: en attendant | z: participe présent du verbe to pend
+= available | a: disponible
+= likely | a: probable, susceptible de | r: probablement
+= overdue | a: en retard, échu
+= due | a: dû, attendu (à une date) | a: payable, à échéance | n: ce qui est dû
+= outstanding | a: exceptionnel, remarquable | a: impayé, en suspens
+= entire | a: entier, tout
+= several | d: plusieurs
+= former | a: ancien, ex- | o: le premier (des deux)
+= latter | o: le second (des deux), ce dernier
+= latest | a: dernier, le plus récent
+= actual | a: réel, véritable (et non « actuel »)
+= successful | a: réussi, qui a du succès
+= lovely | a: charmant, très agréable, joli
+= whose | o: dont, de qui | o: à qui
+= saw | n: scie | v: scier | z: prétérit du verbe to see
+= met | z: prétérit et participe passé du verbe to meet
+= received | a: reçu | z: prétérit et participe passé du verbe to receive
+= media | n: médias
+= this morning | r: ce matin
+= last night | r: hier soir, la nuit dernière
+= parking garage | n: parking couvert, parking à étages
+= conference call | n: conférence téléphonique, réunion par téléphone
+= to whom it may concern | x: madame, monsieur (début de lettre), à qui de droit
+= keep at | v: persévérer
+= bring in | v: faire entrer, introduire | v: rapporter
+= turn out | v: s'avérer, se révéler | v: venir, se déplacer (en nombre) | v: éteindre
+= break down | v: tomber en panne | v: décomposer, détailler | v: s'effondrer
+= breakdown | n: panne | n: répartition, détail (des chiffres) | n: dépression, effondrement
+= get back | v: revenir, rentrer | v: récupérer
+= get back to | v: recontacter, rappeler (quelqu'un) | v: revenir à
+= go over | v: examiner, passer en revue | v: dépasser
+= go through | v: examiner, passer en revue | v: traverser, subir
+= look into | v: examiner, étudier (un problème)
+= look over | v: parcourir, examiner
+= find out | v: découvrir, se renseigner
+= figure out | v: comprendre, trouver
+= point out | v: signaler, faire remarquer
+= hand out | v: distribuer
+= hand in | v: rendre, remettre
+= hand over | v: remettre, transmettre
+= lay off | v: licencier (pour raisons économiques)
+= let go | v: laisser partir, licencier | v: lâcher
+= make up | v: composer, constituer | v: inventer | v: rattraper, compenser | v: se réconcilier
+= make up for | v: compenser, rattraper
+= work out | v: trouver (une solution), calculer | v: faire de l'exercice | v: bien se passer
+= make sure | v: s'assurer, vérifier
+= take place | v: avoir lieu
+= take part | v: participer
+= take off | v: décoller | v: enlever, ôter | v: prendre (un jour de congé)
+= take care of | v: s'occuper de
+= take away | v: emporter, enlever | v: retirer
+= take out | v: sortir | v: retirer | v: souscrire (une assurance, un prêt)
+= back up | v: sauvegarder | v: soutenir | v: reculer
+= day off | n: jour de congé
+= time off | n: congé, temps libre
+= gap year | n: année sabbatique, année de césure
+= pay back | v: rembourser
+= pay off | v: rembourser entièrement, solder | v: porter ses fruits
+
+= turtledove | n: tourterelle
+= on the fence | a: indécis, qui ne prend pas parti
+= sit on the fence | v: rester indécis, ne pas prendre parti
+= poke fun | v: se moquer (de)
+= couldn't care less | x: s'en moquer complètement
+= flyswatter | n: tapette à mouches
+
+# Entrées sans intérêt ou gênantes
+- less than three
+- small room
+- in the closet
+- a cup
+- last four
+- second line
+- buy it
+- bring it
+- ask for it
+- turned on
+- some old
+- small white
+- dog man
+- expletive deleted
+- open e
+
+# Un sens courant à mettre en tête
+< town | n: ville
+< lawyer | n: avocat
+< attorney | n: avocat, procureur (US)
+< leave | n: congé
+< late | r: tard
+< sort | n: sorte, genre
+< kid | n: enfant, gamin
+< legal | a: légal, juridique
+< born | a: né
+< willing | a: prêt (à), disposé (à)
+< planned | a: prévu
+< fantastic | a: fantastique, formidable
+< excited | a: enthousiaste, excité
+< replacement | n: remplacement
+< remote | a: à distance, éloigné
+< timing | n: moment choisi, calendrier
+< sustainable | a: durable
+< screening | n: sélection, contrôle, dépistage
+< metro | n: métro
+< asset | n: atout, bien, actif
+< mad | a: fou
+< potentially | r: potentiellement
+< footage | n: images, séquence vidéo
+< equity | n: capitaux propres
+< loud | a: fort, bruyant
+< chairman | n: président (d'un conseil)
+< officer | n: responsable, dirigeant
+< quote | n: devis
+< clerk | n: employé, vendeur
+< item | n: article, élément
+< crop | n: culture, récolte
+< efficient | a: efficace, performant
+< accurate | a: exact, précis
+< casual | a: décontracté, informel
+< committed | a: engagé, investi
+< dressing | n: vinaigrette, sauce salade
+< helping | n: aide
+< wearing | n: port (d'un vêtement)
+< paid | a: payé, rémunéré
+< graduate | n: diplômé
+< premium | n: prime (d'assurance)
+< ride | n: trajet, tour
+< stand | n: stand, étal
+< claim | n: réclamation, demande
+< report | n: rapport, compte rendu
+< record | n: dossier, registre
+< notice | n: avis, préavis
+< handle | v: gérer, s'occuper de
+< display | n: présentation, étalage, affichage
+< goods | n: marchandises
+< grant | n: subvention, bourse
+< benefit | n: avantage
+< raise | n: augmentation (de salaire, US)
+< reference | n: référence, recommandation
+< approval | n: accord, approbation
+< draft | n: brouillon, ébauche
+< feature | n: caractéristique, fonction
+< appeal | n: attrait, charme
+< package | n: colis, paquet
+< recovery | n: reprise, redressement
+< subscription | n: abonnement
+< notebook | n: carnet, cahier
+< platform | n: quai
+< aisle | n: allée, couloir
+< exit | n: sortie
+< heritage | n: patrimoine
+< purchase | n: achat
+< suite | n: suite (d'hôtel)
+< compensation | n: rémunération, indemnisation
+< wage | n: salaire (horaire ou à la semaine)
+< tenant | n: locataire
+< waiter | n: serveur
+< cashier | n: caissier, caissière
+< plumber | n: plombier
+< luggage | n: bagages
+< outskirts | n: périphérie, banlieue
+< reliable | a: fiable
+
+# Un sens courant à ajouter
++ just | a: juste, équitable
++ school | a: scolaire
++ place | v: placer, passer (une commande)
++ feel | v: ressentir, éprouver
++ family | a: familial
++ water | a: aquatique
++ side | a: latéral
++ music | a: musical
++ law | a: juridique
++ area | n: superficie
++ wrong | n: tort
++ university | a: universitaire
++ hit | n: succès
++ health | a: sanitaire
++ food | a: alimentaire
++ air | a: aérien
++ plan | v: prévoir
++ media | a: médiatique
++ community | a: communautaire
++ community | n: collectivité
++ buy | n: achat
++ sound | a: sonore
++ land | a: foncier
++ energy | a: énergétique
++ bank | a: bancaire
++ stand | n: tribune
++ hospital | a: hospitalier
++ fast | n: jeûne
++ blood | a: sanguin
++ amazing | a: étonnant
++ tour | n: tournée
++ quickly | r: vite
++ gun | n: pistolet
++ plant | a: végétal
++ majority | a: majoritaire
++ highly | r: extrêmement, hautement
++ fully | r: pleinement, intégralement
++ economy | a: économique
++ direct | v: diriger, adresser
++ crime | n: criminalité
++ wind | a: éolien
++ trouble | n: ennuis, difficulté
++ tough | a: difficile, rude
++ obviously | r: manifestement
++ lying | a: allongé
++ labour | n: main-d'œuvre
++ labor | n: main-d'œuvre
++ climate | a: climatique
++ thousand | n: millier
++ secure | a: sécurisé, solide
++ promote | v: promouvoir (un salarié), favoriser
++ maximum | a: maximal, maximum
++ bright | a: lumineux, vif
++ blame | n: responsabilité, reproche
++ pilot | v: piloter
++ harm | n: préjudice
++ telephone | a: téléphonique
++ rank | n: grade
++ rail | a: ferroviaire
++ organisation | n: organisme
++ organization | n: organisme
++ cooking | n: cuisson
++ precisely | r: justement
++ embrace | v: adopter (une idée)
++ climb | n: montée, ascension
++ urge | v: inciter, exhorter
++ purse | n: porte-monnaie
++ publicity | a: publicitaire
++ preview | n: avant-première
++ manufacture | n: fabrication
++ give back | v: redonner
++ deliberately | r: délibérément
++ considerably | r: considérablement
++ thoughtful | a: attentionné, réfléchi
++ surroundings | n: alentours, environs
++ presenter | n: animateur
++ tutor | n: tuteur
++ timer | n: minuteur, chronomètre
++ solicitor | n: notaire
++ safeguard | n: garantie, protection
++ infringement | n: infraction
++ cheerful | a: gai
++ trendy | a: branché
++ tidy | a: bien rangé
++ time | n: époque
++ get | v: se procurer
++ see | v: apercevoir
++ make | v: fabriquer
++ too | r: également
++ really | r: franchement
++ used | a: d'occasion
++ use | v: employer
++ show | v: indiquer
++ start | v: lancer
++ stop | v: empêcher
++ job | n: poste
++ change | v: modifier
++ win | v: remporter
++ possible | a: éventuel
++ pay | n: rémunération, salaire
++ often | r: fréquemment
++ office | n: cabinet (médical, d'avocat)
++ news | n: nouvelles, actualités
++ move | v: bouger | v: déménager
++ move | n: déménagement
++ book | n: ouvrage
++ watch | n: surveillance, garde
++ soon | r: prochainement
++ education | n: formation
++ price | n: tarif
++ include | v: comporter
++ especially | r: notamment
++ success | n: réussite
++ step | n: démarche
++ serious | a: grave
++ production | n: rendement
++ poor | a: médiocre
++ treatment | n: traitement
++ note | v: constater
++ link | n: liaison
++ join | v: rejoindre
++ growth | n: croissance
++ fear | n: crainte
++ conference | n: colloque
++ trip | n: déplacement
++ reach | v: joindre (par téléphone)
++ impact | n: incidence
++ scale | n: ampleur
++ rise | n: hausse, augmentation
++ raise | v: augmenter, soulever
++ raise | v: réunir, collecter (des fonds)
++ housing | n: hébergement
++ decide | v: trancher
++ busy | a: chargé (emploi du temps)
++ benefit | n: allocation, prestation
++ advantage | n: atout
++ transfer | v: muter (un salarié) | v: virer (de l'argent)
++ payment | n: versement
++ mention | v: évoquer
++ capacity | n: contenance
++ advanced | a: avancé
++ nearby | a: proche, voisin
++ distribution | n: répartition
++ package | n: forfait
++ necessarily | r: forcément
++ gap | n: décalage
++ valid | a: valable
++ removal | n: enlèvement, suppression
++ organic | a: bio
++ discount | n: réduction
++ connect | v: relier
++ workshop | n: atelier
++ highlight | v: souligner, mettre en évidence
++ developer | n: promoteur (immobilier)
++ reminder | n: relance
++ fabric | n: toile
++ notify | v: prévenir, informer
++ intersection | n: carrefour, croisement
++ renewal | n: renouvellement
++ allocation | n: attribution, répartition
++ aisle | n: rayon (de magasin)
++ feedback | n: retour, commentaires
++ position | v: placer
++ equipment | n: matériel
++ evidence | n: indices, preuves
++ furniture | n: meubles
++ ability | n: aptitude
++ skill | n: compétence, savoir-faire
++ schedule | v: prévoir, fixer
++ borrow | v: emprunter
++ lend | v: prêter
++ increase | n: augmentation, hausse
++ decrease | n: baisse, diminution
++ improve | v: s'améliorer
++ require | v: exiger, nécessiter
++ request | n: demande
++ delivery | n: livraison
++ expire | v: arriver à expiration
++ propose | v: proposer
++ review | n: critique, avis | v: examiner, relire
++ review | n: évaluation, bilan
+
+# Participes et mots courants que la source donne seulement comme formes d'un verbe, ou pas du tout
+= AIDS | b: sida
+= DVD | b: DVD
+= OK | i: d'accord | a: bien, acceptable
+= Wi-Fi | n: wifi
+= USB | b: USB (clé, port)
+= T-shirt | n: tee-shirt
+= jeans | n: jean
+= maths | n: maths
+= centre | n: centre (US : center) | v: centrer
+= per cent | r: pour cent
+= have to | v: devoir, être obligé de
+= used to | x: avait l'habitude de (I used to work there : j'y travaillais avant)
+= Canada | m: Canada
+= France | m: France
+= Portugal | m: Portugal
+= Vietnam | m: Vietnam
+= Pakistan | m: Pakistan
+= Iran | m: Iran
+= Nepal | m: Népal
+= Cuba | m: Cuba
+= Nigeria | m: Nigeria
+= Kenya | m: Kenya
+= Taiwan | m: Taïwan
+= Panama | m: Panama
+= accompanying | a: joint, qui accompagne
+= accredited | a: agréé, accrédité
+= addicted | a: dépendant, accro
+= annoyed | a: agacé, contrarié
+= appointed | a: nommé, désigné | a: convenu (heure, lieu)
+= approved | a: approuvé, agréé
+= assigned | a: attribué, affecté
+= associated | a: associé
+= authorized | a: autorisé, habilité
+= automated | a: automatisé
+= banking | n: secteur bancaire, opérations bancaires
+= based | a: basé, établi (à)
+= boating | n: navigation de plaisance, canotage
+= bombing | n: bombardement, attentat à la bombe
+= bored | a: qui s'ennuie (to be bored : s'ennuyer)
+= branding | n: stratégie de marque, image de marque
+= cancelled | a: annulé
+= canceled | a: annulé (UK : cancelled)
+= caring | a: attentionné, bienveillant | n: soins
+= certified | a: certifié, agréé
+= closed | a: fermé
+= coaching | n: accompagnement, entraînement
+= coding | n: codage, programmation
+= commuting | n: trajets entre domicile et travail
+= compelling | a: convaincant, captivant
+= competing | a: concurrent, rival
+= completed | a: terminé, achevé | a: rempli (formulaire)
+= computing | n: informatique
+= confirmed | a: confirmé
+= consulting | n: conseil (aux entreprises)
+= cooling | n: refroidissement
+= curved | a: courbe, incurvé
+= damaged | a: endommagé, abîmé
+= damaging | a: nuisible, préjudiciable
+= dancing | n: danse
+= daunting | a: intimidant, décourageant
+= decision-making | n: prise de décision
+= declining | a: en baisse, en déclin
+= delayed | a: retardé, en retard
+= depressing | a: déprimant
+= designed | a: conçu
+= designing | n: conception
+= developed | a: développé
+= discounted | a: à prix réduit, remisé
+= distracting | a: qui distrait, gênant
+= disturbing | a: troublant, inquiétant
+= divided | a: divisé, partagé
+= divorced | a: divorcé
+= drafting | n: rédaction
+= dressed | a: habillé, vêtu
+= editing | n: révision (d'un texte), montage (d'un film)
+= embarrassed | a: gêné, embarrassé
+= emerging | a: émergent
+= enhanced | a: amélioré, renforcé
+= enrolled | a: inscrit
+= equipped | a: équipé
+= expanding | a: en pleine expansion
+= expected | a: attendu, prévu
+= expired | a: périmé, expiré
+= failed | a: raté, qui a échoué
+= fascinated | a: fasciné
+= film-maker | n: cinéaste
+= filming | n: tournage
+= financing | n: financement
+= finishing | n: finition
+= flawed | a: défectueux, imparfait
+= forecasting | n: prévisions
+= founding | a: fondateur
+= framing | n: encadrement
+= frightened | a: effrayé, qui a peur
+= frustrated | a: frustré
+= frustrating | a: frustrant
+= full-time | a: à plein temps | r: à plein temps
+= funding | n: financement
+= growing | a: croissant, en plein essor
+= guaranteed | a: garanti
+= handling | n: traitement (d'un dossier), gestion | n: manutention, manipulation
+= high-profile | a: très en vue, médiatisé
+= hiring | n: embauche, recrutement
+= hosting | n: accueil, organisation | n: hébergement (de sites)
+= imaging | n: imagerie
+= impressed | a: impressionné
+= improved | a: amélioré
+= increased | a: accru, en hausse
+= increasing | a: croissant
+= interviewing | n: conduite d'entretiens
+= intriguing | a: fascinant, intrigant
+= investing | n: investissement
+= inviting | a: accueillant, tentant
+= involved | a: impliqué, concerné
+= labeling | n: étiquetage
+= labelling | n: étiquetage
+= landscaping | n: aménagement paysager
+= leasing | n: location, crédit-bail
+= lending | n: prêt
+= licensed | a: agréé, titulaire d'une licence
+= licensing | n: octroi de licences
+= loading | n: chargement
+= located | a: situé
+= long-standing | a: de longue date
+= long-time | a: de longue date
+= mailing | n: envoi, publipostage
+= managing | a: gérant, directeur (managing director : directeur général)
+= manufacturing | n: fabrication, industrie
+= matching | a: assorti
+= mentoring | n: mentorat, accompagnement
+= modeling | n: modélisation | n: mannequinat
+= modelling | n: modélisation | n: mannequinat
+= monitoring | n: suivi, surveillance
+= motivated | a: motivé
+= motivating | a: motivant
+= needed | a: nécessaire
+= networking | n: développement de son réseau professionnel | n: mise en réseau
+= non-profit | a: à but non lucratif
+= nursing | n: soins infirmiers
+= obliged | a: obligé | a: reconnaissant
+= opposed | a: opposé (à)
+= ordering | n: commande, passation de commandes
+= outsourcing | n: externalisation, sous-traitance
+= overwhelmed | a: débordé, submergé
+= packaging | n: emballage, conditionnement
+= parenting | n: rôle de parent, éducation des enfants
+= planning | n: planification, organisation
+= planting | n: plantation
+= polling | n: vote, scrutin | n: sondages
+= post-war | a: d'après-guerre
+= preferred | a: préféré, privilégié
+= pricing | n: tarification, fixation des prix
+= printed | a: imprimé
+= processing | n: traitement
+= programming | n: programmation
+= proposed | a: proposé, envisagé
+= protected | a: protégé
+= purchasing | n: achats, approvisionnement
+= reassuring | a: rassurant
+= recommended | a: recommandé, conseillé
+= recruiting | n: recrutement
+= recurring | a: récurrent, qui revient
+= recycled | a: recyclé
+= recycling | n: recyclage
+= reduced | a: réduit
+= relaxed | a: détendu
+= remaining | a: restant
+= renewed | a: renouvelé, regain de
+= renovated | a: rénové
+= renting | n: location
+= reporting | n: comptes rendus, remontée d'informations | n: reportage, couverture médiatique
+= requested | a: demandé
+= required | a: requis, obligatoire
+= resulting | a: qui en résulte
+= revised | a: révisé
+= rewarding | a: gratifiant, enrichissant
+= rising | a: en hausse, croissant
+= rotating | a: tournant, rotatif
+= rowing | n: aviron
+= sampling | n: échantillonnage | n: dégustation
+= scanning | n: numérisation
+= scared | a: effrayé, qui a peur
+= scheduled | a: prévu, programmé
+= scheduling | n: planification, établissement du planning
+= seated | a: assis
+= selected | a: choisi, sélectionné
+= selling | n: vente
+= set-up | n: installation, organisation
+= settled | a: réglé, installé
+= shared | a: partagé, commun
+= sharing | n: partage
+= shocked | a: choqué
+= signed | a: signé
+= sleeping | n: sommeil | a: endormi
+= sorting | n: tri
+= sparkling | a: pétillant (eau), étincelant
+= spending | n: dépenses
+= sponsored | a: parrainé, sponsorisé
+= staffing | n: recrutement, effectifs
+= starting | a: de départ (salaire, prix)
+= streaming | n: diffusion en continu
+= stressed | a: stressé
+= tailored | a: adapté, sur mesure
+= targeted | a: ciblé
+= terrified | a: terrifié
+= testing | n: tests, essais
+= texting | n: envoi de SMS
+= thought-provoking | a: qui donne à réfléchir
+= thrilled | a: ravi, enchanté
+= tiring | a: fatigant
+= towing | n: remorquage
+= tracking | n: suivi (d'un colis, d'une commande)
+= trained | a: formé, qualifié
+= trusted | a: de confiance, fiable
+= typing | n: saisie, frappe
+= updated | a: mis à jour, actualisé
+= upgrading | n: mise à niveau, modernisation
+= upsetting | a: bouleversant, contrariant
+= viewing | n: visite (d'un logement) | n: visionnage
+= volunteering | n: bénévolat
+= voting | n: vote, scrutin
+= wanted | a: recherché
+= warming | n: réchauffement
+= welcoming | a: accueillant
+= withholding | n: retenue, prélèvement
+= downtown | n: centre-ville | r: en centre-ville, dans le centre | a: du centre-ville
+= long-term | a: à long terme | r: à long terme
+= short-term | a: à court terme
+= monthly | a: mensuel | r: tous les mois
+= weekly | a: hebdomadaire | r: toutes les semaines
+= daily | a: quotidien | r: tous les jours
+= yearly | a: annuel | r: tous les ans
+= quarterly | a: trimestriel | r: tous les trimestres
+= availability | n: disponibilité
+= negotiation | n: négociation
+= residential | a: résidentiel
+
+# Mots toujours au pluriel, ou dont le pluriel a son propre sens
+= glasses | n: lunettes | n: verres
+= savings | n: économies, épargne
+= congratulations | i: félicitations
+= binoculars | n: jumelles
+= headphones | n: casque (audio)
+= earphones | n: écouteurs
+= earplugs | n: bouchons d'oreilles
+= groceries | n: courses, provisions
+= contents | n: contenu | n: table des matières
+= customs | n: douane | n: coutumes
+= funds | n: fonds, argent
+= stairs | n: escalier
+= minutes | n: compte rendu, procès-verbal (d'une réunion) | n: minutes
+= ashes | n: cendres
+= looks | n: apparence, physique
+= manners | n: bonnes manières, politesse
+= sales | n: ventes | n: soldes
+= operations | n: exploitation, activités (d'une entreprise) | n: opérations
+= relations | n: relations
+= affairs | n: affaires
+= wages | n: salaire, paie
+= expenses | n: frais, dépenses
+= damages | n: dommages et intérêts
+= leftovers | n: restes (de repas)
+= valuables | n: objets de valeur
+= toiletries | n: articles de toilette
+= barracks | n: caserne
+= crossroads | n: carrefour, croisement
+= works | n: travaux | n: usine | n: œuvres
+= details | n: détails, renseignements | n: coordonnées (contact details)
+= results | n: résultats
+= hours | n: heures, horaires (opening hours)
+= goggles | n: lunettes de protection
+= coveralls | n: combinaison de travail (US)
+= overalls | n: salopette, combinaison de travail (UK)
+= payslip | n: bulletin de paie
+= traineeship | n: stage
+= double-click | v: double-cliquer
+= phishing | n: hameçonnage
+= easy-going | a: facile à vivre, décontracté
+= overpriced | a: trop cher
+= booming | a: en plein essor, florissant
+= ailing | a: en difficulté | a: souffrant
+= refillable | a: rechargeable
+= eco-friendly | a: écologique
+= environmentally friendly | a: écologique, respectueux de l'environnement
+= energy-efficient | a: économe en énergie
+= cutting-edge | a: de pointe
+= state-of-the-art | a: ultramoderne, de pointe
+= carry-on | n: bagage à main
+= take-off | n: décollage
+= check-in | n: enregistrement, accueil (à l'hôtel)
+= check-out | n: départ (de l'hôtel) | n: caisse
+= gluten-free | a: sans gluten
+= duty-free | a: hors taxes
+= overtime | n: heures supplémentaires
+= freelance | a: indépendant, à son compte
+= teamwork | n: travail d'équipe
+= deadline | n: date limite, échéance
+= workload | n: charge de travail
+= shift | n: poste, équipe (horaires de travail) | v: déplacer, changer
+
+# Mots-outils et verbes de base : la source les explique trop longuement, ou à côté
+= the | d: le, la, les
+= to | p: à, vers | p: pour (to improve your score : pour améliorer ton score) | t: marque de l'infinitif (to go : aller)
+= of | p: de
+= in | p: dans, en, à | p: d'ici, dans (in two days) | r: dedans, à l'intérieur
+= is | v: est (verbe to be)
+= are | v: es, sommes, êtes, sont (verbe to be)
+= were | v: étais, étions, étiez, étaient (passé de to be)
+= be | v: être | v: auxiliaire du passif et de la forme en -ing
+= have | v: avoir, posséder | v: auxiliaire du passé (I have seen : j'ai vu) | v: prendre (have lunch : déjeuner)
+= do | v: faire, effectuer | v: auxiliaire des questions et des négations (do you…?, I don't…) | v: suffire, convenir
+= did | v: auxiliaire du passé (did you…? I didn't…) | z: prétérit du verbe to do
+= he | o: il
+= it | o: il, elle, cela | o: le, la
+= this | d: ce, cet, cette | o: ceci, ça
+= these | d: ces | o: ceux-ci, celles-ci
+= those | d: ces | o: ceux-là, celles-là
+= which | d: quel, quelle | o: lequel, laquelle | o: qui, que
+= whom | o: qui, que (complément)
+= what | o: que, quoi, ce que, ce qui | d: quel, quelle
+= why | r: pourquoi
+= how | r: comment | r: combien (how much, how many)
+= than | c: que (dans une comparaison)
+= on | p: sur | p: le (on Monday : le lundi) | a: allumé, en marche
+= with | p: avec
+= as | c: comme, en tant que | c: alors que, pendant que | c: puisque | r: aussi (as big as : aussi grand que)
+= at | p: à, chez
+= from | p: de, depuis, à partir de
+= or | c: ou
+= by | p: par | p: avant, d'ici (by Friday) | p: près de, à côté de | p: en (by train, by calling)
+= not | r: ne… pas, pas
+= but | c: mais | p: sauf
+= will | v: auxiliaire du futur (I will go : j'irai) | n: volonté | n: testament
+= would | v: auxiliaire du conditionnel (I would go : j'irais)
+= should | v: devrait (conseil : you should go)
+= could | v: pouvait, pourrait | z: passé et conditionnel de can
+= might | v: pourrait (possibilité) | n: puissance, force
+= may | v: pouvoir (permission ou possibilité)
+= must | v: devoir (obligation)
+= shall | v: auxiliaire du futur, langue soignée (shall we…? : et si on… ?)
+= can | v: pouvoir, savoir | n: canette, boîte de conserve
+= some | d: du, de la, des | d: quelques, certains | o: certains, quelques-uns
+= any | d: du, de la, des (question), aucun (négation) | d: n'importe quel
+= such | d: tel, pareil
+= own | a: propre, à soi | v: posséder
+= off | r: éteint, coupé | r: parti, loin | p: de, hors de | a: en congé
+= out | r: dehors, sorti | r: éteint
+= over | p: au-dessus de, sur | p: plus de | p: pendant (over the weekend) | a: fini, terminé
+= about | p: au sujet de, à propos de | r: environ, à peu près
+= into | p: dans, en
+= people | n: gens, personnes | n: peuple
+= home | n: maison, foyer | r: à la maison, chez soi
+= back | r: de retour, en arrière | n: dos | n: arrière, fond | v: soutenir
+= take | v: prendre | v: emmener, emporter | v: durer, falloir (it takes two hours)
+= let | v: laisser, permettre | v: louer (UK)
+= set | v: poser, mettre | v: fixer, régler | n: ensemble, série | a: fixé, prêt
+= run | v: courir | v: diriger, gérer (une entreprise) | v: fonctionner, marcher | n: course
+= please | i: s'il vous plaît, s'il te plaît | v: faire plaisir à, plaire à
+= ever | r: jamais, un jour (have you ever…?) | r: toujours (for ever)
+= got | z: prétérit et participe passé du verbe to get
+= sold | a: vendu | z: prétérit et participe passé du verbe to sell
+= seen | a: vu | z: participe passé du verbe to see
+= taken | a: pris, occupé (place) | z: participe passé du verbe to take
+= learned | a: savant, érudit | z: prétérit et participe passé du verbe to learn
+= found | v: fonder, créer | z: prétérit et participe passé du verbe to find
+= thought | n: pensée, idée, réflexion | z: prétérit et participe passé du verbe to think
+= spent | a: épuisé, usé | z: prétérit et participe passé du verbe to spend
+= made | a: fait, fabriqué | z: prétérit et participe passé du verbe to make
+= built | a: construit | z: prétérit et participe passé du verbe to build
+= chosen | a: choisi | z: participe passé du verbe to choose
+= torn | a: déchiré | z: participe passé du verbe to tear
+= laid | a: posé | z: prétérit et participe passé du verbe to lay
+= spoke | n: rayon (de roue) | z: prétérit du verbe to speak
+= fell | v: abattre (un arbre) | z: prétérit du verbe to fall
+= drove | n: troupeau, foule | z: prétérit du verbe to drive
+= collected | a: calme, maître de soi | z: prétérit et participe passé du verbe to collect
+= connected | a: connecté, relié | a: lié, en rapport
+- gettin
+- do for
+- have it
+
+# Mots de niveau B1 à C1, relus un à un (27/12/2026)
+= leeway | n: marge de manœuvre, latitude
+= checkup | n: bilan de santé, examen médical
+= pavement | n: trottoir (UK) | n: chaussée, revêtement (US)
+= mileage | n: kilométrage, distance parcourue
+= flowerbed | n: parterre de fleurs
+= lanyard | n: cordon, tour de cou (pour un badge)
+= hole punch | n: perforatrice
+= turnstile | n: tourniquet (à l'entrée)
+= vending machine | n: distributeur automatique
+= checkout | n: caisse, passage en caisse
+= driveway | n: allée (de garage)
+= chilly | a: frais, froid
+= landslide | n: glissement de terrain | n: victoire écrasante (à une élection)
+= instalment | n: versement, mensualité | n: épisode
+= installment | n: versement, mensualité (US) | n: épisode
+= collateral | n: garantie (d'un prêt) | a: collatéral
+= liability | n: responsabilité | n: dette, passif | n: handicap, point faible
+= liable | a: responsable | a: sujet à, susceptible de
+= stakeholder | n: partie prenante, personne concernée
+= severance | n: indemnités de départ (severance pay) | n: séparation, rupture
+= probation | n: période d'essai | n: mise à l'épreuve
+= franchise | n: franchise
+= settlement | n: accord, règlement | n: colonie, village
+= breach | n: violation, manquement | n: brèche | v: enfreindre
+= waiver | n: dispense, renonciation
+= disclaimer | n: avertissement, clause de non-responsabilité
+= endeavor | n: effort, entreprise | v: s'efforcer de
+= endeavour | n: effort, entreprise | v: s'efforcer de
+= linger | v: s'attarder, persister
+= loiter | v: traîner, flâner
+= prompt | a: rapide, ponctuel | v: inciter, pousser à | n: invite (à l'écran), consigne
+= hectic | a: mouvementé, très chargé
+= sloppy | a: négligé, bâclé
+= drastically | r: radicalement, fortement
+= thoroughly | r: à fond, soigneusement, complètement
+= moderately | r: modérément
+= wherever | c: partout où, où que
+= via | p: par, via
+= bring up | v: aborder, mentionner (un sujet) | v: élever (un enfant)
+= go along with | v: accepter, être d'accord avec
+= live up to | v: être à la hauteur de
+= look up | v: chercher (un mot, une information) | v: lever les yeux
+= opt out | v: se désengager, choisir de ne pas participer
+= put through | v: mettre en communication, passer (au téléphone)
+= sell out | v: vendre tout son stock, afficher complet
+= settle down | v: s'installer, se calmer
+= sort out | v: régler, résoudre | v: trier
+= spell out | v: expliquer clairement | v: épeler
+= turn around | v: se retourner | v: redresser (une situation)
+= step down | v: démissionner, se retirer
+= fall apart | v: tomber en morceaux, s'effondrer
+= get by | v: s'en sortir, se débrouiller
+= no-show | n: personne absente sans avoir prévenu
+= housekeeper | n: femme de ménage, employé de maison | n: gouvernante
+= room service | n: service en chambre
+= takeaway | n: plat à emporter (UK) | n: point à retenir
+= doggy bag | n: sac pour emporter ses restes
+= box office | n: guichet, billetterie | n: recettes (d'un film)
+= matinee | n: séance de l'après-midi, matinée
+= curator | n: conservateur (de musée), commissaire d'exposition
+= advertise | v: faire de la publicité pour, annoncer
+= department | n: service (d'une entreprise), rayon (d'un magasin) | n: ministère | n: département
+= department store | n: grand magasin
+= data | n: données
+= host | n: hôte, organisateur | n: animateur, présentateur | v: accueillir, organiser | v: animer (une émission)
+= relative | n: parent, membre de la famille | a: relatif
+= smoking | n: tabagisme, fait de fumer | a: fumant
+= soccer | n: football (US)
+= football | n: football (UK) | n: football américain (US)
+= afford | v: avoir les moyens de, se permettre | v: offrir
+= apologize | v: s'excuser, présenter ses excuses
+= apology | n: excuses
+= brand | n: marque
+= fitness | n: forme physique, remise en forme | n: aptitude
+= homeless | a: sans-abri
+= hopefully | r: avec un peu de chance, espérons-le
+= miserable | a: malheureux, très triste | a: misérable
+= random | a: aléatoire, au hasard | a: inattendu, sans rapport
+= resort | n: lieu de vacances, station (balnéaire, de ski) | v: recourir à | n: recours
+= robbery | n: vol, braquage
+= sibling | n: frère ou sœur
+= sympathetic | a: compatissant, compréhensif (et non « sympathique »)
+= textbook | n: manuel scolaire
+= accommodate | v: héberger, loger, accueillir | v: s'adapter à, satisfaire (une demande)
+= appoint | v: nommer, désigner | v: fixer (une date)
+= appealing | a: attirant, séduisant
+= assassination | n: assassinat
+= boom | n: forte croissance, essor | n: grondement, détonation | v: être en plein essor
+= commodity | n: produit, marchandise, matière première
+= compliance | n: conformité, respect (des règles)
+= contractor | n: entrepreneur, prestataire, sous-traitant
+= critically | r: gravement, de manière critique
+= desktop | n: ordinateur de bureau | n: bureau (à l'écran)
+= differentiate | v: distinguer, différencier
+= disposal | n: élimination (des déchets) | n: disposition (at your disposal)
+= dispose | v: se débarrasser (dispose of), éliminer
+= encompass | v: englober, inclure
+= enforce | v: faire respecter, appliquer
+= fixture | n: équipement fixe, installation | n: match, rencontre (UK)
+= framework | n: cadre, structure
+= grief | n: chagrin, deuil
+= hazard | n: danger, risque
+= intake | n: consommation, apport | n: admission
+= integrity | n: intégrité
+= irrelevant | a: hors sujet, sans rapport
+= kick off | v: commencer, lancer | v: donner le coup d'envoi
+= lengthy | a: long, prolongé
+= let down | v: décevoir, laisser tomber
+= listing | n: annonce, inscription (sur une liste) | n: liste
+= literacy | n: alphabétisation, maîtrise de la lecture
+= mainstream | a: grand public, dominant | n: courant dominant
+= marine | a: marin, maritime | n: fusilier marin
+= notorious | a: tristement célèbre
+= nursery | n: crèche, garderie | n: pépinière | n: chambre d'enfant
+= outlook | n: perspectives, prévisions | n: point de vue, vision
+= outrage | n: indignation, scandale | v: scandaliser
+= outsider | n: personne extérieure, étranger | n: outsider
+= overlook | v: négliger, oublier, ne pas voir | v: donner sur (une vue)
+= pad | n: bloc-notes, bloc (de papier) | n: coussinet, protection
+= plea | n: appel, supplication
+= presumably | r: sans doute, probablement
+= prominent | a: important, en vue | a: proéminent
+= realization | n: prise de conscience | n: réalisation
+= rehabilitation | n: rééducation | n: réhabilitation, réinsertion
+= rejection | n: rejet, refus
+= reportedly | r: à ce qu'on dit, selon certaines sources
+= retrieve | v: récupérer, retrouver
+= sake | n: intérêt, bien (for the sake of : pour, dans l'intérêt de)
+= stem | n: tige | v: provenir (stem from)
+= sue | v: poursuivre en justice
+= supportive | a: qui soutient, encourageant
+= sustain | v: maintenir, soutenir | v: subir (des pertes, une blessure)
+= terrific | a: formidable, génial
+= tremendous | a: énorme | a: formidable
+= turnout | n: affluence, participation
+= venture | n: entreprise, projet (risqué) | v: s'aventurer
+= vibrant | a: dynamique, plein de vie | a: vif (couleur)
+= vicious | a: violent, cruel, méchant
+= vocal | a: qui se fait entendre | a: vocal
+= workout | n: séance d'entraînement, exercice physique
+= array | n: gamme, éventail | n: tableau
+= articulate | a: qui s'exprime clairement | v: articuler, exprimer
+= backing | n: soutien, appui
+= bid | n: offre, enchère | v: faire une offre, enchérir
+= brief | a: bref, court | v: informer, donner des consignes | n: consignes, instructions
+= capability | n: capacité, aptitude
+= casualty | n: victime, blessé
+= charge up | v: recharger
+= cope | v: faire face, s'en sortir
+= curriculum | n: programme (d'études)
+= debut | n: débuts, première apparition
+= devise | v: concevoir, imaginer (un plan)
+= discharge | v: laisser sortir (de l'hôpital), libérer | v: décharger, déverser | n: sortie, libération
+= domestic | a: national, intérieur (vol, marché) | a: domestique, ménager
+= elaborate | a: élaboré, complexe | v: donner des détails, développer
+= escalate | v: s'aggraver, s'intensifier | v: transmettre (à un supérieur)
+= extension cord | n: rallonge (électrique)
+= fancy | a: chic, raffiné | v: avoir envie de
+= gig | n: concert | n: petit boulot, mission
+= heighten | v: accroître, renforcer
+= instrumental | a: déterminant, essentiel | a: instrumental
+= mob | n: foule | n: pègre
+= pit | n: fosse, trou | n: noyau
+= rally | n: rassemblement, meeting | v: rallier | n: rallye
+= reverse | v: inverser, annuler | v: faire marche arrière | a: inverse, contraire | n: contraire | n: marche arrière
+= stark | a: brut, frappant (contraste)
+= stunning | a: superbe, stupéfiant
+= tackle | v: s'attaquer à, aborder (un problème) | v: tacler, plaquer
+= trend | n: tendance
+= welfare | n: bien-être | n: aide sociale

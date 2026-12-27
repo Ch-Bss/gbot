@@ -1,6 +1,6 @@
 /* ===== Saving Private GBOT · noyau : utilitaires, état, stockage, audio ===== */
 'use strict';
-const APP_VERSION = '8.4';
+const APP_VERSION = '8.5';
 const RATE_NAT = 0.9;   // réglage qui correspond à la vitesse naturelle des enregistrements
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,7 +44,7 @@ function indexBank() {
     UNITS[u.id] = u;
     u.qs.forEach((q, i) => { Q[u.id + '#' + i] = { u, i, q }; });
   }
-  BANK.vocabIdx = {}; BANK.vocab.forEach(v => { v.id = v.id || 'v:' + v.w; BANK.vocabIdx[v.id] = v; });
+  BANK.vocabIdx = {}; BANK.vocab.forEach(v => { v.id = v.id || 'v:' + v.w; BANK.vocabIdx[v.id] = v; if (v.ipa_us) v.ipa_us = v.ipa_us.replace(/ɚ/g, 'ər').replace(/ɝː?/g, 'ɜːr'); });   /* une seule notation du r américain */
   BANK.gramIdx = {}; BANK.grammar.forEach(g => { BANK.gramIdx[g.id] = g; });
 }
 const unitQids = u => u.qs.map((_, i) => u.id + '#' + i);
@@ -239,8 +239,17 @@ const Voice = {
   },
   /* lines : [{text, lang:'en-GB'|'en-US', alt}] */
   play(lines, onend, noFiles) {
-    const IDX = window.AUDIO_IDX && AUDIO_IDX.text;
-    if (!noFiles && IDX && lines.length) { const f = lines.map(l => IDX[audioKey(l.text)]); if (f.every(Boolean)) return this.playFiles(f, onend, lines[0].rate, lines); }
+    if (!noFiles && lines.length) {
+      const IDX = (window.AUDIO_IDX && AUDIO_IDX.text) || {}, f = lines.map(l => IDX[audioKey(l.text)]), planche = f.every(Boolean);
+      /* mots isolés, enregistrés avec les voix des questions dans les deux accents (dico.js) ; mot : passent avant les planches */
+      const m = window.Dico && (lines[0].mot || !planche) ? lines.map(l => Dico.son(l.text, l.lang, l.pos)) : [null];
+      if (m.every(Boolean)) {
+        this.stop(); const tok = this.token, vif = () => tok === this.token, repli = () => { if (vif()) this.play(lines, onend, true); }; this.playing = true;
+        Promise.all(m.map(Dico.adresse)).then(u => { if (vif()) Player.play(u, audioRate(lines[0].rate), () => { if (vif()) { this.playing = false; onend && onend(); } }, repli); }, repli);
+        return true;
+      }
+      if (planche) return this.playFiles(f, onend, lines[0].rate, lines);
+    }
     this.stop();
     const tok = this.token; this.playing = true;
     const done = () => { if (tok !== this.token) return; this.playing = false; onend && onend(); };

@@ -33,7 +33,7 @@ def site():
     faces = ''.join(f"@font-face{{font-family:'{fam}';src:url(fonts/{f}.woff2) format('woff2');font-weight:{w};font-style:{s};font-display:swap}}" for f, fam, w, s in FACES)
     h = re.sub(r'<link rel="preconnect"[^>]*>\n?', '', h); h = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis[^>]*>\n?', '', h); h = re.sub(r'<meta name="claude:[^>]*>\n?', '', h)
     i = h.index('<div id="app"'); tete, corps = h[:i], h[i:]
-    MB = round(sum(p.stat().st_size for d in ('audio', 'img') for p in (out/d).rglob('*') if p.is_file()) / 1e6)
+    MB = round(sum(p.stat().st_size for d in ('audio', 'img', 'dico') for p in (out/d).rglob('*') if p.is_file()) / 1e6)
     page = f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Entraînement quotidien à l'examen d'anglais professionnel : une mission de 20 minutes par jour.">
@@ -51,9 +51,9 @@ def site():
     (out/'.nojekyll').write_text('')
     rappels(out)
     F = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name != '.nojekyll' and p.suffix != '.ics')
-    # copie hors ligne dans l'ordre d'utilité : introduction et musiques, carte, sons des exercices, photos
-    rang = lambda f: next((i for i, d in enumerate(('img/intro/', 'audio/musique/', 'img/carte/', 'audio/', 'img/')) if f.startswith(d)), 9)
-    media = sorted((f for f in F if f.startswith(('audio/', 'img/'))), key=lambda f: (rang(f), f)); core = [f for f in F if f not in media]
+    # copie hors ligne dans l'ordre d'utilité : introduction et musiques, dictionnaire, carte, voix des mots, sons des exercices, photos
+    rang = lambda f: next((i for i, d in enumerate(('img/intro/', 'audio/musique/', 'dico/', 'img/carte/', 'audio/mots/', 'audio/', 'img/')) if f.startswith(d)), 9)
+    media = sorted((f for f in F if f.startswith(('audio/', 'img/', 'dico/'))), key=lambda f: (rang(f), f)); core = [f for f in F if f not in media]
     sha = lambda f: hashlib.sha1((out/f).read_bytes()).hexdigest()[:8]
     ver = hashlib.sha1(''.join(sha(f) for f in core).encode()).hexdigest()[:8]
     sw = (SITE/'sw.js').read_text(encoding='utf-8').replace('__VERSION__', f'{VERSION}-{ver}').replace('__CORE__', json.dumps(['./'] + core)).replace('__MEDIA__', json.dumps([[f, sha(f)] for f in media]))
@@ -63,7 +63,7 @@ def site():
 
 def essai():
     import base64
-    out = DIST/'essai'; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); shutil.copytree(SRC/'audio', out/'audio'); shutil.copytree(SRC/'plaque', out/'plaque')
+    out = DIST/'essai'; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); shutil.copytree(SRC/'audio', out/'audio'); shutil.copytree(SRC/'plaque', out/'plaque'); shutil.copytree(SRC/'dico', out/'dico')
     lire = lambda p: (SRC/p).read_text(encoding='utf-8')
     h = lire('index.html'); noms = re.findall(r'<script src="((?:js|content)/[^"]+)"></script>', h)
     h = re.sub(r'<link rel="stylesheet" href="(css/[^"]+)">', lambda m: '<style>' + lire(m[1]).replace('url(../', 'url(') + '</style>', h); h = re.sub(r'<script src="(?:js|content)/[^"]+"></script>\n?', '', h)

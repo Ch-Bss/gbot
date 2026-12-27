@@ -1,0 +1,997 @@
+hassle
+drawback
+setback
+pitfall
+leeway
+sturdy
+tedious
+meticulous
+cumbersome
+sluggish
+turmoil
+upheaval
+wrinkle
+fluctuate
+plummet
+dwindle
+hinder
+nurture
+kettle
+mop
+crosswalk
+stairs
+stair
+staircase
+escalator
+screwdriver
+wrench
+pliers
+toolbox
+nail
+hammer
+saw
+plywood
+lumber
+timber
+brick
+tile
+grout
+plaster
+paintbrush
+paint
+roller
+varnish
+carpet
+rug
+curtain
+blind
+cushion
+mattress
+duvet
+quilt
+linen
+laundry
+detergent
+bleach
+dustpan
+vacuum cleaner
+dishwasher
+microwave
+refrigerator
+freezer
+oven
+stove
+toaster
+blender
+grinder
+saucepan
+frying pan
+tray
+lid
+jar
+mug
+saucer
+cutlery
+fork
+spoon
+knife
+ladle
+spatula
+napkin
+tablecloth
+apron
+wheelchair
+crutch
+bandage
+stretcher
+ointment
+painkiller
+prescription
+dosage
+symptom
+allergy
+asthma
+dizzy
+nausea
+cough
+sneeze
+sore throat
+fever
+flu
+vaccine
+jab
+checkup
+dentist
+optician
+physician
+surgeon
+paediatrician
+pediatrician
+pharmacist
+midwife
+caregiver
+nurse
+ward
+forklift
+pallet
+crate
+warehouse
+conveyor belt
+loading
+dock
+cargo
+freight
+shipment
+parcel
+courier
+haulage
+tow truck
+Van
+lorry
+trailer
+motorcycle
+scooter
+helmet
+bicycle
+rack
+pavement
+curb
+kerb
+roundabout
+junction
+overpass
+underpass
+detour
+congestion
+bumper
+windshield
+windscreen
+tyre
+tire
+dashboard
+steering wheel
+seatbelt
+brake
+clutch
+gear
+puncture
+petrol
+gasoline
+diesel
+mileage
+toll booth
+carpool
+lane
+parking lot
+gangway
+pier
+jetty
+harbour
+harbor
+lighthouse
+ferry
+vessel
+buoy
+anchor
+sail
+oar
+canoe
+kayak
+deck
+cabin
+cruise
+lifeguard
+lifebuoy
+life jacket
+fountain
+statue
+monument
+bench
+lamp
+post
+lamppost
+railing
+fence
+gate
+hedge
+lawn
+shrub
+flowerbed
+flower
+bed
+gardener
+lawnmower
+rake
+shovel
+spade
+hose
+sprinkler
+watering can
+wheelbarrow
+greenhouse
+orchard
+vineyard
+barn
+silo
+tractor
+harvest
+crop
+fertilizer
+pesticide
+irrigation
+livestock
+poultry
+cattle
+scaffold
+crane
+bulldozer
+excavator
+concrete
+mixer
+cement
+girder
+beam
+rubble
+hard hat
+safety
+vest
+goggles
+glove
+boots
+coveralls
+overalls
+uniform
+badge
+lanyard
+whiteboard
+marker
+highlighter
+paperclip
+paper clip
+staple
+stapler
+hole punch
+folder
+binder
+envelope
+letterhead
+stationery
+notepad
+sticky
+note
+clipboard
+filing cabinet
+shredder
+photocopier
+toner
+cartridge
+printer
+scanner
+projector
+screen
+laptop
+charger
+plug
+socket
+extension cord
+cable
+mouse
+keyboard
+headset
+microphone
+loudspeaker
+amplifier
+tripod
+turnstile
+vending machine
+ticket
+machine
+kiosk
+booth
+counter
+cash register
+Till
+checkout
+shopping cart
+trolley
+basket
+Shelf
+aisle
+display case
+mannequin
+fitting room
+dressing room
+hanger
+clearance
+bargain
+voucher
+coupon
+refund
+receipt
+barcode
+price tag
+label
+canopy
+awning
+umbrella
+parasol
+patio
+terrace
+balcony
+porch
+driveway
+garage
+attic
+basement
+cellar
+loft
+hallway
+corridor
+lobby
+foyer
+landing
+banister
+handrail
+doorstep
+doormat
+doorbell
+doorknob
+hinge
+latch
+keyhole
+windowsill
+shutter
+chimney
+gutter
+drainpipe
+roof
+rooftop
+ceiling
+floorboard
+drizzle
+downpour
+hail
+sleet
+blizzard
+frost
+thaw
+heatwave
+heat wave
+drought
+Flood
+landslide
+earthquake
+hurricane
+tornado
+thunderstorm
+lightning
+breeze
+gust
+overcast
+foggy
+misty
+humid
+chilly
+mild
+sunny
+spell
+forecast
+reimbursement
+overdraft
+mortgage
+instalment
+installment
+down payment
+collateral
+bankruptcy
+insolvency
+liquidation
+asset
+liability
+equity
+dividend
+shareholder
+stakeholder
+stockbroker
+bond
+yield
+interest rate
+inflation
+deflation
+recession
+downturn
+upturn
+surge
+slump
+plunge
+soar
+rebound
+turnover
+revenue
+overhead
+expenditure
+outlay
+budget
+surplus
+deficit
+ledger
+bookkeeping
+payroll
+payslip
+pay
+slip
+pension
+severance
+redundancy
+layoff
+probation
+internship
+apprenticeship
+traineeship
+apprentice
+trainee
+intern
+recruiter
+headhunter
+candidate
+shortlist
+applicant
+resume
+cover letter
+reference
+background check
+job fair
+merger
+acquisition
+takeover
+subsidiary
+franchise
+headquarters
+branch
+conglomerate
+startup
+joint venture
+partnership
+consortium
+patent
+trademark
+copyright
+royalty
+infringement
+lawsuit
+litigation
+plaintiff
+defendant
+prosecutor
+witness
+verdict
+settlement
+arbitration
+mediation
+clause
+breach
+waiver
+disclaimer
+endeavor
+endeavour
+strive
+thrive
+flourish
+wither
+linger
+loiter
+stroll
+wander
+roam
+trudge
+stumble
+trip
+lean
+crouch
+kneel
+squat
+stoop
+bend
+stretch
+Reach
+grab
+grip
+grasp
+hug
+wave
+nod
+shrug
+point
+stare
+glance
+gaze
+glare
+squint
+blink
+wink
+frown
+grin
+sigh
+yawn
+snore
+whisper
+mumble
+mutter
+shout
+scream
+yell
+chatter
+giggle
+fold
+unfold
+wrap
+unwrap
+pack
+unpack
+stack
+pile
+load
+unload
+lift
+lower
+hoist
+drag
+tow
+haul
+push
+pull
+shove
+sweep
+scrub
+rinse
+wipe
+dust
+Polish
+vacuum
+iron
+sew
+knit
+stitch
+mend
+patch
+glue
+tape
+pour
+stir
+whisk
+chop
+slice
+dice
+peel
+grate
+knead
+bake
+roast
+boil
+simmer
+fry
+grill
+steam
+season
+sprinkle
+browse
+scroll
+click
+double-click
+log in
+log out
+log on
+log off
+sign in
+sign
+out
+download
+upload
+backup
+back up
+reboot
+restart
+crash
+glitch
+bug
+malfunction
+breakdown
+outage
+bandwidth
+router
+password
+username
+login
+firewall
+spam
+phishing
+malware
+prompt
+punctual
+tardy
+hectic
+frantic
+leisurely
+thorough
+sloppy
+careless
+clumsy
+awkward
+tactful
+blunt
+straightforward
+outspoken
+shy
+bold
+daring
+timid
+stubborn
+flexible
+easygoing
+easy-going
+outgoing
+talkative
+reserved
+cheerful
+gloomy
+moody
+grumpy
+cranky
+upbeat
+enthusiastic
+keen
+reluctant
+hesitant
+doubtful
+skeptical
+sceptical
+affordable
+costly
+pricey
+cheap
+overpriced
+worthwhile
+worthless
+invaluable
+priceless
+lucrative
+thriving
+booming
+ailing
+steady
+volatile
+stable
+brittle
+fragile
+flimsy
+bulky
+lightweight
+portable
+foldable
+waterproof
+fireproof
+soundproof
+rustproof
+disposable
+reusable
+refillable
+recyclable
+biodegradable
+eco-friendly
+environmentally friendly
+energy-efficient
+cutting-edge
+state-of-the-art
+outdated
+obsolete
+old-fashioned
+brand-new
+second-hand
+secondhand
+merely
+scarcely
+hardly
+barely
+seldom
+rarely
+occasionally
+frequently
+promptly
+shortly
+presently
+eventually
+ultimately
+gradually
+steadily
+sharply
+dramatically
+drastically
+slightly
+moderately
+considerably
+substantially
+significantly
+roughly
+approximately
+precisely
+accurately
+thoroughly
+briefly
+jointly
+mutually
+respectively
+accordingly
+consequently
+furthermore
+moreover
+nevertheless
+nonetheless
+notwithstanding
+meanwhile
+likewise
+otherwise
+hence
+thereby
+thereafter
+hereby
+whereas
+albeit
+lest
+provided
+unless
+whenever
+wherever
+whichever
+whatsoever
+amid
+amidst
+amongst
+alongside
+beneath
+beside
+beyond
+despite
+towards
+underneath
+versus
+via
+throughout
+abide by
+account for
+back out
+break even
+break into
+break up
+bring about
+bring forward
+bring up
+brush up
+catch up
+with
+come across
+come along
+count on
+cut back
+on
+cut down
+cut off
+deal with
+do without
+draw up
+drop by
+drop in
+drop out
+end up
+fall apart
+fall through
+fill up
+follow up
+get ahead
+get along
+get away
+get by
+get over
+give away
+give in
+go ahead
+go along with
+go off
+grow up
+hang up
+hold on
+hold up
+iron out
+keep on
+kick off
+leave out
+let down
+live up
+to
+look down on
+look for
+look forward to
+look out
+look up
+narrow down
+opt out
+pass away
+pass out
+pass up
+pay attention
+phase out
+phase in
+pile up
+play down
+put aside
+put away
+put down
+put forward
+put through
+put together
+put up with
+roll out
+rule out
+run into
+run
+late
+low
+run over
+see off
+see to
+sell out
+send off
+set aside
+set back
+set off
+settle down
+Settle
+in
+settle on
+shut down
+slow down
+sort out
+speak up
+spell out
+stand by
+stand out
+step down
+step up
+stick to
+stock up
+sum up
+switch off
+switch on
+take
+apart
+take back
+take down
+take into account
+take over
+take turns
+talk
+over
+tear down
+tear up
+think over
+throw away
+throw out
+tidy up
+try on
+try out
+turn around
+turn off
+turn on
+turn up
+use up
+wear off
+wear out
+wind down
+wind up
+work off
+write off
+zero in
+appointment
+Book
+boarding pass
+boarding gate
+baggage claim
+carry-on
+carousel
+layover
+stopover
+jet lag
+round trip
+one-way
+return ticket
+window seat
+aisle seat
+compartment
+flight attendant
+cabin crew
+customs
+passport
+visa
+currency exchange
+duty-free
+lounge
+concourse
+terminal
+runway
+takeoff
+take-off
+delay
+front
+desk
+receptionist
+concierge
+bellhop
+porter
+housekeeper
+chambermaid
+suite
+double room
+twin room
+single room
+room service
+call
+check-in
+check-out
+minibar
+complimentary
+amenities
+amenity
+vacancy
+occupancy
+no-show
+appetizer
+starter
+entree
+main course
+side dish
+dessert
+beverage
+soft drink
+sparkling water
+tap water
+gluten-free
+vegan
+vegetarian
+leftover
+leftovers
+takeaway
+takeout
+doggy bag
+waiter
+waitress
+bartender
+chef
+busboy
+tip
+gratuity
+bill
+rare
+medium
+well done
+rehearsal
+audience
+usher
+box office
+playwright
+screenplay
+script
+premiere
+matinee
+intermission
+encore
+orchestra
+conductor
+choir
+exhibit
+exhibition
+curator
+sculpture
+portrait
+landscape
+auction
+auctioneer
+bidder

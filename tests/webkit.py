@@ -75,9 +75,17 @@ try:
         ok(v and all(a - .5 < x < b + .3 for x in v) and v[-1] > a, f'{l} : lecture de {v[0] if v else None} à {v[-1] if v else None} s, extrait {a} à {b}')
     d.set_script_timeout(20)
     for uid, l in (('p1-003', 'Part 1'), ('p2-134', 'Part 2'), ('p3-211', 'Part 3'), ('p4-101', 'Part 4')): ecoute(uid, l)
+    print('Vocabulaire')
+    SUIVI2 = "const f=arguments[0],t=[],a=Player.get();let k=0;const i=setInterval(()=>{t.push([(a.src||'').slice(0,5),a.paused?null:+a.currentTime.toFixed(2),a.ended?+a.duration.toFixed(2):0]);if(++k>44){clearInterval(i);f(t)}},50)"
+    def mot(m, l):
+        J("RUN=null;UI.vq='';go('review')"); ok(attend("return Dico.pret&&Dico.enregistres>0", 25), f'{l} : dictionnaire ouvert'); c = d.find_element('css selector', '#vq'); c.click(); c.send_keys(m); time.sleep(.7); ok(J("return document.querySelector('#vocorps .vo-row b').innerText").endswith(m), f'{l} : « {m} » trouvé')
+        for a in ('UK', 'US'):
+            d.find_element('css selector', '#vocorps .vo-son').click(); t = d.execute_async_script(SUIVI2); v = [x[1] for x in t if x[0] == 'blob:' and x[1]]; ok(v and t[-1][2] > .2 and max(v) > t[-1][2] * .5, f'{l} : « {m} » {a}, joué de {v[0] if v else None} à {v[-1] if v else None} s, puis fini ({t[-1][2]} s)')
+    mot('deadline', 'en ligne'); cap('40-voc'); J("document.querySelector('.vo-sig').click()"); J("document.querySelector('.vo-x').click()"); time.sleep(.3); ok(J("return document.querySelectorAll('.rv-tile').length") >= 1, 'mot gardé'); x = J(DEB); ok(not x, f'aucun débordement {x}'); cap('41-voc'); J("UI.word=null;UI.dmot='record';go('words')"); time.sleep(.3); cap('42-fiche')
     print('Hors ligne'); d.set_script_timeout(150); J("go('settings')"); m = d.execute_async_script("const f=arguments[0];gbotFill(true);const t=setInterval(()=>{if(window.GBOT_MEDIA&&GBOT_MEDIA.total>1&&GBOT_MEDIA.done>=GBOT_MEDIA.total){clearInterval(t);f(GBOT_MEDIA)}},300)"); ok(m['done'] == m['total'], f"{m['done']} sons et photos copiés"); av = J("save();return S.updatedAt"); time.sleep(.5)
     s.shutdown(); s.server_close(); J("localStorage.setItem('gbot.intro','9999-12-31');location.reload()"); time.sleep(3); ok(J("return typeof S!=='undefined'&&Object.keys(S.days).length") >= 1, 'serveur coupé : ouverture et progression gardée')
     ecoute('p3-211', 'serveur coupé, Part 3'); J("Voice.stop();localStorage.setItem('gbot.intro','2026-01-01');history.replaceState(null,'','#today');location.reload()"); time.sleep(3); ok(J('return Intro.ouverte'), 'serveur coupé : introduction'); d.find_element('css selector', '.i-allume').click(); film('serveur coupé'); clic('.i-passe'); time.sleep(.8)
+    d.set_script_timeout(20); mot('supervisor', 'serveur coupé')
     J("go('travel')"); time.sleep(1.5); ok(J("return !!document.querySelector('.tv-carte.pret')"), 'serveur coupé : la carte'); J("go('city',{city:BANK.cities.find(c=>c.day===20).id})"); ok(attend("return document.querySelector('.tv-press img').naturalWidth===960"), 'serveur coupé : la photo de la ville')
     e = J('return __err'); ok(not e, 'aucune erreur de programme ' + str(e[:3]))
 finally: d.quit(); shutil.rmtree(T.parent, ignore_errors=True)

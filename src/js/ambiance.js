@@ -63,7 +63,7 @@
   /* Appelée après chaque affichage (app.js, render) */
   let avant = null;
   window.ambiance = () => {
-    const e = UI.screen, r = RESULTATS.includes(e), etude = e === 'words' && UI.word, neuf = r && avant !== e; let p = r ? 'marche' : etude ? null : PISTE[e] || null;
+    const e = UI.screen, r = RESULTATS.includes(e), etude = (e === 'words' && (UI.word || UI.dmot)) || (window.Voc && Voc.occupe()), neuf = r && avant !== e; let p = r ? 'marche' : etude ? null : PISTE[e] || null;
     if (document.querySelector('.m-inst')) p = null; voulu = p; avant = e; bouton(p); accorde(neuf);
   };
   /* Le son d'une page n'est permis qu'après un premier toucher */
@@ -74,7 +74,7 @@
   const NOM = { normale: 'Musique : normale', douce: 'Musique : douce', coupee: 'Musique : coupée' }, SUIV = { normale: 'douce', douce: 'coupee', coupee: 'normale' };
   const icone = n => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/>${n === 'coupee' ? '<path d="M16 9.500l5 5m0-5l-5 5"/>' : '<path d="M15.500 9.500a3.600 3.600 0 0 1 0 5"/>' + (n === 'normale' ? '<path d="M18.300 7a7.200 7.200 0 0 1 0 10"/>' : '')}</svg>`;
   function bouton(p) {
-    const app = $('#app'), la = !!p && UI.screen !== 'settings'; app.classList.toggle('a-son', la); if (!la) return; const n = niveau();
+    const app = $('#app'), la = !!p && UI.screen !== 'settings', deja = app.querySelector('.son-btn'); if (deja) deja.remove(); app.classList.toggle('a-son', la); if (!la) return; const n = niveau();
     app.insertAdjacentHTML('beforeend', `<button type="button" class="son-btn" data-act="musique" aria-label="${NOM[n]}. Changer.">${icone(n)}</button>`);
     /* À hauteur du bouton voisin (réglages, retour), sinon du titre */
     const tete = app.querySelector('.h-th-top .close,.h-bk .close,.sw-head .close,.ms-top .close,.dr-top .close,.tp-topbar .close,.pl-top .close,.e-bar .close,.e-head,.t-head,.h-file,.r-shead,.sw-rhead'); if (!tete) return;
@@ -156,7 +156,7 @@
     }
   };
   /* Application rouverte après une demi-heure ou plus, restée en mémoire : c'est aussi une ouverture. Jamais par-dessus un exercice ou un examen. */
-  let parti = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { parti = Date.now(); return; } if (parti && Date.now() - parti >= 18e5 && (PISTE[UI.screen] || RESULTATS.includes(UI.screen)) && !(UI.screen === 'words' && UI.word)) Intro.siBesoin(); });
+  let parti = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { parti = Date.now(); return; } if (parti && Date.now() - parti >= 18e5 && (PISTE[UI.screen] || RESULTATS.includes(UI.screen)) && !(UI.screen === 'words' && (UI.word || UI.dmot)) && !(window.Voc && Voc.occupe())) Intro.siBesoin(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && boite) { note(); Intro.ferme(); } });
 
   /* ---------- Réglages (carte affichée par app.js) ---------- */

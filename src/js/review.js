@@ -42,11 +42,7 @@
     return k;
   }
   function inReview(id) { ens(); return S.deck.indexOf(id) >= 0; }
-  function addToReview(id) {
-    const k = addCards([id]);
-    if (k) toast('Ajouté à ta révision.');
-    return k > 0;
-  }
+  const addToReview = id => Voc.enregistre(id);   /* mot choisi par l'élève : words.js */
 
   /* ---------- Cartes ---------- */
   function qTitle(qid, e) {
@@ -68,7 +64,8 @@
 
   /* ---------- Alimentation du deck ----------
      Au plus NEW_MAX nouvelles cartes par jour, à revoir dès le lendemain. Dans l'ordre : mots ratés aujourd'hui, questions d'examen ratées
-     à la portée de l'élève (une par extrait), règles de grammaire ratées, puis mots vus aujourd'hui. */
+     à la portée de l'élève (une par extrait), règles de grammaire ratées. Un mot réussi n'entre plus tout seul (8.5) : le dossier Vocabulaire ne garde
+     que les mots ratés (r) et ceux que l'élève choisit (u) ; à 620, sept cartes de mots sur huit étaient des mots déjà sus. */
   function room() { ens(); const t = dayStr(), a = S.rev.add; return NEW_MAX - (a && a.d === t ? a.n : 0); }
   function feed(ids) {
     const n = room(); if (n <= 0) return 0;
@@ -95,9 +92,9 @@
   function afterMission(R) {
     const m = S.mission || {}, base = m.base || [];
     const bad = base.filter(x => x.ok === 0 && x.k === 'w').map(x => x.id), gbad = [...new Set(base.filter(x => x.ok === 0 && x.k === 'g').map(x => x.id))];
-    const good = base.filter(x => x.ok === 1 && x.k === 'w').map(x => x.id);
     const q = missed(R);
-    feed([...bad.slice(0, 3), ...q.slice(0, 2), ...gbad.concat(gramOf(R)).slice(0, 1), ...bad.slice(3), ...good, ...q.slice(2)]);
+    feed([...bad.slice(0, 3), ...q.slice(0, 2), ...gbad.concat(gramOf(R)).slice(0, 1), ...bad.slice(3), ...q.slice(2)]);
+    bad.forEach(id => { if (inReview(id)) S.srs[id].r = 1; });
   }
   function sync() { ens(); }
 
@@ -210,7 +207,7 @@
       const ipa = v.ipa_uk ? esc(v.ipa_uk) + (v.ipa_us && v.ipa_us !== v.ipa_uk ? ' · US ' + esc(v.ipa_us) : '') : '';
       body = `<div class="flash rv-card ${rev ? 'is-back' : ''}"><div class="rv-card-top"><span class="eyebrow navy">Mot${v.pos ? ' · ' + esc(v.pos) : ''}</span><span class="row" style="gap:6px">${x3}<span class="rv-side">${rev ? 'VERSO' : 'RECTO'}</span></span></div>
         <div class="word" lang="en">${esc(v.w)}</div>${ipa ? `<div class="rv-ipa">${ipa}</div>` : ''}
-        <button type="button" class="play" data-act="rvAudio" aria-label="Écouter le mot">${ICON.speaker} Écouter</button>
+        <button type="button" class="play" data-act="rvAudio" aria-label="Écouter le mot">${ICON.speaker} Écouter${S.settings.accent === 'mix' ? ` <small class="num">${SES.acc === SES.i + ':uk' ? 'US' : 'UK'}</small>` : ''}</button>
         ${rev ? `<hr class="rule rv-fold">
         <div class="rv-tr"><span class="eyebrow">Traduction</span><div class="rv-fr">${esc(v.fr)}</div></div>
         ${v.ex ? `<div class="rv-exbox"><span class="eyebrow">Exemple</span><div class="rv-exen" lang="en">${esc(v.ex)}</div>${v.exfr ? `<div class="rv-exfr">${esc(v.exfr)}</div>` : ''}</div>` : ''}
@@ -285,64 +282,56 @@
   /* ---------- Écran Review ---------- */
   VIEWS.review = () => {
     ens();
-    const t = dayStr(), f = FNAME[UI.revFilter] ? UI.revFilter : 'v', th = f === 'v' ? (UI.revTheme || '') : '', max = UI.revMax || 60;
-    const all = []; let dueN = 0, sc = 0, sn = 0; const themes = {}; const inDeck = new Set();
+    const t = dayStr(), f = FNAME[UI.revFilter] ? UI.revFilter : 'v';
+    const all = []; let dueN = 0, sc = 0, sn = 0; const inDeck = new Set();
     const push = (o, s) => { o.s = s; o.p = pctOf(s); o.due = s.due <= t; o.weak = isWeak(s); all.push(o); };
     for (const id of S.deck) {
       const o = info(id); if (!o) continue;
       const s = S.srs[id] || newSrs(); inDeck.add(id);
       if (s.due <= t) dueN++; if (s.n) { sc += s.c; sn += s.n; }
-      if (o.kind === 'v' && o.th) themes[o.th] = (themes[o.th] || 0) + 1;
       if (o.kind !== 'q') push(o, s);
     }
     /* Grammaire et conjugaison : toutes les fiches sont visibles, testées ou non */
     for (const g of BANK.grammar) if (!inDeck.has(g.id)) { const o = info(g.id); if (o) { o.fresh = true; push(o, newSrs()); o.due = false; } }
     const gp = sn ? Math.round(100 * sc / sn) : null;
-    /* Une fiche de synthèse (comme la carte du score de l'Ordre de mission) : deux chiffres, une info chacun */
-    const tiles = `<div class="card rv-sum">
-      <div class="rv-sum-c"><span class="eyebrow">Aujourd'hui</span><b class="rv-big num">${dueN}</b><span class="rv-sum-l">carte${dueN > 1 ? 's' : ''} à réviser</span></div>
-      <div class="rv-sum-c"><span class="eyebrow">Réussite</span><b class="rv-big num">${gp == null ? '—' : gp + ' %'}</b><span class="rv-sum-l">${sn ? 'sur ' + sn + ' réponse' + (sn > 1 ? 's' : '') : 'pas encore de réponse'}</span></div></div>`;
+    /* Deux chiffres sur une ligne : les cartes du jour et la réussite */
+    const tiles = `<div class="card rv-sum rv-sum1"><span><b class="num">${dueN}</b> carte${dueN > 1 ? 's' : ''} à réviser</span><span>${gp == null ? 'Pas encore de réponse' : `<b class="num">${gp} %</b> de réussite`}</span></div>`;
     const head = `<header class="e-head"><div class="col" style="gap:4px"><span class="eyebrow">Répétition espacée</span><h1 class="h1">Révision</h1></div>${dueN ? `<span class="stampx r">À réviser</span>` : `<span class="stampx ok r">À jour</span>`}</header>`;
     if (!all.length) {
       return `<div class="col">${head}${tiles}<div class="card"><span class="b">Ta révision est vide.</span><span class="small muted">Aucun contenu de vocabulaire ou de grammaire n'est encore chargé dans l'application. Reviens plus tard.</span></div></div>`;
     }
-    let list = all.filter(o => kindOk(o, f) && !(th && o.th !== th));
+    const list = all.filter(o => kindOk(o, f));
     const rank = o => o.fresh ? 2 : o.due ? 0 : 1;
     if (f === 'v') list.sort((a, b) => (rank(a) - rank(b)) || ((a.p == null ? 101 : a.p) - (b.p == null ? 101 : b.p)));
     else list.sort((a, b) => grank(a.id) - grank(b.id));
-    const shown = f === 'v' ? list.slice(0, max) : list;
     /* Sections en onglets de classeur */
     const chips = `<div class="rv-tabs" role="group" aria-label="Sections">${FILT.map(([k, l]) => `<button type="button" class="rv-tab ${f === k ? 'on' : ''}" aria-pressed="${f === k}" data-act="rvFilter" data-k="${k}">${l}</button>`).join('')}</div>`;
-    const thKeys = Object.keys(themes).sort((a, b) => thName(a).localeCompare(thName(b), 'fr'));
-    const sel = f === 'v' && thKeys.length ? `<select class="field rv-sel" aria-label="Thème" data-onchange="revTheme"><option value="">Tous les thèmes</option>${thKeys.map(k => `<option value="${esc(k)}" ${k === th ? 'selected' : ''}>${esc(thName(k))} (${themes[k]})</option>`).join('')}</select>` : '';
     const sq = p => `<i class="rv-dot" style="background:${colorOf(p)}"></i>`;
     /* Tuile = une fiche cartonnée : le mot, puis un seul état (nouveau / à revoir / réussite) */
-    const grid = shown.map(o => {
+    const tuile = o => {
       const p = o.p, s = o.s, long = o.t.length > 14;
       const st = p == null ? (o.kind === 'g' ? 'à tester' : 'nouveau') : o.due ? sq(p) + 'à revoir' : sq(p) + p + ' %';
       return `<button type="button" class="rv-tile ${o.weak ? 'weak' : ''} ${o.due && p != null ? 'due' : ''} ${long ? 'rv-long' : ''}" data-act="rvOpen" data-id="${esc(o.id)}" aria-label="${esc(o.t)}${p == null ? (o.kind === 'g' ? ', pas encore testée' : ', nouvelle carte') : ', réussite ' + p + ' pour cent' + (o.due ? ', à revoir' : '')}">
-        <span class="w" lang="en">${esc(o.t)}</span>${s.x > 0 ? `<span class="x3 num">×${s.x}</span>` : ''}
+        ${s.u ? `<span class="vo-orig">${ICON.signetp}</span>` : ''}<span class="w" lang="en">${esc(o.t)}</span>${s.x > 0 ? `<span class="x3 num">×${s.x}</span>` : ''}
         <span class="f">${st}</span></button>`;
-    }).join('');
+    };
     let prevCat = '';
-    const rows = f === 'v' ? '' : shown.map((o, i) => {
+    const rows = f === 'v' ? '' : list.map((o, i) => {
       const p = o.p, s = o.s, cat = o.o.cat; const headCat = cat !== prevCat ? `<span class="eyebrow rv-cat">${esc(cat)}</span>` : ''; prevCat = cat;
       const st = p == null ? 'à tester' : p + ' %' + (o.due ? ' · à revoir' : '');
       return `${headCat}<button type="button" class="rv-row ${o.weak ? 'weak' : ''} ${p == null ? 'fresh' : ''}" data-act="rvOpen" data-id="${esc(o.id)}" aria-label="${esc(o.t)}, ${p == null ? 'pas encore testée' : 'réussite ' + p + ' pour cent'}">
         <span class="dot ${p != null && p >= 80 ? 'done' : p == null ? 'todo' : ''} num">${p != null && p >= 80 ? ICON.check : i + 1}</span><span class="rv-t">${esc(o.t)}</span>${s.x > 0 ? `<span class="x3 num">×${s.x}</span>` : ''}
         <span class="rv-s num" style="color:${p == null ? 'var(--muted)' : p >= 80 ? 'var(--green-ink)' : p >= WEAK ? 'var(--amber-ink)' : 'var(--red-ink)'}">${p == null ? '' : sq(p)}${st}</span></button>`;
     }).join('');
-    const rest = list.length - shown.length;
     const hint = f === 'v' ? '' : `<span class="small muted">Fiches dans l'ordre d'apprentissage. Touche une fiche pour lire la règle et t'entraîner.</span>`;
     const legend = `<div class="rv-legend"><span>${sq(80)} 80 % et plus</span><span>${sq(60)} 60 à 79 %</span><span>${sq(0)} moins de 60 %</span><span><b class="x3i">×3</b> revient 3 fois</span></div>`;
     const P0 = buildPool(MAXS, false, f), n0 = P0.ids.length, lab = FNAME[f];
     let btn = '';
     if (n0) btn = `<button class="btn" data-act="rvStart">Session ${lab} · ${n0} carte${n0 > 1 ? 's' : ''}</button>`;
     else { const n1 = buildPool(EXPRESS, true, f).ids.length; if (n1) btn = `<button class="btn line" data-act="rvStart" data-fill="1">${f === 'v' ? 'Rien de dû · réviser en avance' : 'Session ' + lab} · ${n1} carte${n1 > 1 ? 's' : ''}</button>`; }
-    return `<div class="col rv-home">${head}${tiles}<div class="rv-folder">${chips}<div class="rv-sheetw col">${sel}${hint}
-      ${list.length ? (f === 'v' ? `<div class="rv-grid">${grid}</div>` : `<div class="col rv-rows">${rows}</div>`) : `<div class="card"><span class="small muted">${f === 'v' ? 'Tes mots arrivent ici après chaque mission : quatre nouvelles cartes par jour au plus.' : 'Aucune carte dans cette section pour le moment.'}</span></div>`}
-      ${rest > 0 ? `<button type="button" class="btn line sm" data-act="rvMore">Afficher plus (${rest} restantes)</button>` : ''}
-      ${legend}</div></div>
+    const vus = list.some(o => o.p != null);
+    return `<div class="col rv-home ${f === 'v' && window.Voc && Voc.occupe() ? 'vo-cherche' : ''}">${head}${tiles}<div class="rv-folder">${chips}<div class="rv-sheetw col">${f === 'v' ? Voc.dossier(list, tuile) : hint + `<div class="col rv-rows">${rows}</div>`}
+      ${vus ? legend : ''}</div></div>
       ${btn ? `<div class="fab col">${btn}</div>` : ''}</div>`;
   };
 
@@ -353,13 +342,12 @@
     rvMore: () => { UI.revMax = (UI.revMax || 60) + 60; rerender(); },
     rvOpen: el => go('revdetail', { revCard: el.dataset.id }),
     rvBack: () => go('review'),
-    rvAdd: el => { addToReview(el.dataset.id); rerender(); },
     rvStart: el => { const k = FNAME[UI.revFilter] ? UI.revFilter : 'v', fill = !!el.dataset.fill; startSession(fill ? EXPRESS : MAXS, { fill, kind: k }); },
     rvAgain: () => { startSession(MAXS, { kind: SES && SES.kind || '' }); },
     rvDrill: el => { startDrill(el.dataset.id); },
     rvQuit: () => { Voice.stop(); const b = SES && SES.back || 'review'; go(b); },
     rvShow: () => { if (SES) { SES.rev = true; rerender(); } },
-    rvAudio: () => { if (!SES) return; const o = info(SES.ids[SES.i]); if (o && o.kind === 'v') Voice.play([{ text: o.o.w, lang: accentLang() }]); },
+    rvAudio: el => { if (!SES) return; const o = info(SES.ids[SES.i]); if (!o || o.kind !== 'v') return; const lg = S.settings.accent === 'mix' && SES.acc === SES.i + ':uk' ? 'en-US' : accentLang(); Voice.play([{ text: o.o.w, lang: lg, pos: { 'n.': 'n', 'v.': 'v', 'adj.': 'a', 'adv.': 'r' }[o.o.pos], mot: true }]); SES.acc = SES.i + (lg === 'en-US' ? ':us' : ':uk'); if (S.settings.accent === 'mix') { const b = el.querySelector('small'); if (b) b.textContent = lg === 'en-US' ? 'UK' : 'US'; } },
     rvRate: el => {
       if (!SES) return; const id = SES.ids[SES.i], r = Number(el.dataset.r);
       rate(id, r); SES.res[SES.i] = r; SES.i++; Voice.stop(); enter(); rerender(); window.scrollTo(0, 0);
@@ -372,7 +360,6 @@
     rvNext: () => { if (!SES) return; SES.i++; enter(); rerender(); window.scrollTo(0, 0); }
   });
   window.CHANGE = window.CHANGE || {};
-  CHANGE.revTheme = el => { UI.revTheme = el.value; UI.revMax = 60; rerender(); };
 
   /* ---------- Branchements ---------- */
   const prevDone = window.onTodayDone;
