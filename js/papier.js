@@ -1,12 +1,12 @@
 /* ===== Marques du dossier (8.6) : rond de la tasse de café, gouttes d'encre, pouce =====
-   Posées sous le contenu, une ou deux par menu, toujours aux mêmes endroits. Aucun exercice n'en porte : rien ne doit gêner la lecture.
+   Posées sous le contenu, une seule par page au plus (demande du 28/12), toujours au même endroit. Aucun exercice n'en porte : rien ne doit gêner la lecture.
    Sur l'ordre de mission, le rond de la tasse suit le bas de la planchette (css/papier.css, .pa-ordre::after). */
 (function () {
   'use strict';
   /* [marque, x depuis le milieu, y du centre sur un iPhone de 797 points (négatif : depuis le bas de l'écran), rotation, opacité] */
   const M = {
-    today: [['encre2', 178, 118, 0, .9]], review: [['encre', 100, 96, 12, .92]], toeic: [['encre2', 100, 92, 130, .85]], settings: [['encre2', 134, 94, 75, .85]],
-    opening: [['encre2', 60, 128, 40, .9], ['tasse', -150, -97, 200, .75]], travel: [['pouce', 176, 760, 20, .5]]
+    review: [['encre', 100, 96, 12, .92]], toeic: [['encre2', 100, 92, 130, .85]], settings: [['encre2', 134, 94, 75, .85]],
+    opening: [['tasse', -150, -97, 200, .75]], travel: [['pouce', 176, 760, 20, .5]]
   };
   const T = { tasse: [200, 200], encre: [70, 70], encre2: [40, 40], pouce: [30, 40] };
   window.marques = () => {
