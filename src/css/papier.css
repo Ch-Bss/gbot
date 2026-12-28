@@ -22,7 +22,7 @@
 html{background:none}
 body{position:relative;background:var(--paper) var(--i-fond) 50% 0/390px 800px}
 body::before{background:none}
-/* Marques : tasse de café, gouttes d'encre, pouce ; une ou deux par menu, sous le contenu (js/papier.js). Jamais pendant un exercice. */
+/* Marques : tasse de café, gouttes d'encre, pouce ; une seule par page au plus, sous le contenu (js/papier.js). Jamais pendant un exercice. */
 .pa-marques{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .pa-marques i{position:absolute;left:50%;filter:var(--marque)}
 #app{position:relative;z-index:1}
@@ -122,7 +122,6 @@ nav.tabs{background:var(--kraft2) var(--i-rabat) 50% 0/390px 100px repeat-x;bord
 .pa-inter .rv-tab:focus-visible{z-index:1;color:transparent}
 .pa-inter .rv-sheetw{background:none;border:0;padding:12px calc(var(--l)*9/390 + 11px) 18px;min-height:calc(var(--l)*300/390)}
 .pa-inter{--muted:var(--frappe2)}
-.pa-inter .rv-sheetw::after{content:"";position:absolute;right:calc(var(--l)*9/390 + 7px);bottom:9px;width:30px;height:40px;background:url(../papier/empreinte.webp) 0 0/100% 100%;transform:rotate(-24deg);opacity:.5;filter:var(--marque);pointer-events:none}
 .pa-inter .rv-tile:nth-child(2n),.pa-inter .rv-row:nth-child(2n){background-position:0 0,70px 90px}.pa-inter .rv-tile:nth-child(3n){background-position:0 0,140px 30px}
 /* Contenu des dossiers : bande de papier, fiches de bristol, cavaliers rouges */
 .pa-inter .vo-search{background:none}
@@ -147,6 +146,7 @@ nav.tabs{background:var(--kraft2) var(--i-rabat) 50% 0/390px 100px repeat-x;bord
 .rv-home .fab .btn.line{border:0;border-radius:4px;background:var(--jeton);color:var(--frappe);font:400 15px/1.2 var(--f-frappe);letter-spacing:-.04em;min-height:52px;box-shadow:var(--arete),var(--ombre-papier)}
 .rv-home .fab .btn:not(.line){padding-inline:24px;letter-spacing:.02em}
 @media (max-width:374px){.rv-home .fab .btn:not(.line){font-size:16px;padding-inline:20px;letter-spacing:0}.pa-inter .vo-search .field{font-size:16px;letter-spacing:-.07em}.pa-h h2{font-size:27px}}
+#app:has(.rv-home:not(.vo-cherche)>.fab){padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}   /* en bas de page, le bouton reste collé à la barre */
 body:has(.rv-home .fab) nav.tabs{box-shadow:0 -1px 0 rgba(70,50,18,.22),0 -2px 0 rgba(255,246,220,.16)}
 @media (min-width:593px){.rv-home .fab{margin:0;border-radius:8px 8px 0 0}}
 
