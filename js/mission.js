@@ -178,7 +178,7 @@
     for (const id in S.srs || {}) if (id[0] === 'v') { const s = S.srs[id]; if (s.n) { const last = (s.h || []).slice(-1)[0]; if (last > 0) ok.add(id); else ok.delete(id); } }
     return ok.size;
   }
-  window.missionCounts = () => ({ missions: missions(), words: wordsKnown() });
+  window.missionCounts = () => ({ missions: missions(), get words() { return wordsKnown(); } });   /* words : pour les simulations seulement */
 
   /* ---------- Exercices de base ---------- */
   function answerBase(sel) {
@@ -242,25 +242,26 @@
   };
 
   /* ---------- Accueil ---------- */
-  const head = stamp => { const st = streak(); return `<div class="h-th"><div class="h-th-top"><span class="h-date">${hDateTag(dayNum())}</span><button class="close h-gear" data-act="go" data-to="settings" aria-label="Réglages">${ICON.gear}</button></div>
-      <h1 class="h1">ORDRE DE MISSION</h1><div class="h-th-sub">${st > 1 ? `<span class="pill red">SÉRIE ${st} JOURS</span>` : '<span></span>'}${stamp}</div></div>`; };
-  const tile = (n, l) => `<div class="card tight m-tile"><b class="num">${n}</b><span>${l}</span></div>`;
+  const head = stamp => `<div class="h-th"><div class="h-th-top"><span class="h-date">${hDateTag(dayNum())}</span><button class="close h-gear" data-act="go" data-to="settings" aria-label="Réglages">${ICON.gear}</button></div>
+      <h1 class="h1">ORDRE DE MISSION</h1>${stamp ? `<div class="h-th-sub"><span></span>${stamp}</div>` : ''}</div>`;
   VIEWS.today = () => {
     if (!S.placement.done) return `<div class="col h-today">${head('<span class="stampx r h-tstamp">À EXÉCUTER</span>')}${askScore()}</div>`;
     const m = mission(), L = steps(), nx = L.find(s => !s.done), started = L.some(s => s.done || s.at), k = missionCounts();
     const city = window.nextCity ? nextCity() : null;
+    /* L'ordre du jour est un formulaire rempli à la machine : l'étape en cours est entourée au crayon rouge, les étapes faites sont visées */
     const row = (s, i) => { const now = s === nx; const cls = s.done ? 'done' : now ? 'cur' : 'todo';
-      return `<div class="m-row ${cls}"><span class="dot ${s.done ? 'done' : now ? '' : 'todo'}">${s.done ? ICON.check : i + 1}</span><span class="grow"><b>${s.t}</b><small>${esc(s.s)}</small></span><span class="mis-end num">${s.done ? 'FAIT' : s.at ? s.at + '/' + s.of : minOf(s) + ' min'}</span></div>`; };
+      return `<div class="pa-l ${cls}"><span class="pa-n num">${i + 1}</span><span class="pa-e"><b>${s.t}</b><small>${esc(s.s)}</small></span><span class="pa-d num">${s.at && !s.done ? s.at + '/' + s.of : minOf(s) + ' min'}</span><span class="pa-vi">${s.done ? '<span class="sr">fait</span>' : ''}</span></div>`; };
+    const ordre = (sous, tampon, bas) => `<section class="pa-ordre" aria-labelledby="pa-t"><header class="pa-h"><div><h2 id="pa-t">Mission du jour</h2><p>N° ${dayNum()} · ${sous}</p></div>${tampon}</header>
+        <div class="pa-tb"><div class="pa-l pa-th" aria-hidden="true"><span class="pa-n">N°</span><span class="pa-e">ÉTAPE</span><span class="pa-d">DURÉE</span><span class="pa-vi">VISA</span></div>${L.map(row).join('')}</div>${bas}</section>`;
     const card = m.test === 'mock' ? `<div class="card kraft h-done"><p>Examen blanc terminé : il compte comme mission du jour.${(S.mockErr || []).length ? ' Ses erreurs reviendront dans tes missions.' : ''}</p></div><button class="btn" data-act="go" data-to="mock">Voir mes examens</button><button class="btn ghost" data-act="misanyway">Faire quand même une mission</button>`
       : m.test ? `<div class="card kraft h-done"><p>Test de niveau terminé : il compte comme mission du jour.</p></div><button class="btn" data-act="go" data-to="plresult">Voir mon résultat</button>`
-      : m.done ? `<section class="card m-card"><div class="m-top"><b>Mission du jour</b><span>${L.length} étape${L.length > 1 ? 's' : ''} sur ${L.length}</span></div><div class="m-rows">${L.map(row).join('')}</div></section>
-        <div class="grid2 m-after"><button class="btn line sm" data-act="reviewtoday">Revoir la correction</button><button class="btn line sm" data-act="bonusset">10 questions de plus</button></div>`
-      : `<section class="card hot m-card"><div class="m-top"><b>Mission du jour</b><span>environ ${totalMin(L)} min</span></div><div class="m-rows">${L.map(row).join('')}</div>
-        <button class="btn m-go" data-act="misgo">${started ? 'Continuer la mission' : 'Commencer la mission'}</button></section>`;
-    const extra = swTodayCard() + hooks('today');
-    return `<div class="col h-today m-home">${head(m.done ? '<span class="stampx ok r h-tstamp">MISSION ACCOMPLIE</span>' : '<span class="stampx r h-tstamp">À EXÉCUTER</span>')}
+      : m.done ? ordre(`${L.length} étape${L.length > 1 ? 's' : ''} sur ${L.length}`, '', `<div class="pa-visa"><span class="stampx ok pa-fini">MISSION ACCOMPLIE</span><span class="pa-sign" aria-hidden="true"></span><small>Col. M. Tailor</small></div>`) + `<div class="grid2 m-after"><button class="btn line sm" data-act="reviewtoday">Revoir la correction</button><button class="btn line sm" data-act="bonusset">10 questions de plus</button></div>`
+      : ordre(`environ ${totalMin(L)} min`, '<span class="stampx r">À EXÉCUTER</span>', `<button class="btn m-go" data-act="misgo">${started ? 'Continuer la mission' : 'Commencer la mission'}</button>`);
+    const extra = swTodayCard() + hooks('today'), st = streak(), n = k.missions;
+    const batons = Array.from({ length: Math.min(12, Math.ceil(n / 5)) }, (_, i) => `<i class="b${Math.min(5, n - 5 * i)}"></i>`).join('');
+    return `<div class="col h-today m-home">${head('')}
       ${card}
-      ${k.missions + k.words ? `<div class="grid2">${tile(k.missions, k.missions > 1 ? 'missions faites' : 'mission faite')}${tile(k.words, k.words > 1 ? 'mots acquis' : 'mot acquis')}</div>` : ''}
+      ${n ? `<div class="pa-compte"><div><span>Missions faites : ${n}</span>${st > 1 ? `<span>Série : ${st} jours</span>` : ''}</div><div class="pa-bat" aria-hidden="true">${batons}</div></div>` : ''}
       ${city ? `<span class="h-city">${ICON.flag}${m.done ? 'Demain, nouvelle étape' : 'Au bout de la mission'} : ${esc(city.name)}</span>` : ''}
       ${extra.trim() ? `<div class="h-extra">${extra}</div>` : ''}</div>`;
   };
@@ -282,7 +283,7 @@
       <div class="h-file"><span>DOSSIER D'ENTRAÎNEMENT</span><span class="num">JOUR ${dayNum()}</span></div>
       <div class="h-title"><span class="stampx r h-stamp-p" aria-hidden="true">PERSONNEL</span><span class="h-op">OPÉRATION</span><h1>SAVING<br>PRIVATE<br>GBOT</h1>
         <p>Ta mission : gagner des points au TOEIC, <strong>20 minutes par jour</strong>, sans te perdre.</p></div>
-      ${nw ? askScore() : plaque([['MISSIONS', k.missions], ['MOTS ACQUIS', k.words], meas && ['NIVEAU ESTIMÉ', estRange()], dl != null && dl >= 0 && ['EXAMEN', dl ? 'J−' + dl : 'AUJ.']])}
+      ${nw ? askScore() : plaque([['MISSIONS', k.missions], meas && ['NIVEAU ESTIMÉ', estRange()], dl != null && dl >= 0 && ['EXAMEN', dl ? 'J−' + dl : 'AUJ.']])}
       <div class="h-ctas">${nw ? `<button type="button" class="h-link" data-act="go" data-to="settings">J'ai un code de reprise</button>` : `<button class="btn" data-act="enter">${S.mission && S.mission.date === dayStr() && S.mission.done ? "Ouvrir l'ordre de mission" : 'Mission du jour'}</button>`}
         <p class="m-legal">${LEGAL}<br>Version ${APP_VERSION}</p></div></div>`;
   };

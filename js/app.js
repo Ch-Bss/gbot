@@ -21,6 +21,8 @@ function applyTheme() {
   const t = (S.settings && S.settings.theme) || 'auto'; const r = document.documentElement;
   if (t === 'auto') { if (r.hasAttribute('data-theme')) r.removeAttribute('data-theme'); }
   else if (r.dataset.theme !== t) r.dataset.theme = t;
+  /* Barre d'état du téléphone : la couleur du carton, même quand le mode est imposé ici (l'introduction pose la sienne) */
+  if (!(window.Intro && Intro.ouverte)) document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { const c = (t === 'auto' ? i : t === 'dark') ? '#1B1912' : '#DFCDA6'; if (m.content !== c) m.content = c; });
 }
 /* Typographie française : jamais « : » ou « ? » seul en début de ligne sur un petit écran */
 function nbspIn(root) {
@@ -42,6 +44,7 @@ function render() {
   UI.anim = false;
   if (window.Carte && UI.screen !== 'travel') Carte.range(UI.screen !== 'city');
   if (AFTER[UI.screen]) { try { AFTER[UI.screen](); } catch (e) { console.error(e); } }
+  if (window.marques) marques();
   if (window.ambiance) ambiance();
 }
 setInterval(() => { const c = $('#clock'); if (c && RUN && !RUN.done) c.textContent = RUN.clock ? RUN.clock() : fmtClock(Date.now() - RUN.t0) + ' · indicatif'; const c2 = $('#swclock'); if (c2 && window.SW && SW.t0 && !SW.full) c2.textContent = fmtClock(Date.now() - SW.t0) + ' · indicatif'; }, 1000);
@@ -100,6 +103,7 @@ VIEWS.settings = () => {
       <p>Villes : photos de Wikimedia Commons, recadrées et vieillies ; l'auteur et la licence sont sous chaque photo.</p>
       <p>Carte : Natural Earth, côtes GSHHG. Musiques originales, avec les instruments de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).</p>
       <p>Exercices : photos de Pexels. Voix de synthèse : Kokoro.</p>
+      <p>Caractères de machine à écrire : d'après <a href="https://github.com/ctrlcctrlv/TT2020" target="_blank" rel="noopener">TT2020</a>, de Fredrick R. Brennan, licence SIL OFL 1.1. Papiers, intercalaires et planchette : calculés en 3D pour l'application.</p>
       <p>Dictionnaire : d'après le <a href="https://fr.wiktionary.org/" target="_blank" rel="noopener">Wiktionnaire</a> et <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> (leurs contributeurs), extraits par kaikki.org, Langle et Vuizur, puis triés, abrégés et corrigés. Ces données restent sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Une partie des traductions a été rédigée ou classée par une IA. Phonétique du dictionnaire : misaki.</p></div></details>
     <span class="h-foot">Version ${APP_VERSION}. Contenu original, au format de l'examen.<br>TOEIC® est une marque déposée d'ETS. Cette application n'est ni approuvée ni soutenue par ETS.</span>
   </div>`;

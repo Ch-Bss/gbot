@@ -11,7 +11,8 @@
   const libre = () => window.Intro ? Intro.finie() : Promise.resolve();
   /* iPhone, écran d'installation affiché : rien à copier ici, l'application installée aura son propre stockage */
   const ios = () => /iPhone|iPad|iPod/.test(navigator.userAgent || '') || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
-  const utile = () => new Promise(ok => { const v = () => ios() && !installed() && document.querySelector('.m-inst') ? setTimeout(v, 300) : ok(); v(); });
+  /* Ailleurs, quatre secondes d'avance : celui qui continue tout de suite sans installer a l'introduction devant lui, et le réseau est à elle */
+  const utile = () => new Promise(ok => { const t0 = Date.now(), v = () => !installed() && document.querySelector('.m-inst') && (ios() || Date.now() - t0 < 4000) ? setTimeout(v, 300) : ok(); v(); });
   window.gbotFill = force => { if (!force && (mobile() || !(installed() || (typeof S !== 'undefined' && S.install && S.install.no)))) return; libre().then(() => sw.ready).then(r => r.active && r.active.postMessage('media')); };
   const label = () => { const p = window.GBOT_MEDIA;
     return !p ? `Les sons et les photos se chargent au fur et à mesure. Pour travailler sans réseau, télécharge tout d'avance.<button type="button" class="btn line sm" data-act="fillmedia" style="margin-top:10px">Tout télécharger · ${mb} Mo</button>`
