@@ -1,6 +1,4 @@
 /* ===== Dossier Vocabulaire (Révision) : recherche, mots recherchés, mes mots, fiches du dictionnaire ===== */
-.rv-sum1{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;font-size:15px;color:var(--muted)}
-.rv-sum1 b{font-size:19px;color:var(--ink)}
 .vo-search{top:var(--haut,0px);z-index:6;background:var(--kraft3);padding:8px 0;margin:-8px 0}
 .vo-search .field{padding-right:54px;-webkit-appearance:none;appearance:none}
 .vo-search .field::-webkit-search-cancel-button{-webkit-appearance:none;display:none}

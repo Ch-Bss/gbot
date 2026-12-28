@@ -1,0 +1,161 @@
+/* ===== Le dossier sur le bureau (8.6) : carton, papier, encre =====
+   Toutes les matières sont calculées (fabrique/papier) : la lumière vient de la même fenêtre que pour la plaque d'identité, en haut à gauche.
+   Chaque image a sa version de nuit ; les noms --i-… évitent d'écrire deux fois les règles. Si une image manque, tout reste lisible. */
+@font-face{font-family:'GBOT Frappe';src:url(../papier/frappe.woff2) format('woff2');font-display:swap}
+:root{
+  --f-frappe:'GBOT Frappe','Courier Prime','Courier New',monospace;--f-impr:'League Gothic',var(--f-sans);
+  --frappe:#29241D;--frappe2:#4B4335;--trait:rgba(48,39,24,.62);--fiche:#F7F0DF;--fiche2:rgba(247,240,223,.62);--fiche3:#E9D6A6;--jeton:#EFE4C8;--tole:#F1E8D2;--crayon:none;--marque:none;--fusion:multiply;
+  --ombre-papier:0 .5px 1px rgba(50,34,10,.45),0 2px 4px rgba(50,34,10,.20),1px 5px 11px rgba(50,34,10,.16);--arete:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(90,66,24,.28);--rabat:0 -.5px 0 rgba(255,248,226,.75),0 -1.5px 1px rgba(60,42,14,.42),0 -4px 9px rgba(60,42,14,.26);
+  --i-fond:url(../papier/fond.webp);--i-rabat:url(../papier/rabat.webp);--i-planche:url(../papier/planchette.webp);--i-bouton:url(../papier/bouton.webp);--i-etiq:url(../papier/etiquette.webp);--i-pastille:url(../papier/pastille.webp);--i-bristol:url(../papier/bristol.webp);
+  --i-hv:url(../papier/haut-v.webp);--i-cv:url(../papier/corps-v.webp);--i-bv:url(../papier/bas-v.webp);--i-hg:url(../papier/haut-g.webp);--i-cg:url(../papier/corps-g.webp);--i-bg:url(../papier/bas-g.webp);--i-hc:url(../papier/haut-c.webp);--i-cc:url(../papier/corps-c.webp);--i-bc:url(../papier/bas-c.webp)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--frappe:#EBE2CB;--frappe2:#C6BBA0;--trait:rgba(214,200,166,.42);--fiche:#302B20;--fiche2:rgba(48,43,32,.55);--fiche3:#3A3222;--jeton:#37311F;--tole:#F1E8D2;--crayon:brightness(1.75) saturate(.85);--marque:saturate(.45) brightness(.8) opacity(.75);--fusion:screen;
+--ombre-papier:0 .5px 1px rgba(0,0,0,.7),0 2px 5px rgba(0,0,0,.45),1px 5px 12px rgba(0,0,0,.35);--arete:inset 0 1px 0 rgba(255,240,205,.14),inset 0 -1px 0 rgba(0,0,0,.4);--rabat:0 -.5px 0 rgba(255,240,205,.13),0 -1.5px 1px rgba(0,0,0,.6),0 -4px 9px rgba(0,0,0,.4);
+--i-fond:url(../papier/fond-nuit.webp);--i-rabat:url(../papier/rabat-nuit.webp);--i-planche:url(../papier/planchette-nuit.webp);--i-bouton:url(../papier/bouton-nuit.webp);--i-etiq:url(../papier/etiquette-nuit.webp);--i-pastille:url(../papier/pastille-nuit.webp);--i-bristol:url(../papier/bristol-nuit.webp);
+--i-hv:url(../papier/haut-v-nuit.webp);--i-cv:url(../papier/corps-v-nuit.webp);--i-bv:url(../papier/bas-v-nuit.webp);--i-hg:url(../papier/haut-g-nuit.webp);--i-cg:url(../papier/corps-g-nuit.webp);--i-bg:url(../papier/bas-g-nuit.webp);--i-hc:url(../papier/haut-c-nuit.webp);--i-cc:url(../papier/corps-c-nuit.webp);--i-bc:url(../papier/bas-c-nuit.webp)}}
+:root[data-theme="dark"]{
+--frappe:#EBE2CB;--frappe2:#C6BBA0;--trait:rgba(214,200,166,.42);--fiche:#302B20;--fiche2:rgba(48,43,32,.55);--fiche3:#3A3222;--jeton:#37311F;--tole:#F1E8D2;--crayon:brightness(1.75) saturate(.85);--marque:saturate(.45) brightness(.8) opacity(.75);--fusion:screen;
+--ombre-papier:0 .5px 1px rgba(0,0,0,.7),0 2px 5px rgba(0,0,0,.45),1px 5px 12px rgba(0,0,0,.35);--arete:inset 0 1px 0 rgba(255,240,205,.14),inset 0 -1px 0 rgba(0,0,0,.4);--rabat:0 -.5px 0 rgba(255,240,205,.13),0 -1.5px 1px rgba(0,0,0,.6),0 -4px 9px rgba(0,0,0,.4);
+--i-fond:url(../papier/fond-nuit.webp);--i-rabat:url(../papier/rabat-nuit.webp);--i-planche:url(../papier/planchette-nuit.webp);--i-bouton:url(../papier/bouton-nuit.webp);--i-etiq:url(../papier/etiquette-nuit.webp);--i-pastille:url(../papier/pastille-nuit.webp);--i-bristol:url(../papier/bristol-nuit.webp);
+--i-hv:url(../papier/haut-v-nuit.webp);--i-cv:url(../papier/corps-v-nuit.webp);--i-bv:url(../papier/bas-v-nuit.webp);--i-hg:url(../papier/haut-g-nuit.webp);--i-cg:url(../papier/corps-g-nuit.webp);--i-bg:url(../papier/bas-g-nuit.webp);--i-hc:url(../papier/haut-c-nuit.webp);--i-cc:url(../papier/corps-c-nuit.webp);--i-bc:url(../papier/bas-c-nuit.webp)}
+/* Le carton du dossier, sous tous les écrans (sans fond sur html, celui de body couvre toute la fenêtre, même quand la page est courte) */
+html{background:none}
+body{position:relative;background:var(--paper) var(--i-fond) 50% 0/390px 800px}
+body::before{background:none}
+/* Marques : tasse de café, gouttes d'encre, pouce ; une ou deux par menu, sous le contenu (js/papier.js). Jamais pendant un exercice. */
+.pa-marques{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.pa-marques i{position:absolute;left:50%;filter:var(--marque)}
+#app{position:relative;z-index:1}
+.pa-tasse{width:200px;height:200px;background:url(../papier/tasse.webp) 0 0/100% 100%}
+.pa-encre{width:70px;height:70px;background:url(../papier/encre.webp) 0 0/100% 100%}
+.pa-encre2{width:40px;height:40px;background:url(../papier/encre2.webp) 0 0/100% 100%}
+.pa-pouce{width:30px;height:40px;background:url(../papier/empreinte.webp) 0 0/100% 100%}
+/* Titres peints au pochoir, tampons encrés à la main */
+.h-th .h1,.e-head .h1{padding:.22em 0 .05em;margin:-.22em 0 -.05em}
+.stampx{border-width:3px;border-radius:5px;mix-blend-mode:var(--fusion)}
+/* (sans son image, un masque effacerait le texte : papier.js pose .pa-usure quand elles sont là) */
+.pa-usure .h-th .h1,.pa-usure .e-head .h1{-webkit-mask:url(../papier/pochoir.webp) 0 0/220px;mask:url(../papier/pochoir.webp) 0 0/220px}
+.pa-usure .stampx{-webkit-mask:url(../papier/tampon.webp) 20px 40px/220px;mask:url(../papier/tampon.webp) 20px 40px/220px}
+/* Tampons à cheval sur le bord d'une fiche : ils gardent leur bout de papier, sans usure, pour rester lisibles */
+.e-flag>.stampx,.r-sstamp,.r-verd{mix-blend-mode:normal}.pa-usure .e-flag>.stampx,.pa-usure .r-sstamp,.pa-usure .r-verd{-webkit-mask:none;mask:none}
+.h-date,.e-head .eyebrow{font-family:var(--f-frappe);font-weight:400;letter-spacing:.02em}
+/* Petits boutons ronds : étiquettes cerclées d'acier */
+.h-gear,.son-btn{border:0!important;background:var(--i-pastille) center/52px 52px no-repeat!important;box-shadow:none}
+/* La barre du bas est le rabat du dossier : les feuilles glissent dessous */
+nav.tabs{background:var(--kraft2) var(--i-rabat) 50% 0/390px 100px repeat-x;border-top:0;box-shadow:var(--rabat)}
+/* Bouton : tôle peinte en kaki, vissée */
+.btn:not(.ghost):not(.line):not(.red):not(.sm){position:relative;isolation:isolate;background:linear-gradient(#4B5320,#4B5320) center/calc(100% - 10px) calc(100% - 10px) no-repeat;box-shadow:none;color:var(--tole);min-height:54px;padding:13px 30px;text-shadow:0 1px 1px rgba(20,22,6,.55)}
+.btn:not(.ghost):not(.line):not(.red):not(.sm)::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-18px -16px;border:solid transparent;border-width:26px 39px;border-image:var(--i-bouton) 78 117 fill stretch}
+.btn:not(.ghost):not(.line):not(.red):not(.sm):active:not(:disabled){transform:translateY(1px);box-shadow:none;filter:brightness(.9)}
+
+/* Sous le bouton qui suit le défilement : le même carton, fondu vers le haut, d'un bord à l'autre */
+.fab{background:none}
+.fab::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 -16px;background:var(--paper) var(--i-fond) 50% 0/390px 800px;-webkit-mask:linear-gradient(to top,#000 75%,transparent);mask:linear-gradient(to top,#000 75%,transparent)}
+#app:not(.full) .fab::before{bottom:-12px}
+.rv-home .fab::before{content:none}
+/* Pendant une série, la bande du bas (son, bouton) est faite du même carton que la barre des onglets, jusqu'au bord de l'écran */
+.r-run .r-dock::before{inset:0 -16px -60px;background:var(--kraft2) var(--i-rabat) 50% 0/390px 100px;-webkit-mask:none;mask:none}
+@media (min-width:593px){.r-run .r-dock::before{content:none}}
+
+/* ---------- Ordre de mission ---------- */
+@media (max-width:592px){.m-home{margin-inline:-16px;padding-inline:16px;overflow-x:clip}}
+.pa-ordre{position:relative;margin:46px 3px 12px;padding:26px 20px 17px;display:flex;flex-direction:column;color:var(--frappe);isolation:isolate}
+.pa-ordre::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-62px -19px -26px;border:solid transparent;border-width:150px 60px 90px;border-image:var(--i-planche) 450 180 270 fill stretch}
+/* La tasse de café a laissé son rond sur le dossier, vers le bas, contre la planchette */
+.pa-ordre::after{content:"";position:absolute;z-index:-2;pointer-events:none;left:50%;bottom:-176px;width:200px;height:200px;margin-left:4px;background:url(../papier/tasse.webp) 0 0/100% 100%;transform:rotate(128deg);opacity:.95;filter:var(--marque)}
+#app:has(.pa-ordre){overflow:clip}
+.m-home>.pa-ordre~*{position:relative}
+.pa-h{position:relative;padding:3px 0 8px}
+.pa-h h2{margin:0;white-space:nowrap;font:400 31px/1 var(--f-impr);letter-spacing:.035em;text-transform:uppercase}
+.pa-h p{margin:5px 0 0;font:400 14px/1.2 var(--f-frappe)}
+.pa-h .stampx{position:absolute;top:7px;right:-7px;font-size:14px;letter-spacing:.07em;padding:5px 8px 4px;transform:rotate(8deg)}
+.pa-tb{border-top:2.5px solid var(--trait);border-bottom:1px solid var(--trait)}
+.pa-l{display:grid;grid-template-columns:30px minmax(0,1fr) 64px 46px;align-items:center;min-height:50px;border-top:1px solid var(--trait)}
+.pa-l>*{padding:5px 0}
+.pa-l.pa-th{min-height:0;margin-top:2px;font:400 12px/1 var(--f-impr);letter-spacing:.09em}
+.pa-l.pa-th>*{padding:4px 0 3px}
+.pa-l>*+*{border-left:1px solid var(--trait);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.pa-n{position:relative;font:400 16px/1 var(--f-frappe)}
+.pa-e{min-width:0;padding-left:9px!important;padding-right:4px!important}
+.pa-e b{font:400 17px/1.15 var(--f-frappe);text-transform:uppercase;letter-spacing:-.01em}
+.pa-e small{margin-top:3px;font:400 13.5px/1.25 var(--f-frappe);letter-spacing:-.035em}
+.pa-d,.pa-vi{align-items:center;font:400 14px/1.1 var(--f-frappe);letter-spacing:-.03em}
+.pa-th>*{font:inherit!important;letter-spacing:inherit!important}
+.pa-l.todo{color:var(--frappe2)}
+.pa-l.cur .pa-n::after{content:"";position:absolute;left:-15px;top:50%;width:40px;height:38px;margin-top:-20px;background:url(../papier/cercle.webp) center/100% 100%;filter:var(--crayon)}
+.pa-l.done .pa-vi::before{content:"";width:34px;height:30px;margin:-4px 0 -4px 3px;background:url(../papier/coche1.webp) center/100% 100%;filter:var(--crayon)}
+.pa-l.done:nth-child(3) .pa-vi::before{background-image:url(../papier/coche2.webp)}.pa-l.done:nth-child(4) .pa-vi::before{background-image:url(../papier/coche3.webp)}
+.pa-ordre .btn{margin-top:14px}
+/* Visa du colonel, une fois la mission faite */
+.pa-visa{position:relative;height:74px;margin-top:6px}
+.pa-visa .stampx{position:absolute;left:0;top:19px;font-size:15.5px;letter-spacing:.08em;padding:5px 9px 4px;transform:rotate(-5deg)}
+.pa-sign{position:absolute;right:0;top:8px;width:106px;height:45px;background:url(../papier/signature.webp) center/contain no-repeat;filter:var(--crayon)}
+.pa-visa small{position:absolute;right:8px;bottom:4px;font:400 12.5px/1 var(--f-frappe);letter-spacing:-.03em}
+/* Boutons secondaires et petits papiers : carton fort */
+.m-home .btn.sm,.m-home .btn.line{border:0;border-radius:4px;background:var(--jeton);color:var(--frappe);font:400 14.5px/1.2 var(--f-frappe);letter-spacing:-.05em;padding:12px 6px;box-shadow:var(--arete),var(--ombre-papier)}
+.m-home .h-extra .card,.m-home .h-extra .mis{border:0;border-radius:2.5px;background:var(--card) var(--i-bristol) 0 0/220px;box-shadow:var(--ombre-papier)}
+/* Missions faites : bâtons au crayon, comme on compte les jours */
+.pa-compte{display:flex;flex-direction:column;gap:6px;padding:6px 2px 0}
+.pa-compte>div:first-child{display:flex;justify-content:space-between;gap:10px;font:400 15px/1.3 var(--f-frappe);letter-spacing:-.02em}
+.pa-bat{display:flex;flex-wrap:wrap;gap:4px 9px;filter:var(--crayon)}
+.pa-bat i{position:relative;display:block;width:36px;height:27px;background:url(../papier/baton.webp) 0 0/36px 27px no-repeat}
+.pa-bat i.b1{clip-path:inset(0 26px 0 0)}.pa-bat i.b2{clip-path:inset(0 19px 0 0)}.pa-bat i.b3{clip-path:inset(0 12px 0 0)}
+.pa-bat i.b5::after{content:"";position:absolute;inset:0;background:url(../papier/barre.webp) 0 0/36px 27px}
+.h-city{font:400 14.5px/1.4 var(--f-frappe);letter-spacing:-.03em;color:var(--ink)}
+
+/* ---------- Révision : trois intercalaires de carton ---------- */
+@media (max-width:592px){.rv-home{margin-inline:-16px;padding-inline:16px;overflow-x:clip}}
+.pa-etiq{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 18px;font:400 14.5px/1.35 var(--f-frappe);letter-spacing:-.03em;color:var(--frappe)}
+.pa-etiq::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-8px;border:solid transparent;border-width:24px;border-image:var(--i-etiq) 72 fill stretch}
+.pa-etiq b{font-weight:400;font-size:18px}
+.pa-inter{--l:min(100vw,560px);position:relative;isolation:isolate;width:var(--l);margin:0 0 14px calc(50% - var(--l)/2)}
+.pa-haut,.pa-corps,.pa-bas{position:absolute;z-index:-1;left:0;right:0;pointer-events:none}
+.pa-haut{top:0;height:calc(var(--l)*210/390);background:0 0/100% 100% no-repeat}
+.pa-corps{top:calc(var(--l)*210/390);bottom:calc(var(--l)*20/390);background:0 0/100% auto repeat-y}
+.pa-bas{bottom:calc(var(--l)*-46/390);height:calc(var(--l)*66/390);background:0 0/100% 100% no-repeat}
+.pa-v .pa-haut{background-image:var(--i-hv)}.pa-v .pa-corps{background-image:var(--i-cv)}.pa-v .pa-bas{background-image:var(--i-bv)}
+.pa-g .pa-haut{background-image:var(--i-hg)}.pa-g .pa-corps{background-image:var(--i-cg)}.pa-g .pa-bas{background-image:var(--i-bg)}
+.pa-c .pa-haut{background-image:var(--i-hc)}.pa-c .pa-corps{background-image:var(--i-cc)}.pa-c .pa-bas{background-image:var(--i-bc)}
+.pa-inter{align-items:stretch}
+.pa-inter .rv-tabs{position:static;z-index:auto;pointer-events:none;height:calc(var(--l)*50/390);margin:0;padding:0 calc(var(--l)*9/390);gap:0}
+.pa-inter .rv-tab,.pa-inter .rv-tab.on{position:relative;z-index:-2;pointer-events:auto;min-height:0;height:100%;border:0;background:none;color:var(--frappe);border-radius:9px 9px 0 0;font:400 12.5px/1 var(--f-frappe);letter-spacing:0;text-transform:uppercase}
+.pa-inter .rv-tab:focus-visible{z-index:1;color:transparent}
+.pa-inter .rv-sheetw{background:none;border:0;padding:12px calc(var(--l)*9/390 + 11px) 18px;min-height:calc(var(--l)*300/390)}
+.pa-inter{--muted:var(--frappe2)}
+.pa-inter .rv-sheetw::after{content:"";position:absolute;right:calc(var(--l)*9/390 + 7px);bottom:9px;width:30px;height:40px;background:url(../papier/empreinte.webp) 0 0/100% 100%;transform:rotate(-24deg);opacity:.5;filter:var(--marque);pointer-events:none}
+.pa-inter .rv-tile:nth-child(2n),.pa-inter .rv-row:nth-child(2n){background-position:0 0,70px 90px}.pa-inter .rv-tile:nth-child(3n){background-position:0 0,140px 30px}
+/* Contenu des dossiers : bande de papier, fiches de bristol, cavaliers rouges */
+.pa-inter .vo-search{background:none}
+.pa-inter .vo-search .field{border:1px solid var(--trait);border-radius:3px;background:var(--fiche) var(--i-bristol) 0 0/220px;box-shadow:var(--ombre-papier);font-family:var(--f-frappe);font-size:16px;letter-spacing:-.03em}
+.pa-inter .vo-h b,.pa-inter .rv-cat{font-family:var(--f-frappe);font-weight:400;font-size:14.5px;letter-spacing:.02em;color:var(--frappe)}
+.pa-inter .rv-tile{border:0;border-radius:2.5px;background:linear-gradient(transparent 27px,rgba(196,74,58,.62) 27px 28px,transparent 28px),var(--fiche) var(--i-bristol) 0 0/220px;box-shadow:var(--ombre-papier)}
+.pa-inter .rv-tile .w{border-bottom:0;padding:30px 5px 6px;font:400 15.5px/1.15 var(--f-frappe);letter-spacing:-.045em}
+.pa-inter .rv-tile .f{font-family:var(--f-frappe);font-weight:400;font-size:13px;letter-spacing:-.04em;border-top:1px solid rgba(96,136,168,.45);min-height:27px}
+.pa-inter .rv-tile.weak{border:0;box-shadow:var(--ombre-papier)}
+.pa-inter .rv-tile.weak::before{content:"";position:absolute;right:10px;top:-5px;width:17px;height:15px;border-radius:2px 2px 0 0;background:linear-gradient(100deg,#C04A3C,#A5342A 60%,#8E2A22);box-shadow:0 1px 1.5px rgba(50,20,10,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.pa-inter .rv-tile .x3{top:7px;left:8px;right:auto;font-family:var(--f-frappe);font-weight:400;font-size:13px}
+.pa-inter .rv-row{border:0;border-radius:2.5px;background:var(--fiche) var(--i-bristol) 0 0/220px;box-shadow:var(--ombre-papier)}
+.pa-inter .rv-row.fresh{background:var(--fiche2)}
+.pa-inter .rv-row .dot{border:0;background:none;color:var(--frappe);font:400 15px/1 var(--f-frappe)}
+.pa-inter .rv-row .dot.done{background:url(../papier/coche2.webp) center/34px 30px no-repeat;filter:var(--crayon)}.pa-inter .rv-row .dot.done svg{display:none}
+.pa-inter .rv-row .rv-t{font:400 15px/1.25 var(--f-frappe);letter-spacing:-.045em}
+.pa-inter .rv-row .rv-s{font-family:var(--f-frappe);font-weight:400;letter-spacing:-.04em}
+.pa-inter .vo-lien{border:0;border-radius:2.5px;background:var(--fiche3);box-shadow:var(--ombre-papier);font:400 14.5px/1.3 var(--f-frappe);letter-spacing:-.04em}
+.pa-inter .rv-legend{font-family:var(--f-frappe);letter-spacing:-.04em;color:var(--frappe)}
+/* Le bouton de séance est vissé sur le rabat, avec la barre du bas */
+.rv-home .fab{margin:0 -16px;padding:13px 16px 9px;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:var(--kraft2) var(--i-rabat) 50% 0/390px 100px repeat-x;box-shadow:var(--rabat);z-index:21}
+.rv-home .fab .btn.line{border:0;border-radius:4px;background:var(--jeton);color:var(--frappe);font:400 15px/1.2 var(--f-frappe);letter-spacing:-.04em;min-height:52px;box-shadow:var(--arete),var(--ombre-papier)}
+.rv-home .fab .btn:not(.line){padding-inline:24px;letter-spacing:.02em}
+@media (max-width:374px){.rv-home .fab .btn:not(.line){font-size:16px;padding-inline:20px;letter-spacing:0}.pa-inter .vo-search .field{font-size:16px;letter-spacing:-.07em}.pa-h h2{font-size:27px}}
+body:has(.rv-home .fab) nav.tabs{box-shadow:0 -1px 0 rgba(70,50,18,.22),0 -2px 0 rgba(255,246,220,.16)}
+@media (min-width:593px){.rv-home .fab{margin:0;border-radius:8px 8px 0 0}}
+
+/* Ordinateur : la planchette garde sa taille, pour que la pince ne soit pas étirée */
+@media (min-width:593px){.pa-ordre{width:100%;max-width:430px;align-self:center}}
+/* Petits téléphones : le bouton de la mission reste visible sans défiler */
+@media (max-width:389px){.pa-l{grid-template-columns:28px minmax(0,1fr) 57px 42px}.pa-e{padding-left:8px!important;padding-right:2px!important}.pa-e small{font-size:13px;letter-spacing:-.05em}.pa-l.done .pa-vi::before{width:32px}}
+@media (max-width:340px){.h-th .h1{font-size:28px}.pa-h h2{font-size:25px}.pa-h .stampx{font-size:11.5px;padding:4px 6px 3px}.e-head .stampx{font-size:11px;letter-spacing:.03em;padding:3px 5px}.pa-ordre .btn{font-size:16.5px;letter-spacing:0;padding-inline:20px}}
+@media (max-height:725px) and (max-width:592px){.pa-ordre{margin-top:42px;padding:23px 20px 14px}.pa-h{padding-bottom:6px}.pa-l{min-height:45px}.pa-l>*{padding:4px 0}.pa-ordre .btn{margin-top:11px}}
+@media (max-height:665px) and (max-width:592px){.pa-ordre{margin-top:36px;padding-top:21px}.pa-l.pa-th{display:none}.pa-l{min-height:42px}.pa-l>*{padding:2px 0}.pa-e small{margin-top:1px;line-height:1.2}}
+@media (max-height:620px) and (max-width:592px){.pa-ordre{margin-top:34px}.pa-e small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-height:560px) and (max-width:592px){.pa-e small{display:none}.pa-l{min-height:36px}}

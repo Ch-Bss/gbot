@@ -4,15 +4,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Hammersmith+One&family=League+Gothic&family=Manufacturing+Consent&family=Old+Standard+TT:ital@0;1&display=swap">
 <style>
 /* Charte V4 « dossier de campagne 1944 » (maquette validée le 17/11) : papier kraft, kaki, rouge tampon.
+   Depuis la 8.6, le papier, les intercalaires et la planchette sont des matières calculées : css/papier.css.
    Les noms historiques sont gardés : --navy = couleur principale (kaki), --red = rouge tampon. */
 :root{
-  --paper:#E9DFC7; --card:#F4EEDD; --ink:#1F1D17; --muted:#5A5345; --line:#B3A88E; --line2:#D3C7A8;
+  --paper:#DFCDA6; --card:#F3EAD6; --ink:#1F1D17; --muted:#544B39; --line:#A99A78; --line2:#CDBD98;
   --navy:#4B5320; --navy-soft:#DDDDBF; --navy-tint:#EEEBD4; --on-navy:#FFFFFF; --btn-edge:#2E3313;
-  --red:#A8322D; --red-ink:#7E211D; --red-soft:#F1D9CF;
+  --red:#9E2C27; --red-ink:#7E211D; --red-soft:#F1D9CF;
   --green:#2F6B3A; --green-ink:#1F4A27; --green-soft:#DCE6C8;
   --amber:#85590C; --amber-ink:#6A4708; --amber-soft:#F0DFB5;
   --tag1:#D6D3CA; --tag2:#B9B5AA; --tag-edge:#8E8A80; --tag-ink:#3A372F;
-  --kraft2:#DCCFAE; --kraft3:#E1D6BB; --edge:#8A7F66; --hl:#F2D9A0; --hl-ink:#1F1D17;
+  --kraft2:#D2BF93; --kraft3:#D9C69C; --edge:#7F7255; --hl:#F2D9A0; --hl-ink:#1F1D17;
   --shadow:0 3px 0 rgba(31,29,23,.22);
   --f-display:'Stardos Stencil','Source Sans 3',system-ui,sans-serif;
   --f-mono:'Courier Prime','Courier New',ui-monospace,monospace;
@@ -20,23 +21,23 @@
   --f-sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#16150F; --card:#221F17; --ink:#EDE5CF; --muted:#B4A98F; --line:#4A4434; --line2:#332F24;
+  --paper:#1B1912; --card:#2F2A20; --ink:#EDE5CF; --muted:#B9AE94; --line:#544C3A; --line2:#3D3729;
   --navy:#B5BF73; --navy-soft:#2E3119; --navy-tint:#262818; --on-navy:#16150F; --btn-edge:#6E7540;
   --red:#E5776B; --red-ink:#F4B3A9; --red-soft:#3B1E19;
   --green:#8FC77A; --green-ink:#C4E6B5; --green-soft:#1D2E18;
   --amber:#E0AE52; --amber-ink:#F0D29A; --amber-soft:#33270F;
   --tag1:#4A473F; --tag2:#2F2D27; --tag-edge:#6E6A5F; --tag-ink:#E0DACB;
-  --kraft2:#1C1A13; --kraft3:#2A261C; --edge:#6B6250; --hl:#5A4718; --hl-ink:#F6E7C1;
+  --kraft2:#24211A; --kraft3:#2B271D; --edge:#7A7059; --hl:#5A4718; --hl-ink:#F6E7C1;
   --shadow:0 3px 0 rgba(0,0,0,.45); color-scheme:dark}}
 .ios-app{--haut:38px}
 :root[data-theme="dark"]{
-  --paper:#16150F; --card:#221F17; --ink:#EDE5CF; --muted:#B4A98F; --line:#4A4434; --line2:#332F24;
+  --paper:#1B1912; --card:#2F2A20; --ink:#EDE5CF; --muted:#B9AE94; --line:#544C3A; --line2:#3D3729;
   --navy:#B5BF73; --navy-soft:#2E3119; --navy-tint:#262818; --on-navy:#16150F; --btn-edge:#6E7540;
   --red:#E5776B; --red-ink:#F4B3A9; --red-soft:#3B1E19;
   --green:#8FC77A; --green-ink:#C4E6B5; --green-soft:#1D2E18;
   --amber:#E0AE52; --amber-ink:#F0D29A; --amber-soft:#33270F;
   --tag1:#4A473F; --tag2:#2F2D27; --tag-edge:#6E6A5F; --tag-ink:#E0DACB;
-  --kraft2:#1C1A13; --kraft3:#2A261C; --edge:#6B6250; --hl:#5A4718; --hl-ink:#F6E7C1;
+  --kraft2:#24211A; --kraft3:#2B271D; --edge:#7A7059; --hl:#5A4718; --hl-ink:#F6E7C1;
   --shadow:0 3px 0 rgba(0,0,0,.45); color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--paper)}
@@ -153,7 +154,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
 nav.tabs button[aria-current="page"]::after{background:var(--red)}
 .fab{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:5;padding-top:6px}
 .fab{background:linear-gradient(to top,var(--paper) 75%,transparent);padding-top:14px;padding-bottom:6px}
-#app.full .fab{bottom:env(safe-area-inset-bottom,0px)}
+#app.full .fab{bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
 .close{width:44px;height:44px;border-radius:50%;background:transparent;border:2px solid var(--ink);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:15px;z-index:50;max-width:calc(100% - 32px)}
 /* Révision */
@@ -217,6 +218,7 @@ table.t th{font-size:12px;color:var(--muted);font-weight:700;border-top:none}
 <link rel="stylesheet" href="css/exam.css">
 <link rel="stylesheet" href="css/ambiance.css">
 <link rel="stylesheet" href="css/plaque.css">
+<link rel="stylesheet" href="css/papier.css">
 <div id="app" aria-live="polite"></div>
 <nav id="tabs" class="tabs" aria-label="Navigation" hidden></nav>
 <script src="js/core.js"></script>
@@ -285,6 +287,7 @@ table.t th{font-size:12px;color:var(--muted);font-weight:700;border-top:none}
 <script src="js/traps.js"></script>
 <script src="js/plan.js"></script>
 <script src="js/plaque.js"></script>
+<script src="js/papier.js"></script>
 <script src="js/mission.js"></script>
 <script src="js/ambiance.js"></script>
 <script src="js/boot.js"></script>

@@ -6,7 +6,7 @@ import os, re, json, shutil, hashlib, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; SRC, SITE, DIST = R/'src', R/'site', R/'dist'
 VERSION = re.search(r"APP_VERSION = '([^']+)'", (SRC/'js/core.js').read_text(encoding='utf-8')).group(1)
-BASE = ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}"
+BASE = ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}"
 FACES = [('CourierPrime-Regular', 'Courier Prime', '400', 'normal'), ('CourierPrime-Bold', 'Courier Prime', '700', 'normal'), ('CourierPrime-Italic', 'Courier Prime', '400', 'italic'), ('StardosStencil-Regular', 'Stardos Stencil', '400', 'normal'), ('StardosStencil-Bold', 'Stardos Stencil', '700', 'normal'), ('SourceSans3-var', 'Source Sans 3', '200 900', 'normal'), ('SourceSans3-Italic-var', 'Source Sans 3', '200 900', 'italic'),
          ('LeagueGothic', 'League Gothic', '400', 'normal'), ('Consent', 'Manufacturing Consent', '400', 'normal'), ('OldStandard', 'Old Standard TT', '400', 'normal'), ('OldStandard-I', 'Old Standard TT', '400', 'italic'), ('Hammersmith', 'Hammersmith One', '400', 'normal')]
 
@@ -37,7 +37,7 @@ def site():
     page = f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Entraînement quotidien à l'examen d'anglais professionnel : une mission de 20 minutes par jour.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#E9DFC7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#16150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#DFCDA6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1B1912" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GBOT"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
 <style>{BASE}{faces}</style>
@@ -47,7 +47,7 @@ def site():
 </body></html>
 '''
     (out/'index.html').write_text(page, encoding='utf-8'); shutil.copy(SITE/'site.js', out/'site.js')
-    json.dump({"id": "./", "name": "Saving Private GBOT", "short_name": "GBOT", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#E9DFC7", "theme_color": "#E9DFC7", "icons": [{"src": f"icons/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p} for n in (192, 512) for p in ("any", "maskable")]}, open(out/'manifest.webmanifest', 'w'), ensure_ascii=False)
+    json.dump({"id": "./", "name": "Saving Private GBOT", "short_name": "GBOT", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#DFCDA6", "theme_color": "#DFCDA6", "icons": [{"src": f"icons/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p} for n in (192, 512) for p in ("any", "maskable")]}, open(out/'manifest.webmanifest', 'w'), ensure_ascii=False)
     (out/'.nojekyll').write_text('')
     rappels(out)
     F = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name != '.nojekyll' and p.suffix != '.ics')
@@ -63,7 +63,7 @@ def site():
 
 def essai():
     import base64
-    out = DIST/'essai'; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); shutil.copytree(SRC/'audio', out/'audio'); shutil.copytree(SRC/'plaque', out/'plaque'); shutil.copytree(SRC/'dico', out/'dico')
+    out = DIST/'essai'; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); shutil.copytree(SRC/'audio', out/'audio'); [shutil.copytree(SRC/d, out/d) for d in ('plaque', 'papier', 'dico')]
     lire = lambda p: (SRC/p).read_text(encoding='utf-8')
     h = lire('index.html'); noms = re.findall(r'<script src="((?:js|content)/[^"]+)"></script>', h)
     h = re.sub(r'<link rel="stylesheet" href="(css/[^"]+)">', lambda m: '<style>' + lire(m[1]).replace('url(../', 'url(') + '</style>', h); h = re.sub(r'<script src="(?:js|content)/[^"]+"></script>\n?', '', h)

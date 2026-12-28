@@ -295,7 +295,7 @@
     for (const g of BANK.grammar) if (!inDeck.has(g.id)) { const o = info(g.id); if (o) { o.fresh = true; push(o, newSrs()); o.due = false; } }
     const gp = sn ? Math.round(100 * sc / sn) : null;
     /* Deux chiffres sur une ligne : les cartes du jour et la réussite */
-    const tiles = `<div class="card rv-sum rv-sum1"><span><b class="num">${dueN}</b> carte${dueN > 1 ? 's' : ''} à réviser</span><span>${gp == null ? 'Pas encore de réponse' : `<b class="num">${gp} %</b> de réussite`}</span></div>`;
+    const tiles = `<div class="pa-etiq rv-sum"><span><b class="num">${dueN}</b> carte${dueN > 1 ? 's' : ''} à réviser</span><span>${gp == null ? 'Pas encore de réponse' : `<b class="num">${gp} %</b> de réussite`}</span></div>`;
     const head = `<header class="e-head"><div class="col" style="gap:4px"><span class="eyebrow">Répétition espacée</span><h1 class="h1">Révision</h1></div>${dueN ? `<span class="stampx r">À réviser</span>` : `<span class="stampx ok r">À jour</span>`}</header>`;
     if (!all.length) {
       return `<div class="col">${head}${tiles}<div class="card"><span class="b">Ta révision est vide.</span><span class="small muted">Aucun contenu de vocabulaire ou de grammaire n'est encore chargé dans l'application. Reviens plus tard.</span></div></div>`;
@@ -330,7 +330,7 @@
     if (n0) btn = `<button class="btn" data-act="rvStart">Session ${lab} · ${n0} carte${n0 > 1 ? 's' : ''}</button>`;
     else { const n1 = buildPool(EXPRESS, true, f).ids.length; if (n1) btn = `<button class="btn line" data-act="rvStart" data-fill="1">${f === 'v' ? 'Rien de dû · réviser en avance' : 'Session ' + lab} · ${n1} carte${n1 > 1 ? 's' : ''}</button>`; }
     const vus = list.some(o => o.p != null);
-    return `<div class="col rv-home ${f === 'v' && window.Voc && Voc.occupe() ? 'vo-cherche' : ''}">${head}${tiles}<div class="rv-folder">${chips}<div class="rv-sheetw col">${f === 'v' ? Voc.dossier(list, tuile) : hint + `<div class="col rv-rows">${rows}</div>`}
+    return `<div class="col rv-home ${f === 'v' && window.Voc && Voc.occupe() ? 'vo-cherche' : ''}">${head}${tiles}<div class="rv-folder pa-inter pa-${f}"><i class="pa-haut" aria-hidden="true"></i><i class="pa-corps" aria-hidden="true"></i><i class="pa-bas" aria-hidden="true"></i>${chips}<div class="rv-sheetw col">${f === 'v' ? Voc.dossier(list, tuile) : hint + `<div class="col rv-rows">${rows}</div>`}
       ${vus ? legend : ''}</div></div>
       ${btn ? `<div class="fab col">${btn}</div>` : ''}</div>`;
   };

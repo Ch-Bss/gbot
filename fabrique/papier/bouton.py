@@ -1,0 +1,21 @@
+"""Bouton : plaque de tôle peinte en kaki, deux vis, bords écaillés."""
+import sys; sys.path.insert(0, '/home/claude/papier'); from plat import *; from matiere import *; from marques import lisse
+W, H, LX, LY, R0 = 360, 90, 326, 54, 6; F = 6; X0, Y0 = (W - LX) / 2, (H - LY) / 2
+def champs(f, gr=1):
+    w, h = LX * f, LY * f; y, x = np.mgrid[0:h, 0:w].astype(np.float32); x, y = (x + .5) / f, (y + .5) / f; qx, qy = np.abs(x - LX / 2) - LX / 2 + R0, np.abs(y - LY / 2) - LY / 2 + R0; d = -(np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - R0)
+    z = 2.6 * np.sqrt(np.clip(1 - (1 - np.clip(d / 2.6, 0, 1)) ** 2, 0, 1)); z += .22 * nuage(w, h, 60 * f, 400 * f, gr, 1.2) + .05 * nuage(w, h, 8 * f, 50 * f, gr + 1, .8); creux = np.zeros_like(z); vis = np.zeros_like(z)
+    for cx, an in ((13, .5), (LX - 13, -1.05)):
+        u, v = x - cx, y - LY / 2; q = np.hypot(u, v); t = -u * math.sin(an) + v * math.cos(an); r = 5.0; dome = 1.7 * np.sqrt(np.clip(1 - (q / (r * 1.12)) ** 2, 0, 1)) * lisse(r, r - .5, q); fente = lisse(.75, .5, np.abs(t)) * lisse(r + .2, r - .3, q); z += dome - fente * 1.5 - .5 * np.exp(-((q - r - .55) / .45) ** 2); vis = np.maximum(vis, lisse(r, r - .4, q)); creux = np.maximum(creux, np.maximum(fente, .9 * np.exp(-((q - r - .45) / .6) ** 2)))
+    n1, n2, n3 = nuage(w, h, 1.2 * f, 9 * f, gr + 4, .8), nuage(w, h, .35 * f, 1.4 * f, gr + 5, .3), nuage(w, h, 12 * f, 90 * f, gr + 6, 1); bord = np.exp(-np.maximum(d, 0) / 1.3); usure = lisse(.60, .74, bord * (.60 + .22 * n1 + .26 * n3) + .06 * n2); arete = lisse(.45, .75, np.exp(-((np.hypot(x - 13, y - LY / 2) - 4.4) / .7) ** 2) * (.55 + .4 * n1) + np.exp(-((np.hypot(x - LX + 13, y - LY / 2) - 4.4) / .7) ** 2) * (.55 + .4 * n1)); usure = np.maximum(usure, arete)
+    ecl = lisse(3.55, 3.7, n1 + .30 * n2 + .55 * n3 + 1.5 * np.exp(-np.maximum(d, 0) / 5)) * .9; usure = np.maximum(usure, ecl); return x, y, d, z, creux, usure, n1, n2, n3
+def materiau(P, kaki=(.050, .060, .0165)):
+    f = F; x, y, d, z, creux, usure, n1, n2, n3 = champs(f); h, w = z.shape
+    def im(nom, a):
+        i = bpy.data.images.new(nom, w, h, float_buffer=True); i.colorspace_settings.name = 'Non-Color'; p = np.ones((h, w, 4), np.float32); p[..., :3] = (a if a.ndim == 3 else a[..., None])[::-1]; i.pixels.foreach_set(p.ravel()); i.update(); return i
+    m = bpy.data.materials.new('peinture'); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']; L = t.links.new; uv = noeud(t, 'ShaderNodeAttribute', attribute_name='uvm'); tex = lambda i: (lambda n: (L(uv.outputs['Vector'], n.inputs[0]), n)[1])(noeud(t, 'ShaderNodeTexImage', image=i, interpolation='Cubic', extension='EXTEND')).outputs[0]
+    c = np.array(kaki, np.float32)[None, None] * (1 + .06 * n3 + .02 * n1)[..., None]; appret = np.array([.10, .035, .018], np.float32); u = usure[..., None]; c = c * (1 - u) + (np.array([.33, .315, .29], np.float32) * (1 + .15 * n2[..., None])) * u; lis = np.clip(lisse(.15, .5, usure) * (1 - lisse(.5, .9, usure)), 0, 1)[..., None]; c = c * (1 - .7 * lis) + appret * .7 * lis; c = c * (1 - .82 * np.clip(creux, 0, 1))[..., None]
+    L(tex(im('c', np.clip(c, 0, 1))), b.inputs['Base Color']); L(tex(im('m', np.clip(usure, 0, 1) * .95)), b.inputs['Metallic']); L(tex(im('r', np.clip(.44 + .05 * n1 + .06 * n3 - .10 * usure + .3 * creux, .2, .95))), b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .42
+    bu = noeud(t, 'ShaderNodeBump'); bu.inputs['Strength'].default_value = 1; bu.inputs['Distance'].default_value = 1; L(tex(im('h', .5 + .006 * n2 + .008 * nuage(w, h, .8 * f, 3.4 * f, 31, .2) - .14 * usure + .02 * nuage(w, h, 5 * f, 30 * f, 32, .6))), bu.inputs['Height']); L(bu.outputs[0], b.inputs['Normal']); mas = np.clip(.5 + d * f, 0, 1); L(tex(im('a', mas)), b.inputs['Alpha']); return m, z
+if __name__ == '__main__':
+    P = Plat(W, H, 1.5, 48); m, z = materiau(P); Z = cv2.GaussianBlur(z, (0, 0), .8).astype(np.float32); o = P.feuille('tole', X0, Y0, X0 + LX, Y0 + LY, lambda x, y: .6 + cv2.remap(Z, ((x - X0) * F - .5).astype(np.float32), ((y - Y0) * F - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), pas=.34); o.data.materials.clear(); o.data.materials.append(m)
+    R = P.lumiere(['sol']); M = P.metaux(['tole'], 3, 96); np.savez('mat/bouton.npz', sol_c=R['sol'][0], tole=M)

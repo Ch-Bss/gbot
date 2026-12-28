@@ -8,12 +8,12 @@ TOEIC® is a registered trademark of ETS. This app is not endorsed or approved b
 
 | Dossier | Contenu |
 |---|---|
-| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3, musiques), `img/` (photos des exercices et des villes, carte, introduction), `plaque/` (plaque de l'écran d'ouverture), `dico/` (dictionnaire hors ligne et index des voix des mots) |
+| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3, musiques), `img/` (photos des exercices et des villes, carte, introduction), `plaque/` (plaque de l'écran d'ouverture), `papier/` (carton, planchette, intercalaires, marques, police de machine à écrire), `dico/` (dictionnaire hors ligne et index des voix des mots) |
 | `site/` | Ce que le site installable ajoute : icônes, polices, copie hors ligne (`sw.js`), mises à jour (`site.js`) |
 | `tools/construire.py` | Assemble les deux versions dans `dist/` (jamais modifié à la main, non versionné) |
 | `claude/` | L'avis « L'application a déménagé », posé le 25/12/2026 sur l'ancienne page claude.ai (`demenagement.html`), et la page d'avant (`v7-index.html`), à republier pour revenir en arrière |
 | `tests/` | Essais automatiques |
-| `fabrique/` | Les scripts qui ont produit l'introduction, les musiques, la carte, les photos des villes, la plaque, le dictionnaire et les voix des mots (l'application n'en a pas besoin) |
+| `fabrique/` | Les scripts qui ont produit l'introduction, les musiques, la carte, les photos des villes, la plaque, les papiers, le dictionnaire et les voix des mots (l'application n'en a pas besoin) |
 
 ## Fabriquer
 
@@ -41,6 +41,7 @@ python3 tests/parcours.py         parcours complet dans un téléphone simulé, 
 python3 tests/ambiance.py         introduction, musiques, silence pendant le travail, carte et 60 fiches de ville, avec et sans réseau
 python3 tests/premiere.py         toute première ouverture sur un réseau lent : le film démarre vite, ne se fige pas, le réseau lui est réservé (ou : webkit, sous xvfb-run)
 python3 tests/plaque.py           la plaque de l'écran d'ouverture : valeurs, onze tailles d'écran, nuit, image manquante, sans réseau ; marge du haut sur iPhone
+python3 tests/papier.py           le décor : planchette et intercalaires sur douze tailles d'écran, marques, nuit, images manquantes, première ouverture, sans réseau
 python3 tests/vocabulaire.py      dossier Vocabulaire : recherche dans les deux sens, voix, mots gardés, sauvegardes, cinq tailles d'écran, sans réseau
 python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne
 python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
@@ -69,6 +70,8 @@ Chaque version publiée est un « commit ». Pour revenir à la précédente : r
 | les examens blancs : composition et score | `src/js/mock.js` |
 | les examens blancs : rythme, pauses, écrans | `src/js/exam.js` |
 | la plaque de l'écran d'ouverture : lignes affichées (`mission.js`), dessin (`plaque.js`) | `src/js/mission.js`, `src/js/plaque.js` |
+| le décor : planchette, intercalaires, boutons, polices | `src/css/papier.css` ; couleurs de base : `src/index.html` |
+| les marques du dossier (café, encre, pouce) : lesquelles et où | `src/js/papier.js` ; le rond de café de la mission : `src/css/papier.css`, `.pa-ordre::after` |
 | la marge du haut sur iPhone (`--haut`) | `src/index.html`, classe `ios-app` |
 | les écrans avec ou sans musique (`PISTE`, `RESULTATS`), l'introduction du jour | `src/js/ambiance.js` |
 | la carte et le vol du Dakota | `src/js/carte.js` |
@@ -83,4 +86,4 @@ Modifier une phrase enregistrée oblige à refaire son enregistrement et `src/co
 
 Questions, fiches et textes originaux, au format de l'examen, rédigés avec Claude ; aucun texte repris d'ETS. Photos : Pexels, numéro de chaque photo dans `src/content/` (champ `credit`). Voix : Kokoro (synthèse). Dictionnaire (`src/dico/`) : d'après le Wiktionnaire et Wiktionary, par les paquets npm `@langle/en-fr` et `@langle/fr-en` et `Vuizur/Wiktionary-Dictionaries`, triés et abrégés ; ces données restent sous licence CC BY-SA 4.0 ; une partie des traductions a été rédigée ou classée par une IA. Phonétique du dictionnaire : lexique de misaki (Apache 2.0). Fréquence des mots : wordfreq. Polices : Stardos Stencil, Courier Prime, Source Sans 3, League Gothic, Manufacturing Consent, Old Standard TT, Hammersmith One.
 
-Villes : 60 photos de Wikimedia Commons, recadrées et vieillies ; auteur, licence et page d'origine dans `src/content/cityp.js`, affichés sous chaque photo. Les photos sous licence CC BY-SA restent sous cette licence, version vieillie comprise. Introduction : film « D-Day », actualités United News, 1944, Archives nationales des États-Unis, domaine public ; poste de radio : photo de Daderot, CC0. Carte : Natural Earth (domaine public), côtes GSHHG. Plaque d'identité : modelée et calculée en 3D pour l'application (`fabrique/plaque`), aux cotes d'une plaque américaine de 1944, sans aucune image extérieure. Musiques originales, jouées avec les échantillons de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).
+Villes : 60 photos de Wikimedia Commons, recadrées et vieillies ; auteur, licence et page d'origine dans `src/content/cityp.js`, affichés sous chaque photo. Les photos sous licence CC BY-SA restent sous cette licence, version vieillie comprise. Introduction : film « D-Day », actualités United News, 1944, Archives nationales des États-Unis, domaine public ; poste de radio : photo de Daderot, CC0. Carte : Natural Earth (domaine public), côtes GSHHG. Plaque d'identité : modelée et calculée en 3D pour l'application (`fabrique/plaque`), aux cotes d'une plaque américaine de 1944, sans aucune image extérieure. Papiers, planchette, intercalaires et marques : calculés de même (`fabrique/papier`). Police de machine à écrire « GBOT Frappe » : d'après TT2020 style E, de Fredrick R. Brennan, réduite et renommée comme sa licence le demande (SIL OFL 1.1, texte dans `fabrique/papier/TT2020-LICENCE-OFL.txt` et dans le fichier de police). Signature du colonel : Herr Von Muellerhoff (Sudtipos, SIL OFL 1.1), présente seulement dans l'image. Musiques originales, jouées avec les échantillons de VSCO 2 Community Edition et VCSL (Versilian Studios, CC0).

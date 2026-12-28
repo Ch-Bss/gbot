@@ -9,9 +9,9 @@ def ok(c, t):
 ETAT = """([m,w,e,j])=>{S.install={no:true};S.placement.done=true;S.examDate=j==null?null:addDays(dayStr(),j);window.missionCounts=()=>({missions:m,words:w});estRange=()=>e||'';estMeasured=()=>!!e;totalEst=()=>e?700:null;UI.anim=false;go('opening')}"""
 LU = """()=>{const T=document.querySelector('.h-tag'),R=[...T.querySelectorAll('.pl-m [data-s]')].map(i=>({s:i.dataset.s}));let l=[],t='';R.forEach(r=>{if(/^[A-Z]{3,}/.test(r.s)&&r.s!=='AUJ.'){if(t)l.push(t);t=r.s+' '}else t+=/^[0-9-][sdmf]\\d$/.test(r.s)?r.s[0]:r.s});l.push(t);
  return {plaque:l,texte:[...T.querySelectorAll(':scope>div')].map(d=>d.textContent),voisins:R.map(r=>r.s).join(' ')}}"""
-CAS = [((2, 0, '505 à 615', 60), ['MISSIONS 2', 'MOTS ACQUIS 0', 'NIVEAU 505-615', 'EXAMEN J-60'], ['MISSIONS 2', 'MOTS ACQUIS 0', 'NIVEAU ESTIMÉ 505 à 615', 'EXAMEN J−60']),
-       ((0, 0, None, None), ['MISSIONS 0', 'MOTS ACQUIS 0'], ['MISSIONS 0', 'MOTS ACQUIS 0']), ((41, 163, None, 7), ['MISSIONS 41', 'MOTS ACQUIS 163', 'EXAMEN J-7'], None), ((9, 88, '10 à 90', None), ['MISSIONS 9', 'MOTS ACQUIS 88', 'NIVEAU 10-90'], None),
-       ((365, 1360, '905 à 990', 400), ['MISSIONS 365', 'MOTS ACQUIS 1360', 'NIVEAU 905-990', 'EXAMEN J-400'], None), ((3, 25, '5 à 95', 0), ['MISSIONS 3', 'MOTS ACQUIS 25', 'NIVEAU 5-95', 'EXAMEN AUJ.'], None)]
+CAS = [((2, 0, '505 à 615', 60), ['MISSIONS 2', 'NIVEAU 505-615', 'EXAMEN J-60'], ['MISSIONS 2', 'NIVEAU ESTIMÉ 505 à 615', 'EXAMEN J−60']),
+       ((0, 0, None, None), ['MISSIONS 0'], ['MISSIONS 0']), ((41, 163, None, 7), ['MISSIONS 41', 'EXAMEN J-7'], None), ((9, 88, '10 à 90', None), ['MISSIONS 9', 'NIVEAU 10-90'], None),
+       ((365, 1360, '905 à 990', 400), ['MISSIONS 365', 'NIVEAU 905-990', 'EXAMEN J-400'], None), ((3, 25, '5 à 95', 0), ['MISSIONS 3', 'NIVEAU 5-95', 'EXAMEN AUJ.'], None)]
 MESURE = """()=>{const q=s=>{const r=document.querySelector(s).getBoundingClientRect();return {g:r.left,h:r.top,d:r.right,b:r.bottom}};return {large:document.documentElement.scrollWidth,haut:document.documentElement.scrollHeight,p:q('.h-tag'),b:q('.h-ctas .btn'),t:q('.h-title p'),s:q('.son-btn')}}"""
 def png(o):
     """Pixels d'une capture PNG (RVB, 8 bits)"""
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     b, c, g, err = tel(p, h=797, service_workers='block'); g.goto(u); g.wait_for_timeout(500); print('Valeurs')
     for e, attendu, texte in CAS:
         g.evaluate(ETAT, list(e)); r = g.evaluate(LU); ok(r['plaque'] == attendu, ' / '.join(attendu)); ok(texte is None or r['texte'] == texte, 'le même texte pour les lecteurs d\'écran') if texte else None
-    g.evaluate(ETAT, [118, 1360, '385 à 495', 60]); v = g.evaluate(LU)['voisins'].split(); ok([x[1] for x in v if x[0].isdigit()] == list('dmf' 'dmmf' 'dmf' 'dmf' 'df'), 'chaque chiffre prend le relief de sa place : début, milieu, fin'); ok(all(len({x for x in v if x[:2] == k}) == sum(x[:2] == k for x in v) or k[1] != 'm' for k in {x[:2] for x in v}), 'deux chiffres semblables ne sont pas des copies')
+    g.evaluate(ETAT, [118, 1360, '385 à 495', 60]); v = g.evaluate(LU)['voisins'].split(); ok([x[1] for x in v if x[0].isdigit()] == list('dmf' 'dmf' 'dmf' 'df'), 'chaque chiffre prend le relief de sa place : début, milieu, fin'); ok(all(len({x for x in v if x[:2] == k}) == sum(x[:2] == k for x in v) or k[1] != 'm' for k in {x[:2] for x in v}), 'deux chiffres semblables ne sont pas des copies')
     print('Image'); g.wait_for_selector('.pl-m.pret'); g.wait_for_timeout(400); m, d = clarte(g, '.h-tag'); ok(120 < m < 190 and d > 14, f'du métal gravé à l\'écran (clarté {m:.0f}, contraste {d:.0f})')
     g.evaluate("()=>{S.settings.theme='dark';render()}"); g.wait_for_selector('.pl-m.pret'); g.wait_for_timeout(400); m2, d2 = clarte(g, '.h-tag'); ok(m2 < m - 12 and d2 > 12 and 'nuit.webp' in g.evaluate("getComputedStyle(document.querySelector('.pl-m')).backgroundImage"), f'la nuit, plus sombre (clarté {m2:.0f})')
     g.evaluate("()=>{S.settings.theme='auto';render()}"); g.emulate_media(color_scheme='dark'); g.wait_for_timeout(500); ok('nuit.webp' in g.evaluate("getComputedStyle(document.querySelector('.pl-m')).backgroundImage") and g.evaluate("!!document.querySelector('.pl-m.pret')"), 'elle suit le téléphone quand il passe en mode sombre'); g.emulate_media(color_scheme='light'); g.wait_for_timeout(300)
