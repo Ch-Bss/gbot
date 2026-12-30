@@ -41,6 +41,10 @@ python3 tests/parcours.py         parcours complet dans un téléphone simulé, 
 python3 tests/ambiance.py         introduction, musiques, silence pendant le travail, carte et 60 fiches de ville, avec et sans réseau
 python3 tests/premiere.py         toute première ouverture sur un réseau lent : le film démarre vite, ne se fige pas, le réseau lui est réservé (ou : webkit, sous xvfb-run)
 python3 tests/plaque.py           la plaque de l'écran d'ouverture : valeurs, onze tailles d'écran, nuit, image manquante, sans réseau ; marge du haut sur iPhone
+python3 tests/noms.py             aucun nom de style trop général partagé entre deux modules (cause de l'écran noir du 30/12), aucune fonction définie deux fois
+python3 tests/methode.py          les onze fiches méthode : toutes les réponses à l'exemple, le quiz, les réponses modèles, leur place dans la mission, les retours et le filet
+python3 tests/tout.py             tout le contenu affiché une fois : questions avant et après la réponse, mots, règles, paires, villes, oral et écrit (plus de 9 000 écrans en 35 s), puis dix gestes rares
+python3 tests/explore.py          élève maladroit : touche au hasard tout ce qui se voit et s'arrête sur un écran bloqué, une erreur ou un débordement (gestes, graine)
 python3 tests/papier.py           le décor : planchette et intercalaires sur douze tailles d'écran, marques, nuit, images manquantes, première ouverture, sans réseau
 python3 tests/vocabulaire.py      dossier Vocabulaire : recherche dans les deux sens, voix, mots gardés, sauvegardes, cinq tailles d'écran, sans réseau
 python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne

@@ -162,7 +162,7 @@ function msWalk(walk, a) {
       return `<li class="${ok ? 'ok' : 'ko'}">${ls.map(k => `<span class="ms-wl" aria-label="Option ${LETTERS[k]}${k === a ? ', la bonne' : ', éliminée'}">${LETTERS[k]}</span>`).join('')}<span>${lead ? `<b>${lead}</b>` : ''}${rest}</span></li>`;
     }
     if (/^Réponse [A-D]\b/.test(s)) return `<li class="ans"><span class="ms-wl">${msI('check', 16, 3)}</span><span>${s}</span></li>`;
-    return `<li class="intro"><span>${s}</span></li>`;
+    return `<li class="ms-avant"><span>${s}</span></li>`;
   }).join('')}</ol>`;
 }
 function msSentences(t) { return String(t || '').split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÝÉ0-9«“(])/).map(s => s.trim()).filter(Boolean); }
@@ -170,7 +170,7 @@ function msSentences(t) { return String(t || '').split(/(?<=[.!?…])\s+(?=[A-Z�
 /* ----- Écran : liste des fiches ----- */
 VIEWS.method = () => {
   const L = msList(); const c = msCounts(); const sug = msSuggest();
-  const back = UI.mlistFrom && VIEWS[UI.mlistFrom] && UI.mlistFrom !== 'msheet' && UI.mlistFrom !== 'method' ? UI.mlistFrom : 'toeic';
+  const back = UI.mlistFrom && VIEWS[UI.mlistFrom] && UI.mlistFrom !== 'msheet' && UI.mlistFrom !== 'method' && (RUN || (UI.mlistFrom !== 'run' && UI.mlistFrom !== 'summary')) ? UI.mlistFrom : 'toeic';
   const weak = typeof weakParts === 'function' ? weakParts() : [];
   const row = f => {
     const nm = msName(f); const st = msState(f.id);
@@ -340,7 +340,7 @@ Object.assign(ACT, {
   mback: () => {
     Voice.stop(); UI.mcont = null;
     let to = UI.msFrom || 'method';
-    if (to === 'run' && (typeof RUN === 'undefined' || !RUN)) to = 'today';
+    if ((to === 'run' || to === 'summary') && !RUN) to = 'today';
     if (!VIEWS[to] || to === 'msheet') to = 'method';
     UI.msFrom = null; go(to);
   },

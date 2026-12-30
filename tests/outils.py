@@ -23,3 +23,10 @@ def tel(p, w=390, h=844, dark=False, ua=IOS, chrome='/usr/bin/google-chrome', in
     g = c.new_page(); err = []
     g.on('pageerror', lambda e: err.append('page: ' + str(e))); g.on('console', lambda m: err.append('console: ' + m.text + ' ' + (m.location or {}).get('url', '')) if m.type == 'error' and 'favicon.ico' not in (m.location or {}).get('url', '') else None)
     return b, c, g, err
+# Écran bloqué : quelque chose de fixe recouvre la page (hors introduction), ou plus rien ne se touche nulle part sur la page, ou la page est rendue inerte
+BLOQUE = """()=>{const W=innerWidth,H=innerHeight,I=document.querySelector('body>.intro');if(I)return '';
+ for(const e of document.body.querySelectorAll('*')){const s=getComputedStyle(e);if(s.position!=='fixed'||s.pointerEvents==='none'||s.visibility==='hidden')continue;const r=e.getBoundingClientRect();if(r.width>=W*.8&&r.height>=H*.5)return 'recouvert par <'+e.tagName.toLowerCase()+' class="'+e.className+'">'}
+ if(document.querySelector('#app').inert)return 'page inerte';if(!document.querySelector('#app').innerText.trim())return 'page vide';
+ const T=[...document.querySelectorAll('button:not([disabled]),a[href],input,select,textarea,summary')],y0=scrollY,vu=()=>T.some(e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(r.width<2||x<0||x>W||y<0||y>H)return false;const t=document.elementFromPoint(x,y);return !!t&&(e.contains(t)||t.contains(e))});
+ if(vu())return '';for(let y=0;y<document.documentElement.scrollHeight;y+=H*.7){scrollTo(0,y);if(vu()){scrollTo(0,y0);return ''}}scrollTo(0,y0);return 'rien à toucher'}"""
+def bloque(g): return g.evaluate(BLOQUE)
