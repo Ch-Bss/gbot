@@ -227,6 +227,7 @@ Object.assign(ACT, {
     const to = el.dataset.to;
     if (!VIEWS[to]) { toast('Cet écran arrive bientôt.'); return; }
     if (to === 'mock' && window.startMock) { startMock(); return; }
+    if (to === 'method') UI.mlistFrom = 'plan';   /* « Retour » revient au programme */
     go(to);
   },
   plangoto: () => go('plan'),

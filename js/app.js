@@ -29,12 +29,20 @@ function nbspIn(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) if (/ [:;?!»%]|« /.test(n.data) && n.parentNode.nodeName !== 'TEXTAREA') n.data = n.data.replace(/ ([:;?!»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 }
+/* Filet (8.6.2) : un écran qui n'a plus de quoi s'afficher (série finie entre-temps) ou qui échoue ramène à la mission ; l'élève ne reste jamais devant un bouton mort */
+function contenu() {
+  if (!VIEWS[UI.screen] || ((UI.screen === 'run' || UI.screen === 'summary') && !RUN)) UI.screen = 'today';
+  const essaie = () => { try { return VIEWS[UI.screen](); } catch (e) { console.error('écran ' + UI.screen, e); return null; } };
+  let h = essaie(); if (h != null) return h;
+  UI.screen = 'today'; h = essaie(); if (h != null) return h;
+  S.mission = S.today = null; h = essaie(); if (h != null) return h;      /* mission du jour abîmée : elle est refaite */
+  return '<div class="col"><div class="card"><p class="stem">Un souci empêche l\'affichage. Ferme l\'application, puis rouvre-la. Ta progression est gardée.</p><button class="btn" data-act="go" data-to="settings">Ouvrir les réglages</button></div></div>';
+}
 function render() {
   applyTheme();
-  const app = $('#app');
-  const v = VIEWS[UI.screen] || VIEWS.today;
+  const app = $('#app'), h = contenu();
   app.className = TAB_OF[UI.screen] ? '' : 'full';
-  app.innerHTML = v(); nbspIn(app);
+  app.innerHTML = h; nbspIn(app);
   const nav = $('#tabs');
   if (TAB_OF[UI.screen]) {
     nav.hidden = false;
