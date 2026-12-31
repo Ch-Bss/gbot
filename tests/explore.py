@@ -1,4 +1,4 @@
-"""Élève maladroit : touche au hasard tout ce qui se voit, écran après écran, et s'arrête au premier écran bloqué, à la première erreur ou au premier débordement.
+"""Élève maladroit : touche au hasard tout ce qui se voit, écran après écran, et s'arrête au premier écran bloqué, à la première erreur ou au premier débordement. Il reste aussi appuyé sur des mots anglais.
 Toutes les 40 touches, il est placé à un point de départ (examen, dictée, oral, bases…) pour ne rien laisser de côté.
 Quatre élèves : nouveau, moyen, avancé avec l'oral et l'écrit, moyen la nuit sur un petit téléphone. Les gestes déjà faits sont moins tirés que les autres.
 Usage : python3 tests/explore.py [gestes par élève, 500] [graine, 1] [élève]"""
@@ -33,6 +33,7 @@ DEPARTS = {
  'révision': "BANK.vocab.slice(20,120).forEach(v=>{if(!S.deck.includes(v.id))S.deck.push(v.id);S.srs[v.id]={n:2,c:1,due:dayStr(),iv:1,h:[1],x:0}});go('review',{revFilter:''})",
 }
 VU = """()=>{const W=innerWidth,H=innerHeight,L=[];document.querySelectorAll('button:not([disabled]),[data-act],summary,input,textarea,select,a[href]').forEach(e=>{if(e.tagName==='A'&&!(e.getAttribute('href')||'').startsWith('#'))return;const r=e.getBoundingClientRect();if(r.width<3||r.height<3)return;const x=Math.min(W-2,Math.max(2,r.left+r.width/2)),y=r.top+Math.min(r.height/2,60);if(r.left+r.width/2<0||r.left+r.width/2>W||y<0||y>H)return;const t=document.elementFromPoint(x,y);if(!t||!(e.contains(t)||t.contains(e)))return;L.push([e.tagName,e.dataset.act||e.dataset.input||e.id||e.className,e.dataset.to||e.dataset.k||e.dataset.f||'',x,y,(e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,40)])});return L}"""
+MOT = "k=>{const L=[];if(!window.Mot)return null;document.querySelectorAll('[lang=\"en\"]').forEach(b=>{if(b.matches('textarea,input'))return;const r=b.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)return;Mot.mots(b).forEach(m=>{const q=document.createRange();q.setStart(m.n,m.a);q.setEnd(m.n,m.b);const z=q.getClientRects()[0];if(z&&z.top>10&&z.bottom<innerHeight-10&&z.width)L.push([z.left+z.width/2,z.top+z.height/2,m.t])})});return L.length?L[Math.floor(k*L.length)]:null}"
 ETAT = "()=>({e:UI.screen,l:document.documentElement.scrollWidth,h:location.host})"
 MOTS = ['', 'charge', 'meeting', 'délai', 'recieve', '450', 'The report is on the desk.', '2027-02-15', 'x']
 s, u = serveur(); FAIT = collections.Counter(); ACTES = set(); TOUS = set(); KO = []
@@ -42,6 +43,7 @@ with sync_playwright() as p:
         rd = random.Random(G0 * 1000 + len(nom)); b, c, g, err = tel(p, w=w, h=h, dark=bool(nuit), service_workers='block'); c.add_init_script(f"(()=>{{let a={G0 * 7919 + len(nom)};Math.random=()=>{{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}}})()")
         g.on('dialog', lambda d: d.accept() if rd.random() < .4 else d.dismiss()); c.on('page', lambda x: x.close() if x is not g else None); g.goto(u); g.wait_for_timeout(700); TOUS |= set(g.evaluate('Object.keys(ACT)'))
         if prep: g.evaluate(prep)
+        cdp = c.new_cdp_session(g); doigt = lambda k, *q: cdp.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [{'x': q[0], 'y': q[1]}] if q else []}); notes = 0
         J = collections.deque(maxlen=12); E = collections.Counter(); vide = 0
         for i in range(N):
             e = g.evaluate(ETAT); E[e['e']] += 1; bl = bloque(g)
@@ -52,6 +54,9 @@ with sync_playwright() as p:
             t = rd.random()
             if t < .16: g.evaluate('y=>scrollBy(0,y)', rd.choice([-500, 350, 500, 900, 5000])); J.append(f'{e["e"]} : défile'); g.wait_for_timeout(20); continue
             if t < .18: g.evaluate('v=>go(v)', rd.choice(['today', 'review', 'travel', 'toeic', 'opening', 'settings', 'method', 'words'])); J.append('change d\'onglet'); g.wait_for_timeout(60); continue
+            if t < .27:   # appui long sur un mot anglais
+                q = g.evaluate(MOT, rd.random())
+                if q: J.append(f'{e["e"]} : appui long sur « {q[2]} »'); doigt('touchStart', q[0], q[1]); g.wait_for_timeout(500); doigt('touchEnd'); g.wait_for_timeout(rd.choice([30, 280])); notes += g.evaluate("!!document.querySelector('.mo-feuille')"); continue
             L = g.evaluate(VU)
             if not L: g.evaluate('y=>scrollBy(0,y)', rd.choice([-400, 400])); vide += 1; continue
             P = [1 / (1 + 2 * FAIT[(e['e'], x[1], x[2])]) ** 1.5 * (.15 if x[1] == 'go' else .3 if x[1] in ('quit', 'son', 'introvoir', 'reset') else 1) for x in L]; x = rd.choices(L, P)[0]; FAIT[(e['e'], x[1], x[2])] += 1; ACTES.add(x[1]); J.append(f'{e["e"]} : {x[0].lower()} {x[1]} {x[2]} « {x[5]} »')
@@ -62,5 +67,5 @@ with sync_playwright() as p:
             except Exception as x2: KO.append((nom, i, e['e'], str(x2)[:200], list(J))); print('  ÉCHEC', nom, i, str(x2)[:200]); break
             g.wait_for_timeout(rd.choice([25, 40, 90]) if x[1] != 'introvoir' else 900)
             if g.evaluate("!!document.querySelector('body>.intro')"): g.wait_for_timeout(300); g.evaluate("(document.querySelector('.i-passe')||{click(){}}).click()"); g.wait_for_timeout(900)
-        print(f'  ok  {nom} : {N} gestes, {len(E)} écrans ({", ".join(k for k, _ in E.most_common(40))})' if not [k for k in KO if k[0] == nom] else f'  {nom} : {len([k for k in KO if k[0] == nom])} problème(s)'); b.close()
+        print(f'  ok  {nom} : {N} gestes, dont {notes} notes du traducteur, {len(E)} écrans ({", ".join(k for k, _ in E.most_common(40))})' if not [k for k in KO if k[0] == nom] else f'  {nom} : {len([k for k in KO if k[0] == nom])} problème(s)'); b.close()
 print(f'{len(FAIT)} gestes différents ; actions du programme essayées : {len(ACTES & TOUS)} sur {len(TOUS)}. Jamais touchées : {", ".join(sorted(TOUS - ACTES))}'); print(f'\n{len(KO)} problème(s)' if KO else '\nAucun écran bloqué'); sys.exit(1 if KO else 0)

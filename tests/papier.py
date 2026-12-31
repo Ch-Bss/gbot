@@ -12,8 +12,8 @@ MES = """()=>{const q=s=>{const e=document.querySelector(s);if(!e)return null;co
  return {large:document.documentElement.scrollWidth,o,go:q('.m-go'),nav:q('nav.tabs'),titre:w.right,tampon:q('.pa-ordre .stampx'),h1:q('.h-th .h1'),son:q('.son-btn'),tasse:R.backgroundImage.includes('tasse')&&(o.b-parseFloat(R.bottom)-100),L:[...document.querySelectorAll('.pa-e')].every(e=>e.scrollWidth<=e.clientWidth+1)}}"""
 s, u = serveur(); src = R/'src'
 with sync_playwright() as p:
-    print('Fichiers'); css, js = (src/'css/papier.css').read_text(encoding='utf-8'), (src/'js/papier.js').read_text(encoding='utf-8'); la = {f.name for f in (src/'papier').iterdir()}
-    cites = set(re.findall(r'papier/([\w-]+\.\w+)', css)); L = lambda k: re.findall(r"'([\w-]+)'", re.search(k + r' = \[(.*?)\]', js)[1]); avance = set(L('PAIRES')) | {x + '-nuit' for x in L('PAIRES')} | set(L('SEULES')) | {'pochoir', 'tampon'}
+    print('Fichiers'); css, js = ''.join((src/f'css/{f}.css').read_text(encoding='utf-8') for f in ('papier', 'mot')), (src/'js/papier.js').read_text(encoding='utf-8'); la = {f.name for f in (src/'papier').iterdir()}
+    cites = set(re.findall(r'\.\./papier/([\w-]+\.\w+)', css)); L = lambda k: re.findall(r"'([\w-]+)'", re.search(k + r' = \[(.*?)\]', js)[1]); avance = set(L('PAIRES')) | {x + '-nuit' for x in L('PAIRES')} | set(L('SEULES')) | {'pochoir', 'tampon'}
     ok(cites <= la, 'chaque image citée existe'); ok(la - cites <= {'pochoir.webp', 'tampon.webp'}, f'aucune image inutile {sorted(la - cites)}'); ok({x + '.webp' for x in avance} <= la, 'chaque image demandée d\'avance existe'); ok(all(f.replace('.webp', '-nuit.webp') in la for f in la if f.replace('.webp', '-nuit.webp') in cites), 'jour et nuit vont par deux')
     ok('rouille' not in css + js and not any('rouille' in f or 'trombone' in f for f in la), 'plus de trace de trombone')
     b, c, g, err = tel(p, h=797, service_workers='block'); zone(g, 34); g.goto(u); g.wait_for_timeout(700); g.evaluate(ELEVE); g.wait_for_timeout(500)

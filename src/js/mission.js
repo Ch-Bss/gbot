@@ -148,7 +148,7 @@
     if (nx.k === 'base') { go('base'); playPair(); return; }
     if (nx.k === 'sheet') { msOpen(m.sheet, 'today', () => { m.sheetDone = true; const M = S.method || (S.method = {}); M.seen = M.seen || {}; M.seen[m.sheet] = M.seen[m.sheet] || dayStr(); save(); missionGo(); }, 'Continuer · les questions'); return; }
     const T = todaySet();
-    startRun({ mode: 'today', title: 'Mission du jour', qids: T.qids, idx: T.idx, ans: T.ans, retry: T.retry, K: 10, back: 'today', onDone: complete });
+    startRun({ mode: 'today', title: 'Mission du jour', qids: T.qids, idx: T.idx, ans: T.ans, aide: T.aide || (T.aide = {}), retry: T.retry, K: 10, back: 'today', onDone: complete });   /* aide : questions où un mot a été traduit (js/mot.js) */
   }
   function stepDone(k) { UI.stepOf = k; go('mstep'); }
   window.missionCardsDone = () => { const m = mission(); if (!m.cards.done) { m.cards.done = true; save(); } };
@@ -203,7 +203,7 @@
   function viewWord(x) {
     const v = BANK.vocabIdx[x.id], done = x.ok != null;
     return `<div class="card m-q"><div class="m-qh"><span class="eyebrow navy">Que veut dire</span>${x.hit ? '<span class="pill navy">DANS TES QUESTIONS</span>' : ''}</div>
-      <div class="m-wrow"><span class="m-word" lang="en">${esc(v.w)}</span><button type="button" class="play m-say" data-act="missay" aria-label="Écouter le mot">${ICON.speaker}</button></div>
+      <div class="m-wrow"><span class="m-word" lang="en"${done ? '' : ' data-sans-note'}>${esc(v.w)}</span><button type="button" class="play m-say" data-act="missay" aria-label="Écouter le mot">${ICON.speaker}</button></div>
       ${v.ipa_uk ? `<div class="rv-ipa">${esc(v.ipa_uk)}</div>` : ''}
       <div class="opts">${x.c.map((id, k) => optRow(x, k, esc(BANK.vocabIdx[id].fr), id === x.id)).join('')}</div>
       ${done ? `${v.ex ? `<div class="rv-exbox"><span class="eyebrow">Exemple</span><div class="rv-exen" lang="en">${esc(v.ex)}</div>${v.exfr ? `<div class="rv-exfr">${esc(v.exfr)}</div>` : ''}</div>` : ''}${v.fa ? eFlagCard('Piège', esc(eStripTrap(v.fa))) : ''}${Voc.bouton(v.id)}` : ''}</div>`;

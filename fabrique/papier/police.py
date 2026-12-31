@@ -3,6 +3,7 @@
 import sys, io; from fontTools import subset; from fontTools.ttLib import TTFont; from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 SRC, OUT = sys.argv[1:3]; VAR = 4; NOM = 'GBOT Frappe'
 CAR = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?'\"()/+-=%&#*_°«»ÀÂÄÇÈÉÊËÎÏÔÖÙÛÜŒÆàâäçèéêëîïôöùûüœæ’‘“”–—…·×−→\u00a0\u202f"
+CAR += '$£€•@[]<>²½'   # 8.7 : la note du traducteur tape aussi des prix, des puces et des adresses
 f = TTFont(SRC); cmap = f.getBestCmap(); base = sorted({cmap[ord(c)] for c in CAR if ord(c) in cmap}); print('absents de la police :', [c for c in CAR if ord(c) not in cmap])
 G = f['GSUB'].table; calt = next(r.Feature for r in G.FeatureList.FeatureRecord if r.FeatureTag == 'calt'); M = []
 for l in G.LookupList.Lookup:                                      # chaque substitution simple donne une variante de toutes les lettres

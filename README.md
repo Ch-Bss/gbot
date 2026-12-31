@@ -8,12 +8,12 @@ TOEIC® is a registered trademark of ETS. This app is not endorsed or approved b
 
 | Dossier | Contenu |
 |---|---|
-| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3, musiques), `img/` (photos des exercices et des villes, carte, introduction), `plaque/` (plaque de l'écran d'ouverture), `papier/` (carton, planchette, intercalaires, marques, police de machine à écrire), `dico/` (dictionnaire hors ligne et index des voix des mots) |
+| `src/` | L'application : `index.html`, `js/` (programme), `css/`, `content/` (questions, mots, fiches, villes), `audio/` (planches MP3, musiques), `img/` (photos des exercices et des villes, carte, introduction), `plaque/` (plaque de l'écran d'ouverture), `papier/` (carton, planchette, intercalaires, marques, police de machine à écrire), `dico/` (dictionnaire hors ligne, index des voix des mots, sens des mots et phrases traduites pour l'appui long) |
 | `site/` | Ce que le site installable ajoute : icônes, polices, copie hors ligne (`sw.js`), mises à jour (`site.js`) |
 | `tools/construire.py` | Assemble les deux versions dans `dist/` (jamais modifié à la main, non versionné) |
 | `claude/` | L'avis « L'application a déménagé », posé le 25/12/2026 sur l'ancienne page claude.ai (`demenagement.html`), et la page d'avant (`v7-index.html`), à republier pour revenir en arrière |
 | `tests/` | Essais automatiques |
-| `fabrique/` | Les scripts qui ont produit l'introduction, les musiques, la carte, les photos des villes, la plaque, les papiers, le dictionnaire et les voix des mots (l'application n'en a pas besoin) |
+| `fabrique/` | Les scripts qui ont produit l'introduction, les musiques, la carte, les photos des villes, la plaque, les papiers, le dictionnaire, les voix des mots et les traductions (l'application n'en a pas besoin) |
 
 ## Fabriquer
 
@@ -46,6 +46,7 @@ python3 tests/methode.py          les onze fiches méthode : toutes les réponse
 python3 tests/tout.py             tout le contenu affiché une fois : questions avant et après la réponse, mots, règles, paires, villes, oral et écrit (plus de 9 000 écrans en 35 s), puis dix gestes rares
 python3 tests/explore.py          élève maladroit : touche au hasard tout ce qui se voit et s'arrête sur un écran bloqué, une erreur ou un débordement (gestes, graine)
 python3 tests/papier.py           le décor : planchette et intercalaires sur douze tailles d'écran, marques, nuit, images manquantes, première ouverture, sans réseau
+python3 tests/mot.py              appui long sur un mot : le geste, la note, la phrase de chaque mot des exercices, rien pendant l'examen, six tailles d'écran, sans réseau
 python3 tests/vocabulaire.py      dossier Vocabulaire : recherche dans les deux sens, voix, mots gardés, sauvegardes, cinq tailles d'écran, sans réseau
 python3 tests/examen.py           examen blanc sur une horloge simulée : rythme imposé, pause, reprise, grille, temps écoulé, son en panne
 python3 tests/ecrans.py site      tous les écrans, clair et sombre : erreurs, contrastes, boutons (ou : claude)
@@ -70,6 +71,7 @@ Chaque version publiée est un « commit ». Pour revenir à la précédente : r
 | les révisions (nouvelles cartes par jour : `NEW_MAX`) | `src/js/review.js` |
 | le dossier Vocabulaire : écrans, mots gardés, fiches | `src/js/words.js`, `src/css/vocab.css` |
 | le dictionnaire : recherche, voix des mots | `src/js/dico.js` ; données et voix : `fabrique/dictionnaire/LISEZMOI.md` |
+| l'appui long sur un mot : le geste, la note, son papier | `src/js/mot.js`, `src/css/mot.css` ; traductions : `fabrique/traductions/LISEZMOI.md` |
 | les pièges | `src/js/traps.js` |
 | les examens blancs : composition et score | `src/js/mock.js` |
 | les examens blancs : rythme, pauses, écrans | `src/js/exam.js` |
@@ -84,7 +86,7 @@ Chaque version publiée est un « commit ». Pour revenir à la précédente : r
 | la date de fin des rappels de calendrier (`FIN`) | `tools/construire.py` |
 | une question | `src/content/` : l'identifiant (`p7-213`) se retrouve par recherche |
 
-Modifier une phrase enregistrée oblige à refaire son enregistrement et `src/content/audio-index.js`.
+Modifier une phrase enregistrée oblige à refaire son enregistrement et `src/content/audio-index.js`. Modifier ou ajouter une question demande aussi sa traduction : `fabrique/traductions/LISEZMOI.md`.
 
 ## Sources
 

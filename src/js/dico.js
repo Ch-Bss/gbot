@@ -38,11 +38,12 @@
     return o.sort((a, b) => b[0] - a[0]).slice(0, n).map(x => fiche(x[1]));
   }
   /* « invoices », « hired », « bigger » : terminaisons régulières de l'anglais */
+  /* « rates » : rate, et non rat ; « dated » : date ; « boxes » : box. Une consonne après une seule voyelle aurait doublé (« hopped », hop ; « hoped », hope). */
   function bases(k) {
-    const o = [];
-    for (const [s, r] of [['ies', 'y'], ['es', ''], ['s', ''], ['ied', 'y'], ['ed', ''], ['ed', 'e'], ['ing', ''], ['ing', 'e'], ['ier', 'y'], ['iest', 'y'], ['er', ''], ['er', 'e'], ['est', ''], ['est', 'e'], ['ly', '']])
-      if (k.endsWith(s) && k.length > s.length + 1) { const b = k.slice(0, -s.length) + r; o.push(b); if (b.length > 2 && b[b.length - 1] === b[b.length - 2]) o.push(b.slice(0, -1)); }
-    return o;
+    const o = [], met = (s, r) => { if (k.endsWith(s) && k.length > s.length + 1) { const b = k.slice(0, -s.length) + r; o.push(b); if (b.length > 2 && b[b.length - 1] === b[b.length - 2]) o.push(b.slice(0, -1)); } };
+    met('ies', 'y'); if (/(ss|x|z|ch|sh|o)es$/.test(k)) { met('es', ''); met('s', ''); } else { met('s', ''); if (/ses$/.test(k)) met('es', ''); }
+    met('ied', 'y'); for (const s of ['ed', 'ing', 'er', 'est']) { const seul = /(^|[^aeiou])[aeiouy][^aeiouwxy]$/.test(k.slice(0, -s.length)); for (const r of seul ? ['e', ''] : ['', 'e']) met(s, r); }
+    met('ier', 'y'); met('iest', 'y'); met('ly', ''); return o;
   }
   const anglais = w => { const k = cle(w), L = exacts(D.en, k, ficheEn); return L.find(f => f.w === w) || L.find(f => f.w.toLowerCase() === w.toLowerCase()) || L[0] || null; };
   /* Les mots anglais d'une traduction : « to put back; to put off » donne put back, put off ; la parenthèse devient une précision */

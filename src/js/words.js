@@ -58,10 +58,10 @@
     const n = {}; for (const id of S.deck || []) { const s = S.srs[id]; if (s && s.u && !s.n) n[s.due] = (n[s.due] || 0) + 1; }
     let d = dayStr(); while ((n[d] || 0) >= JOUR) d = addDays(d, 1); return d;
   }
-  function enregistre(id, p, q) {   /* p, q : nature affichée et mot cherché ; la carte garde le sens que l'élève avait sous les yeux */
+  function enregistre(id, p, q, vu) {   /* p, q : nature affichée et mot cherché ; vu : traduction de la note (mot.js) ; la carte garde le sens que l'élève avait sous les yeux */
     if (!BANK.vocabIdx[id]) {
       const w = id.slice(3), f = Dico.anglais(w); if (!f) return false; if (!f.s.some(s => s.p === p)) p = f.s[0].p;
-      const [uk, us] = Dico.phon(f, p), t = Dico.bref(Dico.sensDe(f, p, q), 3); if (!S.dict || typeof S.dict !== 'object') S.dict = {};
+      const [uk, us] = Dico.phon(f, p), t = vu || Dico.bref(Dico.sensDe(f, p, q), 3); if (!S.dict || typeof S.dict !== 'object') S.dict = {};
       S.dict[id] = { w: f.w, pos: Dico.NAT[p] || '', p, fr: t.length > 120 ? t.slice(0, 118) + '…' : t, ipa_uk: uk, ipa_us: us === uk ? undefined : us }; dictSync();
     }
     const d = premierJour(); GBOTReview.addCards([id]); const s = S.srs[id]; s.u = 1; if (!s.n) s.due = d; save(); return true;
@@ -85,7 +85,7 @@
     if (S.settings.accent !== 'uk' && S.settings.accent !== 'us') { const n = lang === 'en-US' ? 'en-GB' : 'en-US'; SUIV.set(w, n); const s = el.querySelector('small'); setTimeout(() => { if (s) s.textContent = n === 'en-US' ? 'US' : 'UK'; el.setAttribute('aria-label', 'Écouter ' + w + ', accent ' + (n === 'en-US' ? 'américain' : 'britannique')); }, 350); }
   }
   const boutonSon = (w, p) => { const us = accent(w) === 'en-US'; return `<button type="button" class="vo-son" data-act="voSon" data-w="${esc(w)}" data-p="${p || ''}" aria-label="Écouter ${esc(w)}, accent ${us ? 'américain' : 'britannique'}">${ICON.speaker}<small aria-hidden="true">${us ? 'US' : 'UK'}</small></button>`; };
-  const boutonSignet = (id, p, q) => { const on = garde(id); return `<button type="button" class="vo-sig ${on ? 'on' : ''}" data-act="voGarde" data-id="${esc(id)}" data-p="${p || ''}" data-q="${esc(q || '')}" aria-pressed="${on}" aria-label="${on ? 'Retirer de mes mots' : 'Enregistrer dans mes mots'}">${on ? ICON.signetp : ICON.signet}</button>`; };
+  const boutonSignet = (id, p, q, vu) => { const on = garde(id); return `<button type="button" class="vo-sig ${on ? 'on' : ''}" data-act="voGarde" data-id="${esc(id)}" data-p="${p || ''}" data-q="${esc(q || '')}"${vu ? ` data-t="${esc(vu)}"` : ''} aria-pressed="${on}" aria-label="${on ? 'Retirer de mes mots' : 'Enregistrer dans mes mots'}">${on ? ICON.signetp : ICON.signet}</button>`; };
 
   /* ---------- Lignes de résultat ---------- */
   /* Un mot anglais : écouter, ouvrir la fiche, enregistrer */
@@ -255,10 +255,10 @@
     voFiche: el => { const w = el.dataset.w; ouvre(idMot(w), w); },
     voMot: el => { const w = el.dataset.w, i = document.getElementById('vq'); if (i) i.value = w; cherche(w); },
     voGarde: el => {
-      const id = el.dataset.id, on = garde(id); if (on) retire(id); else if (!enregistre(id, el.dataset.p, el.dataset.q)) return; toast(on ? 'Retiré de tes mots.' : 'Enregistré dans tes mots.');
+      const id = el.dataset.id, on = garde(id); if (on) retire(id); else if (!enregistre(id, el.dataset.p, el.dataset.q, el.dataset.t)) return; toast(on ? 'Retiré de tes mots.' : 'Enregistré dans tes mots.');
       if (!on && norme() && UI.screen === 'review') noteE(nu(BANK.vocabIdx[id].w));
       if (el.dataset.tout) { if (on && !BANK.vocabIdx[id] && UI.word === id) { UI.word = null; UI.dmot = id.slice(3); } if (on && UI.screen === 'revdetail') { go('review'); return; } const y = window.scrollY; render(); window.scrollTo(0, y); return; }
-      document.querySelectorAll('.vo-sig').forEach(b => { if (b.dataset.id === id) b.outerHTML = boutonSignet(id, b.dataset.p, b.dataset.q); });
+      document.querySelectorAll('.vo-sig').forEach(b => { if (b.dataset.id === id) b.outerHTML = boutonSignet(id, b.dataset.p, b.dataset.q, b.dataset.t); });
       if (UI.screen === 'review' && !norme()) { const y = window.scrollY; render(); window.scrollTo(0, y); }
     },
     voVide: () => { retiens(); clearTimeout(minuterie); UI.vq = ''; render(); const i = document.getElementById('vq'); if (i) i.focus(); },

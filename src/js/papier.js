@@ -16,8 +16,8 @@
   };
   /* Images : l'usure des titres et des tampons se pose quand elle est là ; le reste est demandé d'avance, pour que chaque dossier s'ouvre complet */
   const vient = n => new Promise((ok, ko) => { const i = new Image(); i.onload = ok; i.onerror = ko; i.src = `papier/${n}.webp`; }), rien = () => {};
-  const SEULES = ['tasse', 'encre', 'encre2', 'cercle', 'baton', 'barre', 'coche1', 'coche2', 'coche3', 'empreinte', 'signature'];
-  const PAIRES = ['planchette', 'rabat', 'etiquette', 'bristol', 'pastille', 'haut-v', 'corps-v', 'bas-v', 'haut-g', 'corps-g', 'bas-g', 'haut-c', 'corps-c', 'bas-c'];
+  const SEULES = ['tasse', 'encre', 'encre2', 'cercle', 'baton', 'barre', 'coche1', 'coche2', 'coche3', 'empreinte', 'signature', 'tour'];
+  const PAIRES = ['planchette', 'rabat', 'etiquette', 'bristol', 'pastille', 'haut-v', 'corps-v', 'bas-v', 'haut-g', 'corps-g', 'bas-g', 'haut-c', 'corps-c', 'bas-c', 'note', 'trait'];
   const sombre = matchMedia('(prefers-color-scheme: dark)'), nuit = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : sombre.matches; }; let fait = {};
   const avance = () => { const s = nuit() ? '-nuit' : ''; if (fait[s]) return; fait[s] = 1; if (document.fonts) document.fonts.load("16px 'GBOT Frappe'", 'à').catch(rien); [...PAIRES.map(n => n + s), ...SEULES].reduce((p, n) => p.then(() => vient(n)).catch(rien), Promise.resolve()); };
   /* Pendant l'introduction, le réseau est à elle (ambiance.js) */

@@ -20,11 +20,12 @@ function partAcc(p) { const x = S.parts[p]; return x.n >= 4 ? x.c / x.n : null; 
 
 /* Enregistre une réponse (stats, révision des erreurs, estimation).
    Seule la PREMIÈRE réponse à une question compte dans l'estimation et dans les statistiques par partie :
-   une question déjà vue ne dit plus rien du niveau (contrôle du 23/12 : +40 points en un mois sans progrès). */
+   une question déjà vue ne dit plus rien du niveau (contrôle du 23/12 : +40 points en un mois sans progrès).
+   Une réponse donnée après avoir fait traduire un mot ou une phrase (RUN.aide, js/mot.js) n'y compte pas non plus. */
 const K_FAST = 40;   // les premières réponses comptent davantage quand le départ est déclaré et non mesuré
 function recordAnswer(qid, ok, ms, K, skipped) {
   const u = Q[qid].u, p = u.p;
-  const s = S.seen[qid] || [0, 0, '']; const fresh = !s[0];
+  const s = S.seen[qid] || [0, 0, '']; const fresh = !s[0] && !(RUN && RUN.aide && RUN.aide[qid]);
   if (fresh) { S.parts[p].n++; if (ok) S.parts[p].c++; S.parts[p].ms += ms; s[3] = ok ? 1 : 0; }
   s[0]++; if (ok) s[1]++; s[2] = dayStr(); S.seen[qid] = s;
   const sec = PART[p].s;
@@ -273,7 +274,7 @@ function renderPassage(u, qid) {
       const fill = a && a.c >= 0 ? esc(u.qs[idx].o[a.c]) : '— ' + n + ' —';
       return `<span class="blank${idx === i ? ' r-cur' : ''}">${fill}</span>`;
     });
-    return `<div class="doc r-doc" lang="en">${u.title ? `<h4>${esc(u.title)}</h4>` : ''}${html}</div>`;
+    return `<div class="doc r-doc" lang="en">${u.title ? `<h4 lang="fr">${esc(u.title)}</h4>` : ''}${html}</div>`;
   }
   if (u.p === 7) {
     const names = u.docs.map(d => docName(d.h));
@@ -315,7 +316,7 @@ function keyQuotes(x) {
 }
 function trLines(u) {
   if (u.p === 3) return u.conv.map(([w, t]) => ({ w, t }));
-  if (u.p === 4) return (u.talk.match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g) || [u.talk]).map(t => ({ t: t.trim() })).filter(l => l.t);
+  if (u.p === 4) return Mot.coupe(u.talk, 1).map(t => ({ t }));   /* phrases entières : « 8 a.m. » ne coupe pas (js/mot.js) */
   if (u.p === 2) return [{ w: 'Question', t: u.qs[0].q }];
   return [];
 }
@@ -393,7 +394,7 @@ function viewGroup() {
   const audio = preview
     ? `<div class="r-audio"><span class="r-wait" aria-hidden="true">${ICON.tToeic}</span><span class="r-astat"><b>L'audio démarre tout seul</b><small>${RUN.replay ? rateLabel() : 'une seule écoute · ' + rateLabel()}</small></span><button type="button" class="btn line sm r-now" data-act="gstart">${ICON.play} Écouter</button></div>`
     : audioDock(kind, show ? 'réécoute possible' : listening ? 'écoute en cours · tu peux déjà répondre' : `réponds aux ${ids.length} questions`);
-  const noVoice = AUDIO_STATE.none && AUDIO_STATE.qid === u.id && !show ? `<div class="doc r-novoice" lang="en"><h4>Pas de voix sur cet appareil · texte de l'audio</h4>${transcript(u)}</div>` : '';
+  const noVoice = AUDIO_STATE.none && AUDIO_STATE.qid === u.id && !show ? `<div class="doc r-novoice" lang="en"><h4 lang="fr">Pas de voix sur cet appareil · texte de l'audio</h4>${transcript(u)}</div>` : '';
   let foot;
   if (show) foot = `<button class="btn" data-act="next">${RUN.qids.indexOf(ids[ids.length - 1]) === RUN.qids.length - 1 ? 'Voir la correction' : 'Question suivante'}</button>`;
   else if (RUN.feedback) foot = `<button class="btn ghost" data-act="gvalidate">${nSel ? 'Je ne sais pas pour les autres' : 'Je ne sais pas'}</button>`;
@@ -428,7 +429,7 @@ function viewRun() {
     : (u.p === 6 ? `<p class="r-inst">Choisis ce qui complète le blanc ${i + 1}.</p>` : `<p class="stem r-stem" lang="en">${esc(q.q)}</p>`);
   const audio = L ? audioDock(u.p === 1 ? 'Photo · 4 phrases' : 'Question · 3 réponses', show ? 'réécoute pour vérifier' : 'rien n\'est écrit') : '';
   const noVoice = L && AUDIO_STATE.none && AUDIO_STATE.qid === u.id && !show
-    ? `<div class="doc r-novoice" lang="en"><h4>Pas de voix sur cet appareil · texte de l'audio</h4>${u.p === 1 || u.p === 2 ? (u.p === 2 ? esc(u.qs[0].q) + '<br>' : '') + u.qs[0].o.map((o, k) => `(${LETTERS[k]}) ${esc(o)}`).join('<br>') : transcript(u)}</div>` : '';
+    ? `<div class="doc r-novoice" lang="en"><h4 lang="fr">Pas de voix sur cet appareil · texte de l'audio</h4>${u.p === 1 || u.p === 2 ? (u.p === 2 ? esc(u.qs[0].q) + '<br>' : '') + u.qs[0].o.map((o, k) => `(${LETTERS[k]}) ${esc(o)}`).join('<br>') : transcript(u)}</div>` : '';
   const last = RUN.idx === RUN.qids.length - 1;
   let foot;
   if (RUN.feedback) foot = a ? `<button class="btn" data-act="next">${last ? 'Voir la correction' : 'Question suivante'}</button>` : `<button class="btn ghost" data-act="skip">Je ne sais pas</button>`;
@@ -489,7 +490,7 @@ function viewSummary() {
     const { u, q } = Q[id]; const a = R.ans[id];
     const ok = a && a.ok;
     const st = ok ? 'ok' : a && a.c >= 0 ? 'ko' : 'skip';
-    return `<details class="r-row ${st}"><summary>
+    return `<details class="r-row ${st}" data-mu="${u.id}"><summary>
       <span class="r-ico" aria-hidden="true">${ok ? ICON.check : ICON.cross}</span>
       <span class="grow"><b>Q${k + 1}</b> · Part ${u.p} · <span class="r-st">${ok ? 'juste' : a && a.c >= 0 ? 'faux' : 'sans réponse'}</span>${R.x && secOf(id) === 'L' ? '' : `<small class="num">${a ? `${fmtSec(a.ms)} · repère ${fmtSec(benchFor(id))}` : 'pas de temps'}</small>`}</span>
       <span class="r-chev" aria-hidden="true">${ICON.chev}</span></summary>
