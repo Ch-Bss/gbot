@@ -1,0 +1,49 @@
+/* ===== Appui long : la note du traducteur (js/mot.js) =====
+   Un feuillet arraché d'un bloc monte du bas de l'écran. Le papier est calculé comme le reste du dossier (fabrique/papier/note.py), une fois pour le jour, une fois pour la nuit.
+   --u : un point de l'image, qui en fait 390 de large ; ce qui doit tomber juste sur le papier (bord, fente) se mesure en --u. */
+:root{--i-note:url(../papier/note.webp);--i-trait:url(../papier/trait.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--i-note:url(../papier/note-nuit.webp);--i-trait:url(../papier/trait-nuit.webp)}}
+:root[data-theme="dark"]{--i-note:url(../papier/note-nuit.webp);--i-trait:url(../papier/trait-nuit.webp)}
+/* Le menu d'iOS (Copier, Rechercher, Traduire) laisse la place à la note ; les champs de saisie gardent le leur */
+[lang="en"],.r-opt,.r-doc,.r-stem{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea[lang="en"],input[lang="en"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.r-opt:disabled{pointer-events:none}
+/* Le mot touché est entouré au crayon gras */
+.mo-tour{position:absolute;z-index:30;pointer-events:none;box-sizing:border-box;border:solid transparent;border-width:15px 18px;border-image:url(../papier/tour.webp) 50 60 stretch;filter:var(--crayon);animation:mo-tour .22s ease-out both}
+@keyframes mo-tour{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.mo-fond{position:fixed;inset:0;z-index:40;background:transparent}
+.mo-feuille{--u:calc(min(100vw,560px)/390);position:fixed;left:0;right:0;bottom:0;z-index:41;margin:0 auto;max-width:560px;isolation:isolate;color:var(--frappe);transform:translateY(calc(100% + 40px)) rotate(.8deg);transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.mo-feuille.on{transform:rotate(-.5deg)}
+.mo-feuille.mo-tire{transition:none}
+.mo-feuille::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:8px;right:8px;top:0;height:100vh;background:var(--fiche);box-shadow:0 -1px 2px rgba(50,34,10,.3),0 -8px 26px rgba(50,34,10,.32)}
+.pa-note .mo-feuille::before{left:0;right:0;top:calc(var(--u)*-24);height:auto;aspect-ratio:390/660;background:var(--i-note) 0 0/100% 100% no-repeat;box-shadow:none}
+.mo-poignee{position:absolute;z-index:1;top:-12px;left:50%;width:120px;height:44px;margin-left:-60px;padding:0;border:0;background:none}
+.mo-in{position:relative;max-height:62vh;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--u)*14) calc(var(--u)*8 + 17px) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:9px}
+.mo-ent{display:flex;justify-content:space-between;align-items:center;height:calc(var(--u)*8 + 11px);padding-bottom:7px;border-bottom:1.5px solid var(--trait);font:400 13.5px/1 var(--f-impr);letter-spacing:.08em;text-transform:uppercase;color:var(--frappe2)}
+.mo-tete{display:flex;align-items:center;gap:4px}
+.mo-mot{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mo-mot b{font:400 24px/1.15 var(--f-frappe);letter-spacing:-.01em;overflow-wrap:anywhere}
+.mo-mot span{font:400 14px/1.25 var(--f-frappe);letter-spacing:-.035em;color:var(--frappe2)}
+.mo-tete .vo-son,.mo-tete .vo-sig{width:52px;height:52px;border:0;border-radius:50%;background:var(--i-pastille) center/52px 52px no-repeat;box-shadow:none;color:var(--frappe)}
+.mo-tete .vo-son svg{width:20px;height:20px;margin-top:0}.mo-tete .vo-son small{font:400 10.5px/1 var(--f-frappe)}
+.mo-tete .vo-son.on,.mo-tete .vo-sig.on{color:var(--red-ink)}
+.mo-tr{margin:0;font:400 25px/1.42 var(--f-frappe);letter-spacing:-.03em}
+.mo-tr span{margin-left:-4px;padding:0 4px 7px;background:var(--i-trait) 0 100%/100% 9px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mo-tr.mo-long{font-size:20px}
+.mo-tr.mo-dit{font-size:18px;color:var(--frappe2)}.mo-tr.mo-dit span{padding-bottom:0;background:none}
+.mo-irr{margin:-2px 0 0;font:400 15px/1.35 var(--f-frappe);letter-spacing:-.035em;color:var(--frappe2)}
+.mo-voir{position:relative;isolation:isolate;align-self:flex-start;min-height:44px;margin:4px 0 0;padding:0 20px;border:0;background:none;color:var(--frappe);font:400 15.5px/1.2 var(--f-frappe);letter-spacing:-.035em}
+.mo-voir::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-8px;border:solid transparent;border-width:24px;border-image:var(--i-etiq) 72 fill stretch}
+.mo-voir:active{transform:translateY(1px)}
+.mo-voir.mo-decolle{position:absolute;left:calc(var(--u)*8 + 17px);margin:0;pointer-events:none;transform-origin:0 100%;animation:mo-decolle .24s ease-in both}
+@keyframes mo-decolle{from{transform:none;opacity:1}55%{opacity:1}to{transform:translate(14px,-20px) rotate(-7deg) scale(1.04);opacity:0}}
+.mo-ph{margin:2px 0 0;padding-top:10px;border-top:1px solid var(--trait);font:400 17px/1.42 var(--f-frappe);letter-spacing:-.04em;animation:mo-ph .2s ease-out both}
+@keyframes mo-ph{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mo-feuille{transition:none}.mo-tour,.mo-ph{animation:none}}
+/* « Enregistré dans tes mots » se pose au-dessus de la note, pas sur la traduction */
+body:has(.mo-feuille.on) .toast{bottom:calc(var(--mo-h,0px) + 26px)}
+/* Astuce des premiers jours, au-dessus de la première question : une étiquette gommée */
+.mo-astuce{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;margin:0;padding:12px 18px;font:400 15px/1.35 var(--f-frappe);letter-spacing:-.035em;color:var(--frappe)}
+.mo-astuce::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-8px;border:solid transparent;border-width:24px;border-image:var(--i-etiq) 72 fill stretch}
+.mo-astuce svg{flex:none;width:28px;height:28px}
+.mo-astuce b{font-weight:400}

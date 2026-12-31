@@ -179,7 +179,7 @@
   }
   function viewL() {
     const x = X(), L = unitsOf(B().ids), u = L[x.u], ids = unitQids(u), ph = x.ph, rest = Math.max(1, Math.round(secs(L.slice(x.u)) / 60));
-    const text = x.mute === u.id ? `<div class="doc r-novoice" lang="en"><h4>Pas de voix sur cet appareil · texte de l'audio</h4>${u.p <= 2 ? (u.p === 2 ? esc(u.qs[0].q) + '<br>' : '') + u.qs[0].o.map((o, k) => `(${LETTERS[k]}) ${esc(o)}`).join('<br>') : transcript(u)}</div>` : '';
+    const text = x.mute === u.id ? `<div class="doc r-novoice" lang="en"><h4 lang="fr">Pas de voix sur cet appareil · texte de l'audio</h4>${u.p <= 2 ? (u.p === 2 ? esc(u.qs[0].q) + '<br>' : '') + u.qs[0].o.map((o, k) => `(${LETTERS[k]}) ${esc(o)}`).join('<br>') : transcript(u)}</div>` : '';
     return `<div class="col r-run ex">${head(u.p, ids, Math.round(x.u / L.length * 100), `encore ≈ ${rest} min`)}
       ${ph && ph.k === 'prep' && ph.note ? `<div class="ex-prep" id="exprep"><strong>Part ${u.p}</strong><span>${NOTE[u.p]}</span></div>` : ''}
       ${u.p === 1 ? photo(u) : ''}${u.graphic ? `<figure class="graphic" lang="en">${u.graphic}</figure>` : ''}${text}
@@ -188,7 +188,7 @@
   }
   function viewR() {
     const x = X(), b = B(), P = pagesOf(b.ids), ids = P[x.pg], u = Q[ids[0]].u, n = b.ids.filter(id => x.sel[id] != null).length, lg = u.p === 6 && u.qs.map(q => q.o.some(o => o.length > 40));
-    const doc = u.p === 6 ? `<div class="doc r-doc" lang="en">${u.title ? `<h4>${esc(u.title)}</h4>` : ''}${esc(u.text).replace(/\[(\d)\]/g, (m, k) => { const id = u.id + '#' + (k - 1), s = x.sel[id]; return `<span class="blank" data-bl="${id}">${s != null && !lg[k - 1] ? esc(u.qs[k - 1].o[s]) : '— ' + num(id) + ' —'}</span>`; })}</div>` : u.p === 7 ? renderPassage(u, ids[0]) : '';
+    const doc = u.p === 6 ? `<div class="doc r-doc" lang="en">${u.title ? `<h4 lang="fr">${esc(u.title)}</h4>` : ''}${esc(u.text).replace(/\[(\d)\]/g, (m, k) => { const id = u.id + '#' + (k - 1), s = x.sel[id]; return `<span class="blank" data-bl="${id}">${s != null && !lg[k - 1] ? esc(u.qs[k - 1].o[s]) : '— ' + num(id) + ' —'}</span>`; })}</div>` : u.p === 7 ? renderPassage(u, ids[0]) : '';
     const last = x.pg === P.length - 1;
     return `<div class="col r-run ex">${head(u.p, ids, Math.round(n / b.ids.length * 100), fmtClock(b.lim - (x.used[b.k] || 0)), `<button type="button" class="ex-grid" data-act="exgrid" aria-label="Toutes les questions">${gridIc}<span class="num" id="exn">${count()}</span></button>`)}
       ${doc ? `<div class="col" id="p7t">${doc}</div>` : ''}<span class="r-sub" id="p7q">${u.p === 5 ? 'Complète chaque phrase' : u.p === 6 ? 'Complète chaque blanc' : ids.length > 1 ? `Les ${ids.length} questions` : 'La question'}</span>
@@ -227,7 +227,7 @@
   /* Débriefing : relire le texte ou réécouter l'extrait d'une question */
   function review(id) {
     const u = Q[id].u;
-    if (u.p === 6) return `<div class="doc r-doc" lang="en">${u.title ? `<h4>${esc(u.title)}</h4>` : ''}${esc(u.text).replace(/\[(\d)\]/g, (m, k) => `<b class="blank">${esc(u.qs[k - 1].o[u.qs[k - 1].a])}</b>`)}</div>`;
+    if (u.p === 6) return `<div class="doc r-doc" lang="en">${u.title ? `<h4 lang="fr">${esc(u.title)}</h4>` : ''}${esc(u.text).replace(/\[(\d)\]/g, (m, k) => `<b class="blank">${esc(u.qs[k - 1].o[u.qs[k - 1].a])}</b>`)}</div>`;
     if (u.p === 7) return renderPassage(u, id);
     return `${u.p === 1 ? photo(u) : ''}${u.graphic ? `<figure class="graphic" lang="en">${u.graphic}</figure>` : ''}<button type="button" class="btn line sm" data-act="exhear" data-u="${u.id}">${ICON.play} Réécouter</button><div class="doc r-doc" lang="en">${u.p <= 2 ? (u.p === 2 ? esc(u.qs[0].q) + '<br>' : '') + u.qs[0].o.map((o, k) => `(${LETTERS[k]}) ${esc(o)}`).join('<br>') : transcript(u)}</div>`;
   }

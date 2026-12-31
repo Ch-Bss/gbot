@@ -164,17 +164,17 @@
     if (PART[u.p].s === 'L') {
       h += `<span class="pill amber" style="align-self:flex-start">Question d'écoute · transcription affichée</span>`;
       if (u.p === 1) h += `<div class="doc" style="font-size:14px"><h4>Photo</h4>${esc(u.scene)}</div>`;
-      else if (typeof transcript === 'function') h += `<div class="doc" style="font-size:14px"><h4>Transcription</h4>${transcript(u)}</div>`;
+      else if (typeof transcript === 'function') h += `<div class="doc" style="font-size:14px" lang="en"><h4 lang="fr">Transcription</h4>${transcript(u)}</div>`;
     }
     if (u.p === 6) {
       const txt = esc(u.text).replace(/\[(\d)\]/g, (m, n) => Number(n) - 1 === i ? `<span class="blank">— ${n} —</span>` : '…');
-      h += `<div class="doc">${u.title ? `<h4>${esc(u.title)}</h4>` : ''}${txt}</div><p class="small muted" style="margin:0">Choisis ce qui complète le blanc ${i + 1}.</p>`;
+      h += `<div class="doc" lang="en">${u.title ? `<h4 lang="fr">${esc(u.title)}</h4>` : ''}${txt}</div><p class="small muted" style="margin:0">Choisis ce qui complète le blanc ${i + 1}.</p>`;
     } else if (u.p === 7) {
-      h += u.docs.map(d => `<div class="doc">${d.h ? `<h4>${esc(d.h)}</h4>` : ''}${esc(d.t)}</div>`).join('');
+      h += u.docs.map(d => `<div class="doc" lang="en">${d.h ? `<h4 lang="fr">${esc(d.h)}</h4>` : ''}${esc(d.t)}</div>`).join('');
     }
     if (u.p === 1) h += `<p class="small muted" style="margin:0">Quelle phrase décrit le mieux la photo ?</p>`;
     else if (u.p === 2) { /* la phrase entendue est dans la transcription */ h += `<p class="small muted" style="margin:0">Choisis la réponse la plus logique.</p>`; }
-    else if (u.p !== 6 && q.q) h += `<p class="stem">${esc(q.q)}</p>`;
+    else if (u.p !== 6 && q.q) h += `<p class="stem" lang="en">${esc(q.q)}</p>`;
     return h;
   }
   function mcq(id, kind, qq, stem, label) {
@@ -185,7 +185,7 @@
       return `<button type="button" class="${cls}" data-act="rvPick" data-k="${k}" ${done ? 'disabled' : ''}><span class="rv-ot">${label ? `<b class="rv-l">${LETTERS[k]}</b>` : ''}<span lang="en">${esc(o)}</span></span>${mark}</button>`;
     }).join('');
     const expl = done ? `<div class="expl rv-expl" role="status"><span class="rv-verdict ${ok ? 'ok' : 'ko'}">${ok ? ICON.check + 'Bonne réponse' : ICON.cross + `Réponse : ${label ? `(${LETTERS[qq.a]}) ` : ''}${esc(qq.o[qq.a])}`}</span>${qq.x ? `<div>${qq.x}</div>` : ''}</div>${qq.t ? flagCard('Piège', qq.t) : ''}` : '';
-    return `<div class="card rv-q">${stem}<div class="opts">${opts}</div>${expl}</div>`;
+    return `<div class="card rv-q"${kind === 'q' ? ` data-mu="${info(id).o.u.id}"` : ''}>${stem}<div class="opts">${opts}</div>${expl}</div>`;   /* data-mu : l'exercice, pour l'appui long (mot.js) */
   }
   function sesHead() {
     const N = SES.ids.length, n = Math.min(SES.i + 1, N);
@@ -206,7 +206,7 @@
       const v = o.o, rev = SES.rev;
       const ipa = v.ipa_uk ? esc(v.ipa_uk) + (v.ipa_us && v.ipa_us !== v.ipa_uk ? ' · US ' + esc(v.ipa_us) : '') : '';
       body = `<div class="flash rv-card ${rev ? 'is-back' : ''}"><div class="rv-card-top"><span class="eyebrow navy">Mot${v.pos ? ' · ' + esc(v.pos) : ''}</span><span class="row" style="gap:6px">${x3}<span class="rv-side">${rev ? 'VERSO' : 'RECTO'}</span></span></div>
-        <div class="word" lang="en">${esc(v.w)}</div>${ipa ? `<div class="rv-ipa">${ipa}</div>` : ''}
+        <div class="word" lang="en"${rev ? '' : ' data-sans-note'}>${esc(v.w)}</div>${ipa ? `<div class="rv-ipa">${ipa}</div>` : ''}
         <button type="button" class="play" data-act="rvAudio" aria-label="Écouter le mot">${ICON.speaker} Écouter${S.settings.accent === 'mix' ? ` <small class="num">${SES.acc === SES.i + ':uk' ? 'US' : 'UK'}</small>` : ''}</button>
         ${rev ? `<hr class="rule rv-fold">
         <div class="rv-tr"><span class="eyebrow">Traduction</span><div class="rv-fr">${esc(v.fr)}</div></div>
@@ -273,7 +273,7 @@
     else if (o.kind === 'g') body = `<div class="card rv-sheet"><span class="eyebrow navy">${esc(o.o.cat)}${o.o.lvl ? ' · ' + esc(o.o.lvl) : ''}</span><h2 class="h2">${esc(o.o.title)}</h2>${gramSheet(o.o)}</div>${o.o.qs && o.o.qs.length ? `<div class="fab col"><button type="button" class="btn" data-act="rvDrill" data-id="${esc(o.id)}">S'entraîner · ${o.o.qs.length} exercice${o.o.qs.length > 1 ? 's' : ''}</button></div>` : ''}`;
     else {
       const e = o.o, q = e.q;
-      body = `<div class="card rv-q"><span class="eyebrow navy">Question ratée · Part ${e.u.p}</span>${stemHTML(e)}<div class="opts">${q.o.map((t, k) => `<div class="opt ${k === q.a ? 'ok' : ''}"><span class="rv-ot"><b class="rv-l">${LETTERS[k]}</b><span lang="en">${esc(t)}</span></span>${k === q.a ? eMark(true) : ''}</div>`).join('')}</div>${q.x ? `<div class="expl rv-expl">${q.x}</div>` : ''}${q.t ? flagCard('Piège', q.t) : ''}</div>`;
+      body = `<div class="card rv-q" data-mu="${e.u.id}"><span class="eyebrow navy">Question ratée · Part ${e.u.p}</span>${stemHTML(e)}<div class="opts">${q.o.map((t, k) => `<div class="opt ${k === q.a ? 'ok' : ''}"><span class="rv-ot"><b class="rv-l">${LETTERS[k]}</b><span lang="en">${esc(t)}</span></span>${k === q.a ? eMark(true) : ''}</div>`).join('')}</div>${q.x ? `<div class="expl rv-expl">${q.x}</div>` : ''}${q.t ? flagCard('Piège', q.t) : ''}</div>`;
     }
     return `<div class="col rv-detail">${back}${srsLine(o.id)}${body}</div>`;
   };
